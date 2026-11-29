@@ -602,6 +602,26 @@
     # CorvaxGoob-Localization-End
 
 - type: emote
+  id: Peep
+  name: chat-emote-name-peep
+  category: Vocal
+  icon: Interface/Emotes/beep.png
+  chatMessages: ["chat-emote-msg-peep"]
+  whitelist: #Goobstation - IPCs, C4 sentience
+    components:
+    - Silicon
+    - Explosive
+    tags:
+    - SiliconEmotes
+  chatTriggers:
+    - peep
+    - peeps
+    - peeped
+    - peeping
+    - пип
+    - пипикает
+
+- type: emote
   id: Chime
   name: chat-emote-name-chime
   category: Vocal

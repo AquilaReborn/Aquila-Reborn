@@ -536,7 +536,7 @@
   blacklist:
     components:
     - BorgChassis
-    - Silicon
+    # - Silicon # Aquila Change
   chatMessages: ["chat-emote-msg-hum"]
   chatTriggers:
     - hum

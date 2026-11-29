@@ -829,6 +829,7 @@
       collection: SiliconScreams
     Beep:
       path: /Audio/Machines/twobeep.ogg
+    Peep: { collection: AltBeeps }
     Chime:
       path: /Audio/Machines/chime.ogg
     Buzz:
@@ -845,6 +846,7 @@
       collection: IPCWhirrs
       params:
         variation: 0
+    Hum: { collection: SynthHums }
     #Scream: # Goobstation - Cyborg Scream
     #  path: /Audio/_Goobstation/Voice/Cyborg/borgscream.ogg
 
