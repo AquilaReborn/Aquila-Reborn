@@ -537,9 +537,9 @@
   description: Do not apply fire to this. Rumour says it burns easily.
   components:
   - type: Sprite
-    sprite: _Aquila/Structures/Furniture/Tables/reinforced_wood.rsi # Aquila Change
+    sprite: Structures/Furniture/Tables/wood.rsi
   - type: Icon
-    sprite: _Aquila/Structures/Furniture/Tables/reinforced_wood.rsi # Aquila Change
+    sprite: Structures/Furniture/Tables/wood.rsi
   - type: Damageable
     damageModifierSet: Wood
   - type: Destructible
@@ -959,9 +959,9 @@
   description: Do not apply fire to this. Rumour says it burns easily.
   components:
   - type: Sprite
-    sprite: Structures/Furniture/Tables/counterwood.rsi
+    sprite: _Aquila/Structures/Furniture/Tables/reinforced_wood.rsi # Aquila Change
   - type: Icon
-    sprite: Structures/Furniture/Tables/counterwood.rsi
+    sprite: _Aquila/Structures/Furniture/Tables/reinforced_wood.rsi # Aquila Change
     state: full
   - type: Damageable
     damageContainer: StructuralInorganic

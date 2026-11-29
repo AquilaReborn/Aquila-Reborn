@@ -36,19 +36,19 @@ public sealed partial class CargoMarketComponent : Component
     /// Сколько кредитов товара без категории рынок недавно скупает по полной цене.
     /// </summary>
     [DataField]
-    public double GoodsFreeVolume = 10000;
+    public double GoodsFreeVolume = 20000;
 
     /// <summary>
     /// Объём продаж товара без категории сверх полной цены в кредитах, при котором он продаётся вдвое дешевле.
     /// </summary>
     [DataField]
-    public double GoodsCapacity = 20000;
+    public double GoodsCapacity = 40000;
 
     /// <summary>
     /// За какое время насыщение рынка спадает вдвое.
     /// </summary>
     [DataField]
-    public TimeSpan RecoveryHalfLife = TimeSpan.FromMinutes(30);
+    public TimeSpan RecoveryHalfLife = TimeSpan.FromMinutes(15);
 
     /// <summary>
     /// Когда насыщение рынка пересчитывалось в последний раз.
