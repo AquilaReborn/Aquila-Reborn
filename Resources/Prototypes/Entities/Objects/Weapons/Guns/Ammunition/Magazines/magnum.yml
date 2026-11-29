@@ -15,6 +15,8 @@
       tags:
         - CartridgeMagnum
     capacity: 7
+  - type: Sprite # Aquila Change
+    sprite: _Aquila/Objects/Weapons/Guns/Ammunition/Magazines/magnum_mag.rsi # Aquila Change
 
 - type: entity
   id: BaseMagazineMagnumSubMachineGun
@@ -37,7 +39,7 @@
     containers:
       ballistic-ammo: !type:Container
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Ammunition/Magazine/Magnum/magnum_smg_mag.rsi
+    sprite: _Aquila/Objects/Weapons/Guns/Ammunition/Magazines/magnum_smg_mag.rsi # Aquila Change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]

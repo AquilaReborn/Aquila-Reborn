@@ -273,6 +273,15 @@
         tableId: RandomFoamGunTable
       - !type:NestedSelector
         tableId: RandomCapGunTable
+      # Aquila Change start
+      - !type:GroupSelector # Foam force toy guns
+        children:
+        - id: ToyPistol
+        - id: ToySMG
+        - id: ToyLMG
+        - id: ToyShotgun
+        - id: ToyMagazine
+      # Aquila Change end
 
 - type: entityTable # price 100
   id: RandomFoamGunTable

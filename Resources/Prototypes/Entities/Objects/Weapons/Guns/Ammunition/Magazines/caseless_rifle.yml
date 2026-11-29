@@ -22,7 +22,7 @@
     containers:
       ballistic-ammo: !type:Container
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Ammunition/Magazine/CaselessRifle/caseless_rifle_mag.rsi
+    sprite: _Aquila/Objects/Weapons/Guns/Ammunition/Magazines/caseless_rifle_mag.rsi # Aquila Change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -46,7 +46,7 @@
   - type: Item
     size: Tiny
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Ammunition/Magazine/CaselessRifle/caseless_rifle_mag_short.rsi
+    sprite: _Aquila/Objects/Weapons/Guns/Ammunition/Magazines/caseless_rifle_mag_short.rsi # Aquila Change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -71,7 +71,7 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Ammunition/Magazine/CaselessRifle/caseless_pistol_mag.rsi
+    sprite: _Aquila/Objects/Weapons/Guns/Ammunition/Magazines/caseless_pistol_mag.rsi # Aquila Change
     layers:
     - state: base # Goob edit, why do they differ here in uplink
       map: ["enum.GunVisualLayers.Base"]

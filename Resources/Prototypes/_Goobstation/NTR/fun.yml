@@ -173,6 +173,7 @@
   components:
   - type: Sprite
     sprite: _Goobstation/Structures/Storage/watercooler.rsi
+    state: watercooler-2 # Aquila Change
   - type: SolutionContainerManager
     solutions:
       tank:

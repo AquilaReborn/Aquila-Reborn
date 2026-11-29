@@ -214,9 +214,9 @@
   description: A square piece of metal standing on four metal legs. Extra robust.
   components:
   - type: Sprite
-    sprite: Structures/Furniture/Tables/reinforced.rsi
+    sprite: _Aquila/Structures/Furniture/Tables/reinforced.rsi # Aquila Change
   - type: Icon
-    sprite: Structures/Furniture/Tables/reinforced.rsi
+    sprite: _Aquila/Structures/Furniture/Tables/reinforced.rsi # Aquila Change
   - type: Destructible
     thresholds:
     - trigger:
@@ -537,9 +537,9 @@
   description: Do not apply fire to this. Rumour says it burns easily.
   components:
   - type: Sprite
-    sprite: Structures/Furniture/Tables/wood.rsi
+    sprite: _Aquila/Structures/Furniture/Tables/reinforced_wood.rsi # Aquila Change
   - type: Icon
-    sprite: Structures/Furniture/Tables/wood.rsi
+    sprite: _Aquila/Structures/Furniture/Tables/reinforced_wood.rsi # Aquila Change
   - type: Damageable
     damageModifierSet: Wood
   - type: Destructible
@@ -589,9 +589,9 @@
   description: Play em' cowboy.
   components:
   - type: Sprite
-    sprite: Structures/Furniture/Tables/carpet.rsi
+    sprite: _Aquila/Structures/Furniture/Tables/poker.rsi # Aquila Change
   - type: Icon
-    sprite: Structures/Furniture/Tables/carpet.rsi
+    sprite: _Aquila/Structures/Furniture/Tables/poker.rsi # Aquila Change
   - type: Damageable
     damageModifierSet: Wood
   - type: Destructible

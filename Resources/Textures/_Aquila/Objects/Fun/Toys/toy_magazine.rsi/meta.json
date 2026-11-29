@@ -1,0 +1,17 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from Shiptest at commit 582b136be692fd82faf7f4a627063cad07129ab7",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "toy_magazine-0"
+        },
+        {
+            "name": "toy_magazine-1"
+        }
+    ]
+}
