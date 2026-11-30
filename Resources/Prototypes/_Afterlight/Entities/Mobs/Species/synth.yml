@@ -126,7 +126,7 @@
       bloodRefreshAmount: 0.3
       hungerCostPerUnit: 0.5
   - type: SynthBattery
-    drawRate: 0.4
+    drawRate: 0.3 # Aquila Change
     nutrimentChargeMultiplier: 2.4
     batteryLowText: synth-battery-low
     batteryDeadText: synth-battery-dead
