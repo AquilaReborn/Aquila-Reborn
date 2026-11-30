@@ -26,6 +26,9 @@ trait-paracusia-desc = You hear sounds that aren't really there.
 
 trait-unrevivable-name = Unrevivable
 trait-unrevivable-desc = You are unable to be revived by defibrillators.
+# Aquila Change
+trait-uncloneable-name = Uncloneable
+trait-uncloneable-desc = You cannot be cloned.
 
 trait-pirate-accent-name = Pirate accent
 trait-pirate-accent-desc = You can't stop speaking like a pirate!

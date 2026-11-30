@@ -492,9 +492,10 @@ namespace Content.Client.Lobby.UI
 
             #endregion Markings
 
-            RefreshFlavorText();
-            RefreshOocNotes(); // Aquila Change
             InitializeProfileImage(); // Aquila Change
+            RefreshFlavorText(); // Aquila Change
+            EnsureProfileImageTab(); // Aquila Change
+            RefreshOocNotes(); // Aquila Change
 
             RefreshVoiceTab(); // CorvaxGoob-TTS
 
@@ -531,6 +532,8 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void RefreshFlavorText()
         {
+            _allowFlavorText = _cfgManager.GetCVar(CCVars.FlavorText); // Aquila Change
+
             if (_allowFlavorText)
             {
                 if (_flavorText != null)
@@ -542,18 +545,22 @@ namespace Content.Client.Lobby.UI
                 _flavorTextEdit = _flavorText.CFlavorTextInput;
 
                 _flavorText.OnFlavorTextChanged += OnFlavorTextChange;
+                UpdateFlavorTextEdit(); // Aquila Change
+                AttachProfileImageEditor(); // Aquila Change
             }
             else
             {
                 if (_flavorText == null)
                     return;
 
+                DetachProfileImageEditor(); // Aquila Change
                 TabContainer.RemoveChild(_flavorText);
                 _flavorText.OnFlavorTextChanged -= OnFlavorTextChange;
                 _flavorText.Dispose();
                 _flavorTextEdit?.Dispose();
                 _flavorTextEdit = null;
                 _flavorText = null;
+                EnsureProfileImageTab(); // Aquila Change
             }
         }
 

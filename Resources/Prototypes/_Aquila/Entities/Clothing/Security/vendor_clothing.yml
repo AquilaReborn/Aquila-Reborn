@@ -80,7 +80,7 @@
     sprite: _Aquila/Clothing/Security/SecAgent/secagentalt.rsi
 
 - type: entity
-  parent: [ClothingOuterBase, BaseSecurityContraband]
+  parent: [ClothingOuterBase, AllowSuitStorageClothing, BaseSecurityContraband]
   id: ClothingOuterCoatSecAgent
   name: security agent coat
   description: A coat for security agents.

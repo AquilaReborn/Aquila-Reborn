@@ -7,3 +7,8 @@ character-profile-image-size-error = Изображение не должно п
 character-profile-image-import = Импорт
 character-profile-image-export = Экспорт
 character-profile-image-delete = Удалить
+ooc-notes-image-section = Изображение для ООС заметок
+ooc-notes-image-hint =
+    PNG до { $size }x{ $size }, не больше { $kilobytes } КБ.
+    Можно вставить практически любое изображение,
+    однако, админам может не понравиться, если вы поставите что-то крайне сомнительное.

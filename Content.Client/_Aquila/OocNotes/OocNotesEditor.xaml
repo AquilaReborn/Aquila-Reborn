@@ -1,6 +1,8 @@
-<Control xmlns="https://spacestation14.io">
+<Control xmlns="https://spacestation14.io"
+         xmlns:profileImage="clr-namespace:Content.Client._Aquila.ProfileImage.UI">
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
         <Label Name="HintLabel" Margin="10 10 10 0" StyleClasses="LabelSubText" />
         <TextEdit Name="NotesInput" Access="Public" MinSize="220 100" Margin="10" HorizontalExpand="True" VerticalExpand="True" />
+        <profileImage:ProfileImageEditor Name="OocImageEditor" Margin="10 0 10 10" />
     </BoxContainer>
 </Control>

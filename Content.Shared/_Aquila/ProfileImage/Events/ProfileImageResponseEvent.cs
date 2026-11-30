@@ -3,29 +3,40 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Aquila.ProfileImage.Events;
 
 /// <summary>
-/// Sent by the server to a single client with the profile image of the requested entity.
+/// Отправляется сервером одному клиенту с изображениями профиля запрошенной сущности.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class ProfileImageResponseEvent : EntityEventArgs
 {
     /// <summary>
-    /// Entity the profile image belongs to.
+    /// Сущность, которой принадлежат изображения профиля.
     /// </summary>
     public readonly NetEntity Target;
 
     /// <summary>
-    /// Encoded PNG data of the profile image, or <see langword="null"/> when the entity has no image.
+    /// Закодированные данные PNG изображения профиля или <see langword="null"/>, если его нет.
     /// </summary>
     public readonly byte[]? Png;
 
     /// <summary>
-    /// Creates a new response with the profile image of the given entity.
+    /// Закодированные данные PNG для вкладки OOC заметок или <see langword="null"/>, если изображения нет.
     /// </summary>
-    /// <param name="target">Entity the profile image belongs to.</param>
-    /// <param name="png">Encoded PNG data of the profile image, or <see langword="null"/> when there is none.</param>
-    public ProfileImageResponseEvent(NetEntity target, byte[]? png)
+    public readonly byte[]? OocPng;
+
+    /// <summary>
+    /// Создаёт новый ответ с изображениями профиля указанной сущности.
+    /// </summary>
+    /// <param name="target">Сущность, которой принадлежат изображения профиля.</param>
+    /// <param name="png">
+    /// Закодированные данные PNG изображения профиля или <see langword="null"/>, если его нет.
+    /// </param>
+    /// <param name="oocPng">
+    /// Закодированные данные PNG для вкладки OOC заметок или <see langword="null"/>, если его нет.
+    /// </param>
+    public ProfileImageResponseEvent(NetEntity target, byte[]? png, byte[]? oocPng)
     {
         Target = target;
         Png = png;
+        OocPng = oocPng;
     }
 }

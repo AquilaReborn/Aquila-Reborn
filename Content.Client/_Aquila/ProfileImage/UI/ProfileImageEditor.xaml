@@ -1,0 +1,16 @@
+<Control xmlns="https://spacestation14.io">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
+        <Label Name="SectionLabel" StyleClasses="HullSection" Margin="0 8 0 0" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <PanelContainer Name="PreviewPanel" StyleClasses="HullInset">
+                <TextureRect Name="PreviewTexture" Stretch="KeepAspectCentered" />
+            </PanelContainer>
+            <BoxContainer Orientation="Vertical" SeparationOverride="6" VerticalAlignment="Top">
+                <Button Name="ImportButton" Text="{Loc 'character-profile-image-import'}" StyleClasses="HullPlate" />
+                <Button Name="ExportButton" Text="{Loc 'character-profile-image-export'}" StyleClasses="HullPlate" Disabled="True" />
+                <Button Name="DeleteButton" Text="{Loc 'character-profile-image-delete'}" StyleClasses="HullPlate" />
+            </BoxContainer>
+        </BoxContainer>
+        <Label Name="HintLabel" StyleClasses="HullFieldLabel" />
+    </BoxContainer>
+</Control>

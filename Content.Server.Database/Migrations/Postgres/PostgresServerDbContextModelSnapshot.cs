@@ -1123,6 +1123,11 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("bytea")
                         .HasColumnName("profile_image");
 
+                    // Aquila Change
+                    b.Property<byte[]>("OocImage")
+                        .HasColumnType("bytea")
+                        .HasColumnName("ooc_image");
+
                     b.Property<string>("Sex")
                         .IsRequired()
                         .HasColumnType("text")

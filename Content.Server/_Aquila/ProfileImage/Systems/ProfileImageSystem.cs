@@ -5,7 +5,7 @@ using ServerExamineSystem = Content.Server.Examine.ExamineSystem;
 namespace Content.Server._Aquila.ProfileImage.Systems;
 
 /// <summary>
-/// Answers client requests for the profile image of an examined entity.
+/// Отвечает на клиентские запросы об изображениях профиля осматриваемой сущности.
 /// </summary>
 public sealed class ProfileImageSystem : EntitySystem
 {
@@ -33,7 +33,15 @@ public sealed class ProfileImageSystem : EntitySystem
         if (_examine.IsExamineBlockedAquila(player, target))
             return;
 
-        var png = TryComp<ProfileImageComponent>(target, out var profileImage) ? profileImage.Png : null;
-        RaiseNetworkEvent(new ProfileImageResponseEvent(ev.Target, png), session);
+        byte[]? png = null;
+        byte[]? oocPng = null;
+
+        if (TryComp<ProfileImageComponent>(target, out var profileImage))
+        {
+            png = profileImage.Png;
+            oocPng = profileImage.OocPng;
+        }
+
+        RaiseNetworkEvent(new ProfileImageResponseEvent(ev.Target, png, oocPng), session);
     }
 }

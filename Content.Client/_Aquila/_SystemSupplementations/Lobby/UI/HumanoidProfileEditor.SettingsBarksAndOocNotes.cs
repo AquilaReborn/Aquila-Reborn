@@ -88,6 +88,29 @@ namespace Content.Client.Lobby.UI
             TabContainer.AddChild(_oocNotes);
             TabContainer.SetTabTitle(TabContainer.ChildCount - 1, Loc.GetString("ooc-notes-editor-tab"));
             _oocNotes.OnNotesChanged += OnOocNotesChange;
+            _oocNotes.OnOocImageChanged += OnOocImageChanged;
+            InitializeOocImage();
+        }
+
+        private void InitializeOocImage()
+        {
+            var editor = _oocNotes?.ImageEditor;
+            if (editor == null)
+                return;
+
+            editor.OnImportPressed += () => ImportProfileImage(editor);
+            editor.OnExportPressed += () => ExportProfileImage(editor);
+            editor.OnDeletePressed += () => RemoveProfileImage(editor);
+        }
+
+        private void OnOocImageChanged(byte[]? png)
+        {
+            var profile = Profile;
+            if (profile is null)
+                return;
+
+            Profile = profile.WithOocImage(png);
+            SetDirty();
         }
 
         private void OnOocNotesChange(string content)
@@ -102,6 +125,7 @@ namespace Content.Client.Lobby.UI
         private void UpdateOocNotesEdit()
         {
             _oocNotes?.SetNotes(Profile?.OocNotes ?? "");
+            _oocNotes?.SetOocImage(Profile?.OocImage, notify: false);
         }
 
         private void OnSettingChanged(string setting)

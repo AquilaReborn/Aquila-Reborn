@@ -1,45 +1,67 @@
+using Content.Client._Aquila.ProfileImage.Types;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface.Controllers;
 
 namespace Content.Client._Aquila.ProfileImage.UI;
 
 /// <summary>
-/// Keeps the profile image UI state and opens the profile image viewer window.
+/// Хранит состояние интерфейса изображений профиля и открывает окно просмотра изображения.
 /// </summary>
 public sealed class ProfileImageUIController : UIController
 {
-    private bool _detailsMode;
+    private ExamineImageMode _mode;
     private ProfileImageViewerWindow? _viewer;
 
     /// <summary>
-    /// Allows the profile image preview to be shown in the examine window that is currently open.
+    /// Текущий режим окна осмотра, в котором разрешено показывать превью изображения.
+    /// </summary>
+    public ExamineImageMode CurrentMode => _mode;
+
+    /// <summary>
+    /// Разрешает показ превью картинки персонажа в открытом окне "Подробности".
     /// </summary>
     public void SetDetailsMode()
     {
-        _detailsMode = true;
+        _mode = ExamineImageMode.Details;
     }
 
     /// <summary>
-    /// Forbids the profile image preview in examine windows.
+    /// Разрешает показ превью картинки из OOC заметок в открытом окне OOC заметок.
+    /// </summary>
+    public void SetOocNotesMode()
+    {
+        _mode = ExamineImageMode.OocNotes;
+    }
+
+    /// <summary>
+    /// Запрещает показ превью изображения в окнах осмотра.
+    /// </summary>
+    public void ResetMode()
+    {
+        _mode = ExamineImageMode.None;
+    }
+
+    /// <summary>
+    /// Сбрасывает текущий режим окна осмотра и запрещает показ превью.
     /// </summary>
     public void ResetDetailsMode()
     {
-        _detailsMode = false;
+        ResetMode();
     }
 
     /// <summary>
-    /// Checks whether the profile image preview is allowed in the examine window that is currently open.
+    /// Проверяет, разрешено ли превью картинки персонажа в открытом окне осмотра.
     /// </summary>
-    /// <returns><see langword="true"/> if the profile image preview is allowed.</returns>
+    /// <returns><see langword="true"/>, если открыто окно "Подробности".</returns>
     public bool IsDetailsMode()
     {
-        return _detailsMode;
+        return _mode == ExamineImageMode.Details;
     }
 
     /// <summary>
-    /// Shows the given texture in the profile image viewer, opening the window if it is closed.
+    /// Показывает переданную текстуру в окне просмотра изображения, открывая его при необходимости.
     /// </summary>
-    /// <param name="texture">Texture to display.</param>
+    /// <param name="texture">Текстура для показа.</param>
     public void OpenViewer(Texture texture)
     {
         var viewer = _viewer ?? new ProfileImageViewerWindow();

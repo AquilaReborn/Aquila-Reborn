@@ -260,6 +260,15 @@ namespace Content.Client.HealthAnalyzer.UI
                     Margin = new Thickness(0, 4),
                 });
 
+            // Aquila Change start
+            if (msg.Uncloneable == true)
+                ConditionsListContainer.AddChild(new RichTextLabel
+                {
+                    Text = Loc.GetString("condition-body-uncloneable", ("entity", Identity.Name(_target.Value, _entityManager))),
+                    Margin = new Thickness(0, 4),
+                });
+            // Aquila Change end
+
             foreach (var (bodyPart, isBleeding) in msg.Bleeding)
             {
                 if (!isBleeding)

@@ -149,11 +149,6 @@
       map: ["enum.GunVisualLayers.Mag"]
   - type: Item
     size: Small
-    inhandVisuals:
-      left:
-      - state: toy_magazine-1
-      right:
-      - state: toy_magazine-1
   - type: BallisticAmmoProvider
     capacity: 20
     whitelist:

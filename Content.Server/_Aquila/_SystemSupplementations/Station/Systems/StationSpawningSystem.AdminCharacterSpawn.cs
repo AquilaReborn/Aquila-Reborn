@@ -11,12 +11,12 @@ namespace Content.Server.Station.Systems;
 public sealed partial class StationSpawningSystem
 {
     /// <summary>
-    /// Spawns a humanoid body for the given profile and applies the appearance preset.
+    /// Создаёт гуманоидное тело для указанного профиля и применяет пресет внешности.
     /// </summary>
-    /// <param name="coordinates">Coordinates to spawn the body at.</param>
-    /// <param name="profile">Profile to apply to the body.</param>
-    /// <param name="preset">Appearance preset to apply, if any.</param>
-    /// <returns>The spawned body.</returns>
+    /// <param name="coordinates">Координаты для спавна тела.</param>
+    /// <param name="profile">Профиль, применяемый к телу.</param>
+    /// <param name="preset">Пресет внешности, если он указан.</param>
+    /// <returns>Заспавненное тело.</returns>
     public EntityUid SpawnAdminCharacterBody(EntityCoordinates coordinates, HumanoidCharacterProfile profile,
         HumanoidProfilePrototype? preset)
     {
@@ -32,17 +32,17 @@ public sealed partial class StationSpawningSystem
         if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))
             AddComp<DetailExaminableComponent>(uid).Content = profile.FlavorText;
 
-        _oocNotes.SetNotes(uid, profile.OocNotes);
-        ApplyProfileImage(uid, profile.ProfileImage);
+        _oocNotes.SetNotes(uid, profile.OocNotes, profile.OocImage != null);
+        ApplyProfileImage(uid, profile.ProfileImage, profile.OocImage);
         return uid;
     }
 
     /// <summary>
-    /// Equips the standard starting gear on an admin spawned body and finishes its spawn.
+    /// Экипирует стандартное стартовое снаряжение на теле, заспавненном администратором, и завершает его спавн.
     /// </summary>
-    /// <param name="uid">Body to equip.</param>
-    /// <param name="gear">Starting gear to equip, if any.</param>
-    /// <param name="profile">Profile the loadout is taken from.</param>
+    /// <param name="uid">Тело, которое нужно экипировать.</param>
+    /// <param name="gear">Стартовое снаряжение, если оно задано.</param>
+    /// <param name="profile">Профиль, из которого берётся набор снаряжения.</param>
     public void EquipAdminCharacterGear(EntityUid uid, StartingGearPrototype? gear, HumanoidCharacterProfile profile)
     {
         if (gear != null)

@@ -24,6 +24,7 @@ using Content.Server.Body.Systems;
 
 // Shitmed Change
 using System.Linq;
+using Content.Goobstation.Common.Cloning; // Aquila Change
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared._Shitmed.Medical.HealthAnalyzer;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
@@ -286,6 +287,7 @@ public sealed class HealthAnalyzerSystem : EntitySystem
 
         var bloodAmount = float.NaN; // Goobstation
         var unrevivable = false;
+        var uncloneable = false; // Aquila Change
         var bloodLow = false; // Goobstation
 
         if (TryComp<BloodstreamComponent>(target, out var bloodstream)) // Goobstation - Don't resolve twice
@@ -326,12 +328,18 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                 if (TryComp<UnrevivableComponent>(target, out var unrevivableComp) && unrevivableComp.Analyzable)
                     unrevivable = true;
 
+                // Aquila Change start
+                if (HasComp<UncloneableComponent>(target))
+                    uncloneable = true;
+                // Aquila Change end
+
                 _uiSystem.ServerSendUiMessage(healthAnalyzer, HealthAnalyzerUiKey.Key, new HealthAnalyzerBodyMessage(
                     GetNetEntity(target),
                     bodyTemperature,
                     bloodAmount,
                     scanMode,
                     unrevivable,
+                    uncloneable, // Aquila Change
                     bodyStatus,
                     bleeding,
                     vitalDamage, // Goobstation

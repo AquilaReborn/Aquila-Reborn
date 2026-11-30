@@ -9,6 +9,8 @@ condition-body-trauma-Dismemberment = • Удалён { $targetSymmetry }{ $tar
 condition-body-pain-decreased = • Нервы { $woundable } онемели.
 condition-body-pain-increased = • Нервы { $woundable } стали необычно чувствительными.
 condition-body-unrevivable = • У { $entity } слабое здоровье. Они не выдерживают разряд дефибриллятора.
+# Aquila Change
+condition-body-uncloneable = • У { $entity } аномальное строение тела. Клонирование невозможно.
 condition-body-bleeding = • У { $entity } кровотечение.
 condition-organ-damage-Normal = • { $organ } в основном в порядке.
 condition-organ-damage-Damaged = • { $organ } повреждён.

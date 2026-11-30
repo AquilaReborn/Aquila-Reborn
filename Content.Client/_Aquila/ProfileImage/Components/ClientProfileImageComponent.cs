@@ -4,14 +4,19 @@ using Content.Client._Aquila.ProfileImage.Systems;
 namespace Content.Client._Aquila.ProfileImage.Components;
 
 /// <summary>
-/// Stores the profile image that the server has sent for an entity, including the negative answer.
+/// Хранит изображения профиля, которые сервер прислал для сущности, включая отрицательный ответ.
 /// </summary>
 [RegisterComponent]
 [Access(typeof(ProfileImageClientSystem), typeof(ExamineSystem), Other = AccessPermissions.None)]
 public sealed partial class ClientProfileImageComponent : Component
 {
     /// <summary>
-    /// Encoded PNG data of the profile image, or <see langword="null"/> when the entity has no image.
+    /// PNG-данные картинки персонажа или <see langword="null"/>, если картинки нет.
     /// </summary>
     public byte[]? Png;
+
+    /// <summary>
+    /// PNG-данные картинки для OOC заметок или <see langword="null"/>, если картинки нет.
+    /// </summary>
+    public byte[]? OocPng;
 }
