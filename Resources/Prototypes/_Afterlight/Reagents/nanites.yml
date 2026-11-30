@@ -32,8 +32,8 @@
       effects:
       - !type:HealthChange
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Synth ]
+        - !type:TagCondition # Aquila Change
+          tag: Synth # Aquila Change
         - !type:ReagentCondition
           reagent: Nanites
           max: 10.5
@@ -47,24 +47,24 @@
             Cellular: -1.5
       - !type:ModifyBleed
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Synth ]
+        - !type:TagCondition # Aquila Change
+          tag: Synth # Aquila Change
         - !type:ReagentCondition
           reagent: Nanites
           max: 10.5
         amount: -0.375
       - !type:ModifyBloodLevel
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Synth ]
+        - !type:TagCondition # Aquila Change
+          tag: Synth # Aquila Change
         - !type:ReagentCondition
           reagent: Nanites
           max: 10.5
         amount: 1.5
       - !type:HealthChange
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Synth ]
+        - !type:TagCondition # Aquila Change
+          tag: Synth # Aquila Change
         - !type:ReagentCondition
           reagent: Nanites
           min: 10.5
@@ -76,13 +76,13 @@
         - !type:ReagentCondition
           reagent: Nanites
           min: 10.5
-        - !type:MetabolizerTypeCondition
-          type: [ Synth ]
+        - !type:TagCondition # Aquila Change
+          tag: Synth # Aquila Change
         amount: 0.15
       - !type:Jitter
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Synth ]
+        - !type:TagCondition # Aquila Change
+          tag: Synth # Aquila Change
         - !type:ReagentCondition
           reagent: Nanites
           min: 10.5
@@ -90,17 +90,17 @@
       effects:
       - !type:HealthChange
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Synth ]
-          inverted: true
+        - !type:TagCondition # Aquila Change
+          tag: Synth # Aquila Change
+          inverted: true # Aquila Change
         damage:
           groups:
             Brute: 3
       - !type:Emote
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Synth ]
-          inverted: true
+        - !type:TagCondition # Aquila Change
+          tag: Synth # Aquila Change
+          inverted: true # Aquila Change
         emote: Scream
         probability: 0.2
   footstepSound:

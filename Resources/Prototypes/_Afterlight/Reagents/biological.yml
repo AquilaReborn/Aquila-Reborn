@@ -15,18 +15,18 @@
       - !type:SatiateThirst
         factor: 0.25
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Synth ]
+        - !type:TagCondition # Aquila Change
+          tag: Synth # Aquila Change
       - !type:HealthChange
         damage:
           types:
             Poison: 0.25
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Synth ]
-          inverted: true
+        - !type:TagCondition # Aquila Change
+          tag: Synth # Aquila Change
+          inverted: true # Aquila Change
       - !type:ModifyBloodLevel
         amount: 0.45
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Synth ]
+        - !type:TagCondition # Aquila Change
+          tag: Synth # Aquila Change

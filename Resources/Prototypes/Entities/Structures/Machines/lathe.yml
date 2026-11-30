@@ -463,6 +463,7 @@
     - PartsStatic
     - CablesStatic
     - PowerCellsStatic
+    - SynthOrgansStatic # Aquila Change
     dynamicPacks:
     - Robotics
     - BorgModules
@@ -721,6 +722,7 @@
     - GrenadeTriggersStatic
     # Einstein Engines Packs
     - SyringeCase
+    - SynthOrgansStatic # Aquila Change
     dynamicPacks:
     - CompactDefib # Aquila Compact Defibrillator # Aquila Change
     - Chemistry
