@@ -29,11 +29,6 @@ public sealed partial class HumanoidCharacterProfile
     public byte[]? ProfileImage { get; set; }
 
     /// <summary>
-    /// PNG-изображение, прикреплённое к ООС-заметкам персонажа.
-    /// </summary>
-    public byte[]? OocImage { get; set; }
-
-    /// <summary>
     /// Возвращает копию профиля с новыми ООС-заметками.
     /// </summary>
     public HumanoidCharacterProfile WithOocNotes(string oocNotes)
@@ -47,14 +42,6 @@ public sealed partial class HumanoidCharacterProfile
     public HumanoidCharacterProfile WithProfileImage(byte[]? image)
     {
         return new(this) { ProfileImage = image is { Length: > 0 } ? image : null };
-    }
-
-    /// <summary>
-    /// Возвращает копию профиля с новым изображением для ООС-заметок.
-    /// </summary>
-    public HumanoidCharacterProfile WithOocImage(byte[]? image)
-    {
-        return new(this) { OocImage = image is { Length: > 0 } ? image : null };
     }
 
     /// <summary>
@@ -86,11 +73,6 @@ public sealed partial class HumanoidCharacterProfile
     private byte[]? GetValidProfileImage()
     {
         return PngHelper.TryValidateProfileImage(ProfileImage) ? ProfileImage : null;
-    }
-
-    private byte[]? GetValidOocImage()
-    {
-        return PngHelper.TryValidateProfileImage(OocImage) ? OocImage : null;
     }
 
     private ProtoId<BarkPrototype> GetValidBarkVoice(IPrototypeManager prototypeManager)

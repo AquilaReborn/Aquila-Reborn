@@ -1060,11 +1060,6 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("BLOB")
                         .HasColumnName("profile_image");
 
-                    // Aquila Change
-                    b.Property<byte[]>("OocImage")
-                        .HasColumnType("BLOB")
-                        .HasColumnName("ooc_image");
-
                     b.Property<string>("Sex")
                         .IsRequired()
                         .HasColumnType("TEXT")

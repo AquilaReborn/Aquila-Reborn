@@ -1,14 +1,13 @@
 using Content.Client.Examine;
 using Content.Client._Aquila.ProfileImage.Components;
 using Content.Client._Aquila.ProfileImage.UI;
-using Content.Shared._Aquila.OocNotes;
 using Content.Shared._Aquila.ProfileImage.Events;
 using Robust.Client.UserInterface;
 
 namespace Content.Client._Aquila.ProfileImage.Systems;
 
 /// <summary>
-/// Запрашивает у сервера изображения профиля осматриваемых сущностей.
+/// Запрашивает у сервера изображение профиля осматриваемых сущностей.
 /// </summary>
 public sealed class ProfileImageClientSystem : EntitySystem
 {
@@ -20,7 +19,6 @@ public sealed class ProfileImageClientSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<DetailsExamineOpenedEvent>(OnDetailsExamineOpened);
-        SubscribeLocalEvent<OocNotesExamineOpenedEvent>(OnOocNotesExamineOpened);
         SubscribeNetworkEvent<ProfileImageResponseEvent>(OnProfileImageResponse);
     }
 
@@ -34,28 +32,10 @@ public sealed class ProfileImageClientSystem : EntitySystem
             return;
         }
 
-        RequestProfileImage(args.Target);
-    }
-
-    private void OnOocNotesExamineOpened(OocNotesExamineOpenedEvent args)
-    {
-        _ui.GetUIController<ProfileImageUIController>().SetOocNotesMode();
-
-        if (TryComp<ClientProfileImageComponent>(args.Target, out var cached))
-        {
-            _examine.ShowOocNotesImage(args.Target, cached.OocPng);
-            return;
-        }
-
-        RequestProfileImage(args.Target);
-    }
-
-    private void RequestProfileImage(EntityUid target)
-    {
-        if (!_examine.CanRequestExamineAquila(target))
+        if (!_examine.CanRequestExamineAquila(args.Target))
             return;
 
-        RaiseNetworkEvent(new RequestProfileImageEvent(GetNetEntity(target)));
+        RaiseNetworkEvent(new RequestProfileImageEvent(GetNetEntity(args.Target)));
     }
 
     private void OnProfileImageResponse(ProfileImageResponseEvent args)
@@ -63,11 +43,7 @@ public sealed class ProfileImageClientSystem : EntitySystem
         if (!TryGetEntity(args.Target, out var entity))
             return;
 
-        var comp = EnsureComp<ClientProfileImageComponent>(entity.Value);
-        comp.Png = args.Png;
-        comp.OocPng = args.OocPng;
-
+        EnsureComp<ClientProfileImageComponent>(entity.Value).Png = args.Png;
         _examine.ShowProfileImage(entity.Value, args.Png);
-        _examine.ShowOocNotesImage(entity.Value, args.OocPng);
     }
 }

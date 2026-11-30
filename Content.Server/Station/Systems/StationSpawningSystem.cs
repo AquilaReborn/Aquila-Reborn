@@ -147,8 +147,8 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem 
                 AddComp<DetailExaminableComponent>(entity.Value).Content = profile.FlavorText;
             }
 
-            _oocNotes.SetNotes(entity.Value, profile.OocNotes, profile.OocImage != null); // Aquila Change
-            ApplyProfileImage(entity.Value, profile.ProfileImage, profile.OocImage); // Aquila Change
+            _oocNotes.SetNotes(entity.Value, profile.OocNotes); // Aquila Change
+            ApplyProfileImage(entity.Value, profile.ProfileImage); // Aquila Change
         }
 
         if (loadout != null)

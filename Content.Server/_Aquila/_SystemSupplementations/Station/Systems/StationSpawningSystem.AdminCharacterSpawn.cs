@@ -32,8 +32,8 @@ public sealed partial class StationSpawningSystem
         if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))
             AddComp<DetailExaminableComponent>(uid).Content = profile.FlavorText;
 
-        _oocNotes.SetNotes(uid, profile.OocNotes, profile.OocImage != null);
-        ApplyProfileImage(uid, profile.ProfileImage, profile.OocImage);
+        _oocNotes.SetNotes(uid, profile.OocNotes);
+        ApplyProfileImage(uid, profile.ProfileImage);
         return uid;
     }
 

@@ -297,7 +297,6 @@ namespace Content.Server.Database
             {
                 OocNotes = profile.OocNotes ?? string.Empty, // Aquila Change
                 ProfileImage = profile.ProfileImage, // Aquila Change
-                OocImage = profile.OocImage, // Aquila Change
                 BarkVoice = barkVoice, // Aquila Change
                 Height = profile.Height, // Aquila Change
                 Width = profile.Width, // Aquila Change
@@ -319,7 +318,6 @@ namespace Content.Server.Database
             profile.FlavorText = humanoid.FlavorText;
             profile.OocNotes = humanoid.OocNotes; // Aquila Change
             profile.ProfileImage = humanoid.ProfileImage; // Aquila Change
-            profile.OocImage = humanoid.OocImage; // Aquila Change
             profile.Height = humanoid.Height; // Aquila Change
             profile.Width = humanoid.Width; // Aquila Change
             profile.Species = humanoid.Species;

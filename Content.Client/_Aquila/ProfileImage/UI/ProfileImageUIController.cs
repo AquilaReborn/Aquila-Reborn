@@ -1,61 +1,39 @@
-using Content.Client._Aquila.ProfileImage.Types;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface.Controllers;
 
 namespace Content.Client._Aquila.ProfileImage.UI;
 
 /// <summary>
-/// Хранит состояние интерфейса изображений профиля и открывает окно просмотра изображения.
+/// Хранит состояние интерфейса изображения профиля и открывает окно просмотра изображения.
 /// </summary>
 public sealed class ProfileImageUIController : UIController
 {
-    private ExamineImageMode _mode;
+    private bool _detailsMode;
     private ProfileImageViewerWindow? _viewer;
-
-    /// <summary>
-    /// Текущий режим окна осмотра, в котором разрешено показывать превью изображения.
-    /// </summary>
-    public ExamineImageMode CurrentMode => _mode;
 
     /// <summary>
     /// Разрешает показ превью картинки персонажа в открытом окне "Подробности".
     /// </summary>
     public void SetDetailsMode()
     {
-        _mode = ExamineImageMode.Details;
+        _detailsMode = true;
     }
 
     /// <summary>
-    /// Разрешает показ превью картинки из OOC заметок в открытом окне OOC заметок.
-    /// </summary>
-    public void SetOocNotesMode()
-    {
-        _mode = ExamineImageMode.OocNotes;
-    }
-
-    /// <summary>
-    /// Запрещает показ превью изображения в окнах осмотра.
-    /// </summary>
-    public void ResetMode()
-    {
-        _mode = ExamineImageMode.None;
-    }
-
-    /// <summary>
-    /// Сбрасывает текущий режим окна осмотра и запрещает показ превью.
+    /// Запрещает показ превью картинки персонажа в окнах осмотра.
     /// </summary>
     public void ResetDetailsMode()
     {
-        ResetMode();
+        _detailsMode = false;
     }
 
     /// <summary>
     /// Проверяет, разрешено ли превью картинки персонажа в открытом окне осмотра.
     /// </summary>
-    /// <returns><see langword="true"/>, если открыто окно "Подробности".</returns>
+    /// <returns><see langword="true"/>, если превью картинки разрешено.</returns>
     public bool IsDetailsMode()
     {
-        return _mode == ExamineImageMode.Details;
+        return _detailsMode;
     }
 
     /// <summary>

@@ -17,14 +17,13 @@ public sealed class OocNotesSystem : EntitySystem
     }
 
     /// <summary>
-    /// Устанавливает текст OOC заметок и сохраняет компонент, если у сущности есть изображение.
+    /// Устанавливает текст OOC заметок сущности.
     /// </summary>
     /// <param name="uid">Сущность, которой задаются заметки.</param>
     /// <param name="content">Текст заметок.</param>
-    /// <param name="hasImage">Есть ли у сущности изображение для вкладки OOC заметок.</param>
-    public void SetNotes(EntityUid uid, string content, bool hasImage)
+    public void SetNotes(EntityUid uid, string content)
     {
-        if (string.IsNullOrWhiteSpace(content) && !hasImage)
+        if (string.IsNullOrWhiteSpace(content))
         {
             RemComp<OocNotesComponent>(uid);
             return;
@@ -50,15 +49,9 @@ public sealed class OocNotesSystem : EntitySystem
                 markup.PushColor(Color.FromHex("#8C9C90"));
                 markup.AddText(Loc.GetString("ooc-notes-examine-header"));
                 markup.Pop();
-
-                if (!string.IsNullOrWhiteSpace(ent.Comp.Content))
-                {
-                    markup.PushNewline();
-                    markup.AddText(ent.Comp.Content);
-                }
-
+                markup.PushNewline();
+                markup.AddText(ent.Comp.Content);
                 _examine.SendExamineTooltip(user, ent, markup, false, false);
-                RaiseLocalEvent(new OocNotesExamineOpenedEvent(ent));
             },
             Text = Loc.GetString("ooc-notes-verb-text"),
             Category = VerbCategory.Examine,

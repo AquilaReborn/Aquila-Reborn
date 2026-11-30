@@ -18,7 +18,6 @@ public sealed partial class HumanoidProfileEditor
     private BoxContainer? _profileImageFallbackTab;
 
     private bool _profileImageBusy;
-    private bool _oocImageBusy;
 
     private void InitializeProfileImage()
     {
@@ -26,8 +25,8 @@ public sealed partial class HumanoidProfileEditor
         _profileImageEditor = editor;
         editor.SetSectionTitle(Loc.GetString(ProfileImageSectionLoc));
         editor.OnImportPressed += () => ImportProfileImage(editor);
-        editor.OnExportPressed += () => ExportProfileImage(editor);
-        editor.OnDeletePressed += () => RemoveProfileImage(editor);
+        editor.OnExportPressed += ExportProfileImage;
+        editor.OnDeletePressed += RemoveProfileImage;
 
         UpdateProfileImage();
     }
@@ -95,10 +94,10 @@ public sealed partial class HumanoidProfileEditor
 
     private async void ImportProfileImage(ProfileImageEditor editor)
     {
-        if (IsImageBusy(editor) || Profile == null)
+        if (IsImageBusy() || Profile == null)
             return;
 
-        SetImageBusy(editor, true);
+        SetImageBusy(true);
         try
         {
             var png = await _entManager.System<ImageTransferSystem>().ImportPngAsync(ImageLimits.Profile);
@@ -117,50 +116,38 @@ public sealed partial class HumanoidProfileEditor
             if (profile == null)
                 return;
 
-            if (IsOocImageEditor(editor))
-            {
-                _oocNotes?.SetOocImage(png);
-                return;
-            }
-
             Profile = profile.WithProfileImage(png);
             SetDirty();
             UpdateProfileImage();
         }
         finally
         {
-            SetImageBusy(editor, false);
+            SetImageBusy(false);
         }
     }
 
-    private async void ExportProfileImage(ProfileImageEditor editor)
+    private async void ExportProfileImage()
     {
-        var data = GetProfileImage(editor);
-        if (IsImageBusy(editor) || data == null)
+        var data = GetProfileImage();
+        if (IsImageBusy() || data == null)
             return;
 
-        SetImageBusy(editor, true);
+        SetImageBusy(true);
         try
         {
             await _entManager.System<ImageTransferSystem>().ExportPngAsync(data);
         }
         finally
         {
-            SetImageBusy(editor, false);
+            SetImageBusy(false);
         }
     }
 
-    private void RemoveProfileImage(ProfileImageEditor editor)
+    private void RemoveProfileImage()
     {
         var profile = Profile;
         if (profile == null)
             return;
-
-        if (IsOocImageEditor(editor))
-        {
-            _oocNotes?.SetOocImage(null);
-            return;
-        }
 
         Profile = profile.WithProfileImage(null);
         SetDirty();
@@ -189,30 +176,18 @@ public sealed partial class HumanoidProfileEditor
         editor.SetExportEnabled(true);
     }
 
-    private byte[]? GetProfileImage(ProfileImageEditor editor)
+    private byte[]? GetProfileImage()
     {
-        return IsOocImageEditor(editor) ? Profile?.OocImage : Profile?.ProfileImage;
+        return Profile?.ProfileImage;
     }
 
-    private bool IsOocImageEditor(ProfileImageEditor editor)
+    private bool IsImageBusy()
     {
-        var oocNotes = _oocNotes;
-        return oocNotes != null && ReferenceEquals(oocNotes.ImageEditor, editor);
+        return _profileImageBusy;
     }
 
-    private bool IsImageBusy(ProfileImageEditor editor)
+    private void SetImageBusy(bool busy)
     {
-        return IsOocImageEditor(editor) ? _oocImageBusy : _profileImageBusy;
-    }
-
-    private void SetImageBusy(ProfileImageEditor editor, bool busy)
-    {
-        if (IsOocImageEditor(editor))
-        {
-            _oocImageBusy = busy;
-            return;
-        }
-
         _profileImageBusy = busy;
     }
 
