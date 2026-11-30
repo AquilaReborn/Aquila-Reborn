@@ -1,0 +1,84 @@
+<Document>
+
+  # Бокс
+
+  <Box>
+    <GuideEntityEmbed Entity="BoxingManual" Caption=""/>
+  </Box>
+
+  Бокс — это [textlink="боевое искусство" link="MartialArts"], построенное на сериях ударов и надёжной защите.
+  Боксёр чередует обычный и ускоренный удар, завершая двоечку апперкотом, а между сериями держит руки у лица, чтобы встретить чужой удар стойкой.
+  Учебник бокса можно приобрести в аплинке.
+
+  ## Особые способности
+
+  ### Тяжелые кулаки
+
+  Удары боксера наносят больше урона.
+
+  ### Ритм серии
+
+  Первый удар в серии обычный, а второй даётся быстрее. Третий удар идёт в привычном темпе, поэтому серии удобно повторять, пробив вторую двоечку.
+
+
+  ### Защитная стойка
+
+  <Box>
+    <GuideEntityEmbed Entity="GuidebookBoxingGuard" Caption=""/>
+  </Box>
+
+  Подняв руки, боксёр некоторое время снижает входящий урон и урон выносливости. Пока стойка активна, отображется иконка с красными перчатками.
+
+  ### Восьмой счёт
+
+  Даже будучи сбитым с ног, боксёр может подняться по счёту и сразу принять защитную стойку.
+
+  ## Комбо-атаки
+
+  ### Двоечка
+
+  <Box>
+    <GuideEntityEmbed Entity="GuidebookHarm" Caption=""/>
+    <GuideEntityEmbed Entity="GuidebookHarm" Caption=""/>
+  </Box>
+
+  Два быстких удара подряд. После удачной серии боксёр ненадолго ускоряется.
+
+  ### Апперкот
+
+  <Box>
+    <GuideEntityEmbed Entity="GuidebookHarm" Caption=""/>
+    <GuideEntityEmbed Entity="GuidebookHarm" Caption=""/>
+    <GuideEntityEmbed Entity="GuidebookDisarm" Caption=""/>
+  </Box>
+
+  Продолжение двоечки. Работает только на стоящих противников: валит противника с ног, выбивает предметы из рук и отбрасывает, нанося дополнительный урон.
+
+  ### Защитная стойка
+
+  <Box>
+    <GuideEntityEmbed Entity="GuidebookDisarm" Caption=""/>
+    <GuideEntityEmbed Entity="GuidebookDisarm" Caption=""/>
+  </Box>
+
+  Толчок наносит урон и урон выносливости, а затем боксёр принимает стойку, снижающую входящий урон.
+
+  ### Удар по ушам
+
+  <Box>
+    <GuideEntityEmbed Entity="GuidebookGrab" Caption=""/>
+    <GuideEntityEmbed Entity="GuidebookGrab" Caption=""/>
+  </Box>
+
+  Боксёр сжимает голову противника руками и бьёт по ушам, выматывая и замедляя его.
+
+  ### Восьмой счёт
+
+  <Box>
+    <GuideEntityEmbed Entity="GuidebookDisarm" Caption=""/>
+    <GuideEntityEmbed Entity="GuidebookDisarm" Caption=""/>
+  </Box>
+
+  Должен быть нацелен на самого себя, может быть выполнен только лёжа: поднимает боксёра на ноги и на время короткое время включает защитную стойку.
+
+</Document>

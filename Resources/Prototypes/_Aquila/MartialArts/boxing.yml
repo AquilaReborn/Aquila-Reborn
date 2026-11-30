@@ -39,8 +39,9 @@
   event: !type:BoxingUppercutPerformedEvent
     sound:
       path: /Audio/Weapons/genhit3.ogg
-  extraDamage: 10
-  paralyzeTime: 2
+  extraDamage: 15
+  staminaDamage: 30
+  paralyzeTime: 1
   dropItems: true
   thrownSpeed: 7
 

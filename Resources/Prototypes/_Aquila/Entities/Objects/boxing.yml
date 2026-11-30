@@ -17,3 +17,6 @@
   - type: StaticPrice
     price: 3000
   - type: GrantBoxing
+  - type: GuideHelp
+    guides:
+    - Boxing
