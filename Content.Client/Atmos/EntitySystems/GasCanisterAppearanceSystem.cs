@@ -8,7 +8,7 @@ namespace Content.Client.Atmos.EntitySystems;
 /// <summary>
 /// Used to change the appearance of gas canisters.
 /// </summary>
-public sealed class GasCanisterAppearanceSystem : VisualizerSystem<GasCanisterComponent>
+public sealed partial class GasCanisterAppearanceSystem : VisualizerSystem<GasCanisterComponent> // Aquila Change
 {
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
 
@@ -22,7 +22,7 @@ public sealed class GasCanisterAppearanceSystem : VisualizerSystem<GasCanisterCo
 
         // Create the given prototype and get its first layer.
         var tempUid = Spawn(protoName);
-        SpriteSystem.LayerSetRsiState(uid, 0, SpriteSystem.LayerGetRsiState(tempUid, 0));
+        ApplyCanisterStyle(uid, tempUid); // Aquila Change
         QueueDel(tempUid);
     }
 }
