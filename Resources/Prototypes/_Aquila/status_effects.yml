@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Aquila - Boxing
+
+- type: statusEffect
+  id: BoxingGuard
+  alert: BoxingGuard
+  alwaysAllowed: true

@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Aquila - Boxing
+
+- type: martialArt
+  id: Boxing
+  martialArtsForm: Boxing
+  roundstartCombos: BoxingMoves
+  baseDamageModifier: 8
+
+- type: comboList
+  id: BoxingMoves
+  combos:
+  - BoxingDouble
+  - BoxingUppercut
+  - BoxingGuard
+  - BoxingEarClap
+  - BoxingEighthCount
+
+- type: combo
+  id: BoxingDouble
+  name: Double
+  martialArtsForm: Boxing
+  attacks:
+  - Harm
+  - Harm
+  event: !type:BoxingDoublePerformedEvent
+    sound:
+      path: /Audio/Weapons/genhit2.ogg
+
+- type: combo
+  id: BoxingUppercut
+  name: Uppercut
+  martialArtsForm: Boxing
+  attacks:
+  - Harm
+  - Harm
+  - Disarm
+  event: !type:BoxingUppercutPerformedEvent
+    sound:
+      path: /Audio/Weapons/genhit3.ogg
+  extraDamage: 10
+  paralyzeTime: 2
+  dropItems: true
+  thrownSpeed: 7
+
+- type: combo
+  id: BoxingGuard
+  name: Guard
+  martialArtsForm: Boxing
+  attacks:
+  - Disarm
+  - Disarm
+  event: !type:BoxingGuardPerformedEvent
+    sound:
+      path: /Audio/Weapons/genhit1.ogg
+  extraDamage: 10
+  staminaDamage: 30
+
+- type: combo
+  id: BoxingEarClap
+  name: Ear Clap
+  martialArtsForm: Boxing
+  attacks:
+  - Grab
+  - Grab
+  event: !type:BoxingEarClapPerformedEvent
+    sound:
+      path: /Audio/Weapons/genhit2.ogg
+  extraDamage: 10
+  staminaDamage: 35
+
+- type: combo
+  id: BoxingEighthCount
+  name: Eighth Count
+  martialArtsForm: Boxing
+  attacks:
+  - Disarm
+  - Disarm
+  event: !type:BoxingEighthCountPerformedEvent
+    guardDuration: 3
+  performOnSelf: true
+  canDoWhileProne: true
