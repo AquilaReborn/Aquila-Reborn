@@ -1,6 +1,8 @@
 - type: latheRecipe
   id: SynthOrganHeart
   result: OrganSynthHeart
+  categories:
+  - Robotics
   completetime: 10
   materials:
     Steel: 300
@@ -10,6 +12,8 @@
 - type: latheRecipe
   id: SynthOrganLungs
   result: OrganSynthLungs
+  categories:
+  - Robotics
   completetime: 10
   materials:
     Steel: 300
@@ -19,6 +23,8 @@
 - type: latheRecipe
   id: SynthOrganLiver
   result: OrganSynthLiver
+  categories:
+  - Robotics
   completetime: 10
   materials:
     Steel: 250
@@ -28,6 +34,8 @@
 - type: latheRecipe
   id: SynthOrganKidneys
   result: OrganSynthKidneys
+  categories:
+  - Robotics
   completetime: 8
   materials:
     Steel: 250
@@ -37,6 +45,8 @@
 - type: latheRecipe
   id: SynthOrganPowerCell
   result: OrganSynthPowerCell
+  categories:
+  - Robotics
   completetime: 12
   materials:
     Steel: 300

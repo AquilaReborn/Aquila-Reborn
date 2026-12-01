@@ -73,7 +73,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     private readonly Dictionary<Color, List<(Vector2, string)>> _strings = new();
     private readonly List<ShuttleExclusionObject> _viewportExclusions = new();
 
-    public ShuttleMapControl() : base(256f, 1024f, 1024f) // Frontier edit
+    public ShuttleMapControl() : base(16f, 1024f, 256f) // Aquila Change: closer initial zoom and finer zoom-in
     {
         RobustXamlLoader.Load(this);
         _mapSystem = EntManager.System<SharedMapSystem>();
@@ -138,13 +138,18 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
     protected override void MouseWheel(GUIMouseWheelEventArgs args)
     {
+        // Aquila Change start
         // Scroll handles FTL rotation if you're in FTL mode.
-        if (FtlMode)
-        {
-            _ftlAngle -= Angle.FromDegrees(15f) * args.Delta.Y; // Mono Edit: Subtract instead of add to preserve clockwise rotation when scrolling up. (positive angles are actually counter-clockwise)
-            _ftlAngle = _ftlAngle.Reduced();
+        // if (FtlMode)
+        // {
+        //     _ftlAngle -= Angle.FromDegrees(15f) * args.Delta.Y; // Mono Edit: Subtract instead of add to preserve clockwise rotation when scrolling up. (positive angles are actually counter-clockwise)
+        //     _ftlAngle = _ftlAngle.Reduced();
+        //     return;
+        // }
+        // Aquila Change end
+
+        if (RotateFtlOnShiftWheel(args)) // Aquila Change
             return;
-        }
 
         base.MouseWheel(args);
     }
@@ -260,9 +265,12 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         var viewportObjects = GetViewportMapObjects(matty, mapObjects);
         _viewportExclusions.Clear();
 
+        DrawMapGrid(handle, matty, viewBox); // Aquila Change
+        DrawScanWave(handle, matty); // Aquila Change
+
         // Draw our FTL range + no FTL zones
         // Do it up here because we want this layered below most things.
-        if (FtlMode)
+        if (FtlMode || FtlPreview) // Aquila Change
         {
             if (EntManager.TryGetComponent<TransformComponent>(_shuttleEntity, out var shuttleXform))
             {
@@ -412,7 +420,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         var mouseLocalPos = GetLocalPosition(mousePos);
 
         // Draw dotted line from our own shuttle entity to mouse.
-        if (FtlMode)
+        if (FtlMode || FtlPreview) // Aquila Change
         {
             if (mousePos.Window != WindowId.Invalid)
             {

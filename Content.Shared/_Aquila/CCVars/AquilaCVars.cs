@@ -3,7 +3,7 @@ using Robust.Shared.Configuration;
 namespace Content.Shared._Aquila.CCVars;
 
 [CVarDefs]
-public sealed class AquilaCVars
+public sealed partial class AquilaCVars
 {
     /// <summary>
     ///     Список ID пресетов через запятую, при которых работают команды sotroundprepare и sotroundstart.

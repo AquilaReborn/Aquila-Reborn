@@ -9,6 +9,7 @@
         <BoxContainer Name="LibraryActions" Access="Internal" SeparationOverride="8">
             <Button Name="PlayButton" Access="Internal" Text="{Loc 'aquila-replay-library-play'}" Disabled="True" />
             <Button Name="BrowseButton" Access="Internal" Text="{Loc 'aquila-replay-library-browse'}" />
+            <Button Name="OpenFolderButton" Access="Internal" Text="{Loc 'aquila-replay-library-open-folder'}" />
             <Button Name="RefreshButton" Access="Internal" Text="{Loc 'aquila-replay-library-refresh'}" />
         </BoxContainer>
         <BoxContainer Name="DisconnectConfirmation" Access="Internal" Orientation="Vertical"

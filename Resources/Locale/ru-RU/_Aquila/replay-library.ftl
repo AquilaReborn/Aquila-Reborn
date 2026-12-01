@@ -1,6 +1,8 @@
 aquila-replay-library-title = Библиотека реплеев
 aquila-replay-library-play = Смотреть
 aquila-replay-library-browse = Открыть ZIP…
+aquila-replay-library-open-folder = Открыть папку
+aquila-replay-library-open-folder-error = Не удалось открыть папку реплеев.
 aquila-replay-library-refresh = Обновить
 aquila-replay-library-empty = В папке реплеев нет ZIP-архивов.
 aquila-replay-library-list-error = Не удалось прочитать папку реплеев.

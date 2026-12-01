@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
+using Content.Server._Aquila.Shuttles.Events; // Aquila Change
 using Content.Server.Shuttles.Components;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Audio;
@@ -98,6 +99,8 @@ public sealed partial class ShuttleSystem
             || TerminatingOrDeleted(args.OtherEntity) || EntityManager.IsQueuedForDeletion(args.OtherEntity)
         )
             return;
+
+        RaiseLocalEvent(new ShuttleCollisionEvent(uid, args.OtherEntity)); // Aquila Change
 
         if (!_gridQuery.TryComp(args.OurEntity, out var ourGrid) ||
             !_gridQuery.TryComp(args.OtherEntity, out var otherGrid)

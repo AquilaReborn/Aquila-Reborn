@@ -8,7 +8,7 @@ public sealed partial class MantisBladeVisualsSystem
     private bool TryGetBladePart(EntityUid blade, [NotNullWhen(true)] out BodyPartComponent? part)
     {
         part = null;
-        if (blade == EntityUid.Invalid || Deleted(blade) || !TryComp<TransformComponent>(blade, out var bladeTransform))
+        if (blade == EntityUid.Invalid || Deleted(blade) || !TryComp(blade, out TransformComponent? bladeTransform))
             return false;
         return TryComp<BodyPartComponent>(bladeTransform.ParentUid, out part);
     }

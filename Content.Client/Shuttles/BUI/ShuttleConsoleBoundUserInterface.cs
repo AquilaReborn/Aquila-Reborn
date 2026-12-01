@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client._Aquila.Shuttles.UI; // Aquila Change
 using Content.Client.Shuttles.UI;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Events;
@@ -13,7 +14,7 @@ namespace Content.Client.Shuttles.BUI;
 public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterface // Frontier: added partial
 {
     [ViewVariables]
-    private ShuttleConsoleWindow? _window;
+    private CockpitWindow? _window; // Aquila Change
 
     public ShuttleConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -22,12 +23,14 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
     protected override void Open()
     {
         base.Open();
-        _window = this.CreateWindow<ShuttleConsoleWindow>();
+        _window = this.CreateWindow<CockpitWindow>(); // Aquila Change
 
         _window.RequestFTL += OnFTLRequest;
         _window.RequestBeaconFTL += OnFTLBeaconRequest;
-        _window.DockRequest += OnDockRequest;
         _window.UndockRequest += OnUndockRequest;
+        _window.ToggleThrustersRequested += () => SendMessage(new ShuttleConsoleToggleThrustersMessage()); // Aquila Change
+        _window.AutoDockRequested += (own, target) => SendMessage(new ShuttleConsoleAutoDockMessage(own, target)); // Aquila Change
+        _window.AutoDockCancelRequested += () => SendMessage(new ShuttleConsoleCancelAutoDockMessage()); // Aquila Change
         NfOpen(); // Frontier
     }
 
@@ -36,15 +39,6 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         SendMessage(new UndockRequestMessage()
         {
             DockEntity = entity,
-        });
-    }
-
-    private void OnDockRequest(NetEntity entity, NetEntity target)
-    {
-        SendMessage(new DockRequestMessage()
-        {
-            DockEntity = entity,
-            TargetDockEntity = target,
         });
     }
 

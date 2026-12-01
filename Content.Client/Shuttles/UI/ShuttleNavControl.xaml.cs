@@ -76,7 +76,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
     private float _lastFireTime;
     private const float FireRateLimit = 0.1f; // 100ms between shots
 
-    public ShuttleNavControl() : base(64f, 256f, 256f)
+    public ShuttleNavControl() : base(4f, 256f, 256f) // Aquila Change
     {
         RobustXamlLoader.Load(this);
         _shuttles = EntManager.System<SharedShuttleSystem>();
@@ -486,6 +486,8 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
             DrawGrid(handle, curGridToView, grid, labelColor);
             DrawDocks(handle, gUid, curGridToView);
         }
+
+        DrawDockLine(handle, worldToShuttle * shuttleToView); // Aquila Change
 
         // If we've set the controlling console, and it's on a different grid
         // to the shuttle itself, then draw an additional marker to help the

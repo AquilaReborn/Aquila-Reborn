@@ -1,6 +1,8 @@
 aquila-replay-library-title = Replay Library
 aquila-replay-library-play = Play
 aquila-replay-library-browse = Open ZIP…
+aquila-replay-library-open-folder = Open folder
+aquila-replay-library-open-folder-error = Could not open the replay folder.
 aquila-replay-library-refresh = Refresh
 aquila-replay-library-empty = No ZIP archives in the replay folder.
 aquila-replay-library-list-error = Could not read the replay folder.

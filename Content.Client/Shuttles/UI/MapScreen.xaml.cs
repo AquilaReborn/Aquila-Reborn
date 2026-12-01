@@ -215,6 +215,7 @@ public sealed partial class MapScreen : BoxContainer
 
         RebuildMapObjects();
         BumpMapDequeue();
+        StartMapScan(); // Aquila Change
 
         _nextPing = _timing.CurTime + _pingCooldown;
         MapRebuildButton.Disabled = true;
@@ -240,6 +241,8 @@ public sealed partial class MapScreen : BoxContainer
         _pendingMapObjects.Clear();
         _mapObjects.Clear();
         _mapHeadings.Clear();
+
+        StopMapScan(); // Aquila Change
     }
 
     /// <summary>
@@ -472,35 +475,38 @@ public sealed partial class MapScreen : BoxContainer
             OnMapObjectPress(mapObj);
         };
 
-        if (gridContents.ChildCount > 1)
-        {
-            // Re-sort the children
-            _sortChildren.Clear();
-
-            foreach (var child in gridContents.Children)
-            {
-                DebugTools.Assert(_mapObjectControls.ContainsKey(child));
-                _sortChildren.Add(child);
-            }
-
-            foreach (var child in _sortChildren)
-            {
-                child.Orphan();
-            }
-
-            _sortChildren.Sort((x, y) =>
-            {
-                var xText = _mapObjectControls[x];
-                var yText = _mapObjectControls[y];
-
-                return string.Compare(xText, yText, StringComparison.CurrentCultureIgnoreCase);
-            });
-
-            foreach (var control in _sortChildren)
-            {
-                gridContents.AddChild(control);
-            }
-        }
+        // Aquila Change start
+        // if (gridContents.ChildCount > 1)
+        // {
+        //     // Re-sort the children
+        //     _sortChildren.Clear();
+        //
+        //     foreach (var child in gridContents.Children)
+        //     {
+        //         DebugTools.Assert(_mapObjectControls.ContainsKey(child));
+        //         _sortChildren.Add(child);
+        //     }
+        //
+        //     foreach (var child in _sortChildren)
+        //     {
+        //         child.Orphan();
+        //     }
+        //
+        //     _sortChildren.Sort((x, y) =>
+        //     {
+        //         var xText = _mapObjectControls[x];
+        //         var yText = _mapObjectControls[y];
+        //
+        //         return string.Compare(xText, yText, StringComparison.CurrentCultureIgnoreCase);
+        //     });
+        //
+        //     foreach (var control in _sortChildren)
+        //     {
+        //         gridContents.AddChild(control);
+        //     }
+        // }
+        // Aquila Change end
+        SortMapContents(gridContents); // Aquila Change
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -509,13 +515,15 @@ public sealed partial class MapScreen : BoxContainer
 
         var curTime = _timing.CurTime;
 
-        if (_nextMapDequeue < curTime && _pendingMapObjects.Count > 0)
+        if (!ScanInProgress && _nextMapDequeue < curTime && _pendingMapObjects.Count > 0) // Aquila Change
         {
             var mapObj = _pendingMapObjects[^1];
             _pendingMapObjects.RemoveAt(_pendingMapObjects.Count - 1);
             AddMapObject(mapObj.mapId, mapObj.mapobj);
             BumpMapDequeue();
         }
+
+        UpdateMapScan(args); // Aquila Change
 
         if (!IsPingBlocked() && _nextPing < curTime)
         {

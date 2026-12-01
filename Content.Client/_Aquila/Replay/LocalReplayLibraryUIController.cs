@@ -36,6 +36,7 @@ public sealed class LocalReplayLibraryUIController : UIController
     private static readonly FileDialogFilters ReplayFilter = new(new FileDialogFilters.Group(ArchiveExtension));
     private static readonly LocId Empty = "aquila-replay-library-empty";
     private static readonly LocId ListError = "aquila-replay-library-list-error";
+    private static readonly LocId OpenFolderError = "aquila-replay-library-open-folder-error";
     private static readonly LocId IncompatibleReplay = "aquila-replay-library-incompatible";
     internal static readonly LocId LoadError = "aquila-replay-library-load-error";
 
@@ -73,6 +74,7 @@ public sealed class LocalReplayLibraryUIController : UIController
         window.ReplayList.OnItemDeselected += OnReplayDeselected;
         window.PlayButton.OnPressed += PlaySelected;
         window.BrowseButton.OnPressed += Browse;
+        window.OpenFolderButton.OnPressed += OpenFolder;
         window.RefreshButton.OnPressed += Refresh;
         window.ConfirmPlayButton.OnPressed += ConfirmPlay;
         window.CancelPlayButton.OnPressed += CancelPlay;
@@ -103,6 +105,7 @@ public sealed class LocalReplayLibraryUIController : UIController
         window.ReplayList.OnItemDeselected -= OnReplayDeselected;
         window.PlayButton.OnPressed -= PlaySelected;
         window.BrowseButton.OnPressed -= Browse;
+        window.OpenFolderButton.OnPressed -= OpenFolder;
         window.RefreshButton.OnPressed -= Refresh;
         window.ConfirmPlayButton.OnPressed -= ConfirmPlay;
         window.CancelPlayButton.OnPressed -= CancelPlay;
@@ -132,6 +135,25 @@ public sealed class LocalReplayLibraryUIController : UIController
     {
         if (_window is { } window && _pendingReplay == null)
             Populate(window);
+    }
+
+    private void OpenFolder(BaseButton.ButtonEventArgs args)
+    {
+        if (_window is not { } window)
+            return;
+
+        try
+        {
+            var directory = new ResPath(_config.GetCVar(CVars.ReplayDirectory)).ToRootedPath();
+            if (!_resources.UserData.IsDir(directory))
+                _resources.UserData.CreateDir(directory);
+
+            _resources.UserData.OpenOsWindow(directory);
+        }
+        catch (Exception error)
+        {
+            ReportError(window, OpenFolderError, error);
+        }
     }
 
     private void Populate(LocalReplayLibraryWindow window)
