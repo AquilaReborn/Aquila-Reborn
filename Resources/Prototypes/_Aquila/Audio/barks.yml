@@ -57,7 +57,7 @@
   id: ChineseFemale
   name: bark-voice-chinese
   volume: 0.8
-  frequency: 0.3
+  frequency: 0.5
   minPitch: 1
   maxPitch: 1.1
   soundCollection:
