@@ -470,7 +470,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             return false;
         }
 
-        if (HasComp<KravMagaComponent>(user))
+        if (HasComp<KravMagaComponent>(user) && !CanGrantSystemJudo(user, comp)) // Aquila Change
         {
             _popupSystem.PopupEntity(Loc.GetString("cqc-fail-knowanother"), user, user);
             return false;
