@@ -251,12 +251,12 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
         if (InFtl || mapObjects.Count == 0)
         {
-            DrawBacking(handle);
+            DrawDisplayBacking(handle); // Aquila Change
             DrawNoSignal(handle);
             return;
         }
 
-        DrawParallax(handle);
+        DrawMapBackground(handle); // Aquila Change
 
         var viewedMapUid = _mapSystem.GetMapOrInvalid(ViewingMap);
         var matty = Matrix3Helpers.CreateInverseTransform(Offset, Angle.Zero);

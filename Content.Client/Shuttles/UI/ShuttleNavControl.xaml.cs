@@ -237,7 +237,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
     {
         base.Draw(handle);
 
-        DrawBacking(handle);
+        DrawDisplayBacking(handle); // Aquila Change
         DrawCircles(handle);
 
         // No data

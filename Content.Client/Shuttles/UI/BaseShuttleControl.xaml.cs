@@ -96,7 +96,7 @@ public partial class BaseShuttleControl : MapGridControl
             if (radius > cornerDistance)
                 continue;
 
-            var color = Color.ToSrgb(gridLines).WithAlpha(0.05f);
+            var color = GetRangeRingColor(Color.ToSrgb(gridLines).WithAlpha(0.05f)); // Aquila Change
             var scaledRadius = MinimapScale * radius;
             var text = $"{radius:0}m";
             var textDimensions = handle.GetDimensions(Font, text, UIScale);
@@ -112,7 +112,7 @@ public partial class BaseShuttleControl : MapGridControl
             Angle angle = (Math.PI / gridLinesRadial) * i;
             // TODO: Handle distance properly.
             var aExtent = angle.ToVec() * ScaledMinimapRadius * 1.42f;
-            var lineColor = Color.MediumSpringGreen.WithAlpha(0.02f);
+            var lineColor = GetDisplayGridColor(Color.MediumSpringGreen.WithAlpha(0.02f)); // Aquila Change
             handle.DrawLine(origin - aExtent, origin + aExtent, lineColor);
         }
     }

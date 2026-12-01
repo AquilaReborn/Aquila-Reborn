@@ -24,12 +24,6 @@ public sealed partial class CockpitWindow : FancyWindow, IComputerWindow<Shuttle
     [Dependency] private readonly IEntityManager _entManager = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
 
-    private static readonly Color WindowBackground = Color.FromHex("#0B1014");
-    private static readonly Color PanelBackground = Color.FromHex("#111A20");
-    private static readonly Color PanelBorder = Color.FromHex("#2C3E46");
-    private static readonly Color AccentColor = Color.FromHex("#8FD3D3");
-    private static readonly Color SectionColor = Color.FromHex("#6FA8A8");
-
     private static readonly LocId EnginesOnText = "shuttle-console-engines-on";
     private static readonly LocId EnginesOffText = "shuttle-console-engines-off";
     private static readonly LocId NoDestinationsText = "shuttle-console-no-destinations";
@@ -215,41 +209,6 @@ public sealed partial class CockpitWindow : FancyWindow, IComputerWindow<Shuttle
         UpdateDampener(cState.NavState.DampeningMode);
     }
 
-    private void ApplyStyles()
-    {
-        var headerStyle = new StyleBoxFlat
-        {
-            BackgroundColor = WindowBackground,
-            BorderColor = PanelBorder,
-            BorderThickness = new Thickness(1),
-        };
-
-        HeaderBar.PanelOverride = headerStyle;
-
-        var panelStyle = new StyleBoxFlat
-        {
-            BackgroundColor = PanelBackground,
-            BorderColor = PanelBorder,
-            BorderThickness = new Thickness(1),
-        };
-
-        LeftPanel.PanelOverride = panelStyle;
-        RadarPanel.PanelOverride = panelStyle;
-        RightPanel.PanelOverride = panelStyle;
-
-        HeaderTitle.FontColorOverride = AccentColor;
-        EngineStateLabel.FontColorOverride = AccentColor;
-        FtlStateLabel.FontColorOverride = AccentColor;
-
-        NavSectionLabel.FontColorOverride = SectionColor;
-        FtlSectionLabel.FontColorOverride = SectionColor;
-        DockSectionLabel.FontColorOverride = SectionColor;
-        EnginesSectionLabel.FontColorOverride = SectionColor;
-        SystemsSectionLabel.FontColorOverride = SectionColor;
-        DampenerSectionLabel.FontColorOverride = SectionColor;
-        PortsSectionLabel.FontColorOverride = SectionColor;
-    }
-
     private void SetFTLMapVisible(bool visible)
     {
         MapScreen.Visible = visible;
@@ -275,6 +234,7 @@ public sealed partial class CockpitWindow : FancyWindow, IComputerWindow<Shuttle
         var ftlText = Loc.GetString($"shuttle-console-ftl-state-{state.FTLState}");
         FtlStateLabelDetail.Text = ftlText;
         FtlStateLabel.Text = ftlText;
+        UpdateFTLReadoutStyle(state.FTLState);
         _ftlTime = state.FTLTime;
 
         Destinations.RemoveAllChildren();
@@ -549,6 +509,7 @@ public sealed partial class CockpitWindow : FancyWindow, IComputerWindow<Shuttle
     private void UpdateAutoDock(bool active)
     {
         _autoDocking = active;
+        UpdateAutoDockStyle(active);
         UpdateDockButtons();
     }
 
@@ -578,6 +539,7 @@ public sealed partial class CockpitWindow : FancyWindow, IComputerWindow<Shuttle
         EngineToggle.Text = text;
         EngineStatusLabel.Text = text;
         EngineStateLabel.Text = text;
+        UpdateEngineReadoutStyle(enabled);
 
         _updatingEngine = false;
     }

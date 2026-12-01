@@ -42,6 +42,17 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         });
     }
 
+    // Aquila Change start
+    // private void OnDockRequest(NetEntity entity, NetEntity target)
+    // {
+    //     SendMessage(new DockRequestMessage()
+    //     {
+    //         DockEntity = entity,
+    //         TargetDockEntity = target,
+    //     });
+    // }
+    // Aquila Change end
+
     private void OnFTLBeaconRequest(NetEntity ent, Angle angle)
     {
         SendMessage(new ShuttleConsoleFTLBeaconMessage()

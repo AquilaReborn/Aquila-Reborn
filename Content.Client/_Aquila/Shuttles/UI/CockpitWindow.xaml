@@ -10,7 +10,7 @@
         <PanelContainer Name="HeaderBar" MinHeight="40">
             <BoxContainer Orientation="Horizontal" Margin="12 6">
                 <Label Name="HeaderTitle"
-                       StyleClasses="LabelBig"
+                       StyleClasses="ConsoleHeading"
                        Text="{Loc 'shuttle-console-cockpit-title'}"
                        VAlign="Center" />
                 <Control HorizontalExpand="True" />
@@ -35,18 +35,22 @@
                         <GridContainer Columns="2" HorizontalExpand="True">
                             <Label Text="{Loc 'shuttle-console-position'}" />
                             <Label Name="GridPosition"
+                                   StyleClasses="ConsoleText"
                                    HorizontalExpand="True"
                                    Align="Right" />
                             <Label Text="{Loc 'shuttle-console-orientation'}" />
                             <Label Name="GridOrientation"
+                                   StyleClasses="ConsoleText"
                                    HorizontalExpand="True"
                                    Align="Right" />
                             <Label Text="{Loc 'shuttle-console-linear-velocity'}" />
                             <Label Name="GridLinearVelocity"
+                                   StyleClasses="ConsoleText"
                                    HorizontalExpand="True"
                                    Align="Right" />
                             <Label Text="{Loc 'shuttle-console-angular-velocity'}" />
                             <Label Name="GridAngularVelocity"
+                                   StyleClasses="ConsoleText"
                                    HorizontalExpand="True"
                                    Align="Right" />
                         </GridContainer>
@@ -110,7 +114,7 @@
                             HorizontalExpand="True"
                             VerticalExpand="True"
                             RectClipContent="True"
-                            Margin="6 0">
+                            Margin="6 0 6 6">
                 <BoxContainer Orientation="Vertical"
                               HorizontalExpand="True"
                               VerticalExpand="True">

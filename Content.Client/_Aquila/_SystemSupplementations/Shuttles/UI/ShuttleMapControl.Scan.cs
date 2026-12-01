@@ -48,7 +48,7 @@ public sealed partial class ShuttleMapControl
         var maxX = MathF.Ceiling(viewBox.Right / step) * step;
         var minY = MathF.Floor(viewBox.Bottom / step) * step;
         var maxY = MathF.Ceiling(viewBox.Top / step) * step;
-        var color = Color.White.WithAlpha(0.055f);
+        var color = GetDisplayGridColor(Color.White.WithAlpha(0.055f));
 
         for (var x = minX; x <= maxX; x += step)
         {
