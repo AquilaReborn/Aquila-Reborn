@@ -223,6 +223,17 @@
   storage:
     back:
     - EthyloxyephedrineMedipen
+
+- type: loadout
+  id: PersonalLoadoutOnionsenpaiGlasses
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 01c01096-e858-4e48-acf5-f03870250e07
+    roles:
+    - SecurityOfficer
+  equipment:
+    eyes: ClothingEyesGlassesProtectiveFilm
 # onionsenpai
 
 # obaldui
