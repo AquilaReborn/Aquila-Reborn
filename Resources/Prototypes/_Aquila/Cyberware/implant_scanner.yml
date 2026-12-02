@@ -1,0 +1,93 @@
+- type: entity
+  parent: BaseMachinePowered
+  id: ImplantScanner
+  name: stationary implant scanner
+  description: A sealed capsule that scans a patient inside for implants and measures the strain they put on the body.
+  components:
+  - type: ImplantScanner
+    concealment: StandardImplantConcealment
+  - type: Appearance
+  - type: Sprite
+    sprite: _Aquila/Structures/Machines/ImplantScanner.rsi
+    snapCardinals: true
+    layers:
+    - state: open
+      map: ["base"]
+  - type: GenericVisualizer
+    visuals:
+      enum.ImplantScannerVisuals.Scanning:
+        base:
+          True: {state: green}
+          False: {state: open}
+  - type: ContainerContainer
+    containers:
+      implant-scanner-body: !type:ContainerSlot
+  - type: Climbable
+  - type: DeviceLinkSource
+    range: 2
+    ports:
+    - ImplantScannerPort
+  - type: Strap
+    position: Down
+    rotation: -90
+  - type: Transform
+    anchored: true
+
+- type: entity
+  parent: BaseComputerAiAccess
+  id: ComputerImplantScanner
+  name: implant scanner console
+  description: A control console for a stationary implant scanner.
+  components:
+  - type: ImplantScannerConsole
+  - type: Computer
+    board: ImplantScannerComputerCircuitboard
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: crew
+    - map: ["computerLayerKeys"]
+      state: med_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: PointLight
+    radius: 1.5
+    energy: 4.0
+    color: "#1f8c28"
+  - type: DeviceLinkSink
+    ports:
+    - ImplantScannerPort
+  - type: ActivatableUI
+    key: enum.CyberwareScannerUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CyberwareScannerUiKey.Key:
+        type: ImplantScannerBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ImplantScannerComputerCircuitboard
+  name: implant scanner computer board
+  description: A computer printed circuit board for an implant scanner console.
+  components:
+  - type: Sprite
+    state: cpu_medical
+  - type: ComputerBoard
+    prototype: ComputerImplantScanner
+
+- type: sourcePort
+  id: ImplantScannerPort
+  name: signal-port-name-implant-scanner-port
+  description: signal-port-description-implant-scanner-port
+  defaultLinks: [ ImplantScannerPort ]
+
+- type: sinkPort
+  id: ImplantScannerPort
+  name: signal-port-name-implant-scanner-port
+  description: signal-port-description-implant-scanner-port

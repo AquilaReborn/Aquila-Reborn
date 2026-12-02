@@ -43,6 +43,17 @@
     Glass: 100
 
 - type: latheRecipe
+  id: SynthOrganStomach
+  result: OrganSynthStomach
+  categories:
+  - Robotics
+  completetime: 10
+  materials:
+    Steel: 250
+    Plastic: 150
+    Glass: 100
+
+- type: latheRecipe
   id: SynthOrganPowerCell
   result: OrganSynthPowerCell
   categories:

@@ -16,6 +16,7 @@ namespace Content.Goobstation.Shared.MartialArts;
 public abstract partial class SharedMartialArtsSystem
 {
     private static readonly EntProtoId BoxingSpeedEffect = "BoxingStatusEffectSpeed";
+    private static readonly EntProtoId BoxingGuardEffect = "BoxingGuard";
 
     private void InitializeBoxing()
     {
@@ -155,7 +156,7 @@ public abstract partial class SharedMartialArtsSystem
             Dirty(ent, state);
         }
 
-        _status.TryAddStatusEffect<BoxingGuardComponent>(ent, "BoxingGuard", args.GuardDuration, true);
+        _newStatus.TryUpdateStatusEffectDuration(ent, BoxingGuardEffect, args.GuardDuration);
 
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
         _stamina.TakeStaminaDamage(target, proto.StaminaDamage, source: ent);
@@ -210,7 +211,7 @@ public abstract partial class SharedMartialArtsSystem
 
         RemCompDeferred<KnockedDownComponent>(ent);
         _standingState.Stand(ent);
-        _status.TryAddStatusEffect<BoxingGuardComponent>(ent, "BoxingGuard", args.GuardDuration, true);
+        _newStatus.TryUpdateStatusEffectDuration(ent, BoxingGuardEffect, args.GuardDuration);
 
         ent.Comp.LastAttacks.Clear();
     }

@@ -11,26 +11,7 @@
   - type: Item
     size: Small
   - type: CyberwareScanner
-    concealed:
-    - StorageImplant
-    - FreedomImplant
-    - UplinkImplant
-    - EmpImplant
-    - ScramImplant
-    - DnaScramblerImplant
-    - ChameleonControllerImplant
-    - VoiceMaskImplant
-    - MicroBombImplant
-    - MacroBombImplant
-    - DeathAcidifierImplant
-    - FakeMindShieldImplant
-    - MindcontrolImplant
-    - SmokeImplant
-    - KravMagaImplant
-    - BinaryImplant
-    - CyberHackImplant
-    - OrganHeartSandevistan
-    - OrganHeartStatvekaSandevistan
+    concealment: StandardImplantConcealment
   - type: ActivatableUI
     key: enum.CyberwareScannerUiKey.Key
     inHandsOnly: true

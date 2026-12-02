@@ -1,8 +1,12 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 # Aquila - Boxing
 
-- type: statusEffect
+- type: entity
+  parent: MobStatusEffectDebuff
   id: BoxingGuard
-  alert: BoxingGuard
-  alwaysAllowed: true
+  name: boxing guard
+  components:
+  - type: StatusEffectAlert
+    alert: BoxingGuard
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: BoxingGuard
