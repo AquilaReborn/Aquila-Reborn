@@ -115,6 +115,8 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         if (args.Function != EngineKeyFunctions.UIClick)
             return;
 
+        if (IsOverDock(args.RelativePixelPosition)) return; // Aquila Change
+
         _isMouseDown = true;
         _lastMousePos = args.RelativePosition;
         TryFireAtPosition(args.RelativePosition);
@@ -130,6 +132,8 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         }
 
         _isMouseDown = false;
+
+        if (TrySelectDock(args.RelativePixelPosition)) return; // Aquila Change
 
         if (_coordinates == null || _rotation == null || OnRadarClick == null)
         {
@@ -266,6 +270,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
         // Frontier Corvax: north line drawing
         var rot = ourEntRot + _rotation.Value;
+        ResetDockHitBoxes(); // Aquila Change
         DrawNorthLine(handle, rot);
 
         // Draw our grid in detail
@@ -280,6 +285,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
             DrawGrid(handle, ourGridToView, (ourGridId.Value, ourGrid), color);
             DrawDocks(handle, ourGridId.Value, ourGridToView);
+            DrawDockSelection(handle, ourGridId.Value, ourGridToView, true); // Aquila Change
         }
 
         // Draw radar position on the station
@@ -485,6 +491,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
             DrawGrid(handle, curGridToView, grid, labelColor);
             DrawDocks(handle, gUid, curGridToView);
+            DrawDockSelection(handle, gUid, curGridToView, false); // Aquila Change
         }
 
         DrawDockLine(handle, worldToShuttle * shuttleToView); // Aquila Change
