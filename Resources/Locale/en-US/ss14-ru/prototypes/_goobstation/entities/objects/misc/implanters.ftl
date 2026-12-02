@@ -49,6 +49,9 @@ ent-ClumsyImplanter = { ent-BaseImplantOnlyImplanterSyndi }
 ent-BinaryImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .suffix = Binary Decoder
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
+# Aquila Change
+ent-JaunterImplanter = { ent-BaseImplantOnlyImplanterSyndi }
+    .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
 ent-VaporizeImplanter = { ent-BaseImplantOnlyImplanterCentcomm }
     .suffix = Vaporize, DO NOT MAP
     .desc = { ent-BaseImplantOnlyImplanterCentcomm.desc }

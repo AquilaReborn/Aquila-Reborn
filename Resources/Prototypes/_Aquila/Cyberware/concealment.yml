@@ -25,8 +25,8 @@
 - type: entity
   parent: BaseImplantOnlyImplanterSyndi
   id: SyndicateConcealmentImplanter
-  name: concealment implanter
-  description: A compact disposable syringe loaded with a concealment implant. Once injected, scanners stop seeing the implants of its owner.
+  name: implant extractor
+  description: A disposable syringe exclusively designed for the injection of subdermal implants.
   components:
   - type: Implanter
     implant: SyndicateConcealmentImplant
@@ -39,6 +39,9 @@
   components:
   - type: Implanter
     implant: GhettoConcealmentImplant
+  - type: Construction
+    graph: GhettoConcealmentGraph
+    node: result
 
 - type: listing
   id: UplinkSyndicateConcealmentImplanter

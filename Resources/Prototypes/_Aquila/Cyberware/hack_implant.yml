@@ -42,7 +42,7 @@
 - type: entity
   parent: BaseImplantOnlyImplanterSyndi
   id: CyberHackImplanter
-  name: hacking implanter
+  name: implant extractor
   components:
   - type: Implanter
     implant: CyberHackImplant

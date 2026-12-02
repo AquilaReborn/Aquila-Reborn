@@ -6,8 +6,8 @@ ent-SyndicateConcealmentImplant = имплант маскировки
 ent-GhettoConcealmentImplant = самодельный имплант маскировки
     .desc = Кустарный глушитель, который прячет импланты носителя от сканеров. Работает грубо и сильно перегружает организм.
 
-ent-SyndicateConcealmentImplanter = имплантер маскировки Синдиката
-    .desc = Компактный одноразовый шприц с имплантом маскировки. После укола сканеры перестают видеть импланты носителя.
+ent-SyndicateConcealmentImplanter = { ent-BaseImplantOnlyImplanterSyndi }
+    .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
 
 ent-GhettoConcealmentImplanter = самодельный имплантер маскировки
     .desc = Кустарный шприц с самодельным имплантом маскировки. Дело делает, но организму от него тяжко.
