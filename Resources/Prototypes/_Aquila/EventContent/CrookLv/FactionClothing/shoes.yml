@@ -1,0 +1,85 @@
+# Gezena
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesGezenaPgfnboots
+  name: blue boots
+  suffix: CrookLv, Clothing, Gezena
+  description: Sturdy blue boots.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/Gezena/pgfnboots.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/Gezena/pgfnboots.rsi
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesGezenaPgfmcboots
+  name: combat boots
+  suffix: CrookLv, Clothing, Gezena
+  description: Combat boots.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/Gezena/pgfmcboots.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/Gezena/pgfmcboots.rsi
+
+# SUNS
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesSUNSCaptainboots
+  name: captain boots
+  suffix: CrookLv, Clothing, SUNS
+  description: Tall captain's boots.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/SUNS/suns_captainboots.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/SUNS/suns_captainboots.rsi
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesSUNSLongboots
+  name: long boots
+  suffix: CrookLv, Clothing, SUNS
+  description: Tall black boots.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/SUNS/suns_longboots.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/SUNS/suns_longboots.rsi
+
+- type: entity
+  parent: ClothingShoesBase
+  id: ClothingShoesSUNSLaceups
+  name: laceup shoes
+  suffix: CrookLv, Clothing, SUNS
+  description: Polished black laceup shoes.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/SUNS/suns_laceups.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/SUNS/suns_laceups.rsi
+
+- type: entity
+  parent: ClothingShoesBase
+  id: ClothingShoesSUNSDoctorclogs
+  name: doctor clogs
+  suffix: CrookLv, Clothing, SUNS
+  description: White doctor's clogs.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/SUNS/suns_doctorclogs.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/SUNS/suns_doctorclogs.rsi
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesSUNSJackboots
+  name: jackboots
+  suffix: CrookLv, Clothing, SUNS
+  description: Black jackboots.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/SUNS/suns_jackboots.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionShoes/SUNS/suns_jackboots.rsi

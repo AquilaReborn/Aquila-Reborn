@@ -1,0 +1,56 @@
+<ui:FancyWindow xmlns="https://spacestation14.io"
+                xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
+                Title="{Loc 'aquila-admin-character-title'}"
+                SetSize="820 540" MinSize="700 460">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="8">
+        <BoxContainer SeparationOverride="12" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="8" MinSize="245 0">
+                <OptionButton Name="ProfileSource" />
+                <OptionButton Name="Preset" Visible="False" />
+                <BoxContainer HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True"
+                              SeparationOverride="8">
+                    <Button Name="PreviousProfile" Text="◀" VerticalAlignment="Center"
+                            ToolTip="{Loc 'aquila-admin-character-previous'}" />
+                    <SpriteView Name="Preview" Scale="4 4" SetSize="128 128" OverrideDirection="South" />
+                    <Button Name="NextProfile" Text="▶" VerticalAlignment="Center"
+                            ToolTip="{Loc 'aquila-admin-character-next'}" />
+                </BoxContainer>
+                <Label Name="ProfileName" Align="Center" ClipText="True" />
+            </BoxContainer>
+            <TabContainer HorizontalExpand="True" VerticalExpand="True">
+                <BoxContainer Name="EquipmentTab" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                    <Label Text="{Loc 'aquila-admin-character-outfit'}" />
+                    <LineEdit Name="SearchGear" PlaceHolder="{Loc 'aquila-admin-character-search'}" />
+                    <ItemList Name="Gear" SelectMode="Single" VerticalExpand="True" RectClipContent="True" />
+                    <Label Name="SelectedGear" ClipText="True" />
+                    <BoxContainer SeparationOverride="6">
+                        <Button Name="Favorite" HorizontalAlignment="Left" />
+                        <Button Name="CaptureGear" Text="{Loc 'aquila-admin-character-custom-gear-capture'}"
+                                ToolTip="{Loc 'aquila-admin-character-custom-gear-capture-tooltip'}" Disabled="True" />
+                        <Button Name="ResetCustomGear" Text="{Loc 'aquila-admin-character-custom-gear-reset'}" Disabled="True" />
+                    </BoxContainer>
+                    <Label Text="{Loc 'aquila-admin-character-name'}" />
+                    <LineEdit Name="NameOverride" />
+                </BoxContainer>
+                <BoxContainer Name="ImplantsTab" Orientation="Vertical" SeparationOverride="6">
+                    <LineEdit Name="ImplantSearch" PlaceHolder="{Loc 'aquila-admin-character-implant-search'}" />
+                    <ItemList Name="Implants" SelectMode="Multiple" VerticalExpand="True" RectClipContent="True" />
+                </BoxContainer>
+                <BoxContainer Name="TemplatesTab" Orientation="Vertical" SeparationOverride="6">
+                    <BoxContainer SeparationOverride="6">
+                        <LineEdit Name="TemplateName" HorizontalExpand="True" PlaceHolder="{Loc 'aquila-admin-character-template-name'}" />
+                        <Button Name="SaveTemplate" Text="{Loc 'aquila-admin-character-template-save'}" Disabled="True" />
+                    </BoxContainer>
+                    <ItemList Name="TemplateList" SelectMode="Single" VerticalExpand="True" RectClipContent="True" />
+                    <BoxContainer HorizontalAlignment="Right" SeparationOverride="6">
+                        <Button Name="ApplyTemplate" Text="{Loc 'aquila-admin-character-template-apply'}" Disabled="True" />
+                        <Button Name="DeleteTemplate" Text="{Loc 'aquila-admin-character-template-delete'}" Disabled="True" />
+                    </BoxContainer>
+                </BoxContainer>
+            </TabContainer>
+        </BoxContainer>
+        <CheckBox Name="InsideStorage" Text="{Loc 'aquila-admin-character-inside-storage'}" Visible="False" />
+        <Label Name="Status" Visible="False" ClipText="True" />
+        <Button Name="Confirm" HorizontalAlignment="Right" Disabled="True" />
+    </BoxContainer>
+</ui:FancyWindow>

@@ -1,0 +1,1373 @@
+# LFC
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitCLIPPatrol
+  name: patrol hardsuit helmet
+  suffix: CrookLv, Clothing, LFC
+  description: A sealed helmet of a patrol hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/CLIP/PatrolHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/CLIP/PatrolHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.125
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.7
+        Radiation: 0.65
+        Caustic: 0.65
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitCLIPEod
+  name: EOD hardsuit helmet
+  suffix: CrookLv, Clothing, LFC
+  description: A sealed helmet of an EOD hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/CLIP/EodHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/CLIP/EodHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.325
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.55
+        Piercing: 0.65
+        Heat: 0.45
+        Radiation: 0.55
+        Caustic: 0.55
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitCLIPSpacesuit
+  name: spacesuit helmet
+  suffix: CrookLv, Clothing, LFC
+  description: A sealed helmet of a spacesuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/CLIP/SpacesuitHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/CLIP/SpacesuitHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.525
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.9
+        Heat: 0.85
+        Radiation: 0.75
+        Caustic: 0.85
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitCLIPArmoredSpacesuit
+  name: armored spacesuit helmet
+  suffix: CrookLv, Clothing, LFC
+  description: A sealed helmet of an armored spacesuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/CLIP/ArmoredSpacesuitHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/CLIP/ArmoredSpacesuitHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.425
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.75
+        Heat: 0.8
+        Radiation: 0.75
+        Caustic: 0.8
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitCLIPIndustrial
+  name: industrial hardsuit helmet
+  suffix: CrookLv, Clothing, LFC
+  description: A sealed helmet of an industrial hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/CLIP/IndustrialHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/CLIP/IndustrialHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.225
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.75
+        Heat: 0.65
+        Radiation: 0.45
+        Caustic: 0.65
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+# Cybersun
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitCybersunStandard
+  name: hardsuit helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A sealed helmet of a security hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Cybersun/StandardHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Cybersun/StandardHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.125
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.7
+        Radiation: 0.65
+        Caustic: 0.65
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitCybersunParamedic
+  name: paramedic hardsuit helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A sealed helmet of a paramedic hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Cybersun/ParamedicHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Cybersun/ParamedicHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.325
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.75
+        Heat: 0.75
+        Radiation: 0.55
+        Caustic: 0.35
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitCybersunCollapsar
+  name: heavy assault hardsuit helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A sealed helmet of a heavy assault hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Cybersun/CollapsarHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Cybersun/CollapsarHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.075
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.6
+      OrganDamage: 0.6
+      BoneDamage: 0.6
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.45
+        Heat: 0.45
+        Radiation: 0.45
+        Caustic: 0.45
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitCybersunCollapsarMedic
+  name: heavy assault medic hardsuit helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A sealed helmet of a heavy assault medic hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Cybersun/CollapsarMedicHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Cybersun/CollapsarMedicHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.105
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.6
+        Heat: 0.55
+        Radiation: 0.35
+        Caustic: 0.3
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitCybersunCovert
+  name: stealth hardsuit helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A sealed helmet of a stealth hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Cybersun/CovertHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Cybersun/CovertHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.325
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.65
+        Heat: 0.75
+        Radiation: 0.65
+        Caustic: 0.75
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+# Gezena
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitGezenaNavy
+  name: blue spacesuit helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: A sealed helmet of a spacesuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Gezena/NavyHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Gezena/NavyHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.525
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.9
+        Heat: 0.85
+        Radiation: 0.75
+        Caustic: 0.85
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitGezenaMarine
+  name: assault spacesuit helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: A sealed helmet of an armored spacesuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Gezena/MarineHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Gezena/MarineHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.425
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.75
+        Heat: 0.8
+        Radiation: 0.75
+        Caustic: 0.8
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+# Blood Vanguard
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitHardlinersStandard
+  name: hardsuit helmet
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A sealed helmet of a combat hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Hardliners/StandardHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Hardliners/StandardHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.125
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.7
+        Radiation: 0.65
+        Caustic: 0.65
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitHardlinersElite
+  name: elite hardsuit helmet
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A sealed helmet of an elite hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Hardliners/EliteHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Hardliners/EliteHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.075
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.6
+      OrganDamage: 0.6
+      BoneDamage: 0.6
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.45
+        Heat: 0.45
+        Radiation: 0.45
+        Caustic: 0.45
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitHardlinersStealth
+  name: stealth hardsuit helmet
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A sealed helmet of a stealth hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Hardliners/StealthHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Hardliners/StealthHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.325
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.65
+        Heat: 0.75
+        Radiation: 0.65
+        Caustic: 0.75
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitHardlinersMiner
+  name: mining hardsuit helmet
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A sealed helmet of a mining hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Hardliners/MinerHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Hardliners/MinerHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.225
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.75
+        Heat: 0.65
+        Radiation: 0.45
+        Caustic: 0.65
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+# Inteq
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitInteQSpacesuit
+  name: spacesuit helmet
+  suffix: CrookLv, Clothing, Inteq
+  description: A sealed helmet of a spacesuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/SpacesuitHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/SpacesuitHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.525
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.9
+        Heat: 0.85
+        Radiation: 0.75
+        Caustic: 0.85
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitInteQStandard
+  name: hardsuit helmet
+  suffix: CrookLv, Clothing, Inteq
+  description: A sealed helmet of a hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/StandardHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/StandardHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.125
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.7
+        Radiation: 0.65
+        Caustic: 0.65
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitInteQPointman
+  name: pointman hardsuit helmet
+  suffix: CrookLv, Clothing, Inteq
+  description: A sealed helmet of a pointman hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/PointmanHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/PointmanHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.105
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.65
+        Radiation: 0.55
+        Caustic: 0.55
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitInteQEod
+  name: EOD hardsuit helmet
+  suffix: CrookLv, Clothing, Inteq
+  description: A sealed helmet of an EOD hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/EodHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/EodHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.325
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.55
+        Piercing: 0.65
+        Heat: 0.45
+        Radiation: 0.55
+        Caustic: 0.55
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitInteQBoulder
+  name: Boulder hardsuit helmet
+  suffix: CrookLv, Clothing, Inteq
+  description: A sealed helmet of a Boulder hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/BoulderHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/BoulderHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.225
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.75
+        Heat: 0.65
+        Radiation: 0.45
+        Caustic: 0.65
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitInteQPilot
+  name: pilot spacesuit helmet
+  suffix: CrookLv, Clothing, Inteq
+  description: A sealed helmet of a pilot spacesuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/PilotHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/PilotHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.525
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.9
+        Heat: 0.85
+        Radiation: 0.75
+        Caustic: 0.85
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitInteQRampart
+  name: Rampart hardsuit helmet
+  suffix: CrookLv, Clothing, Inteq
+  description: A sealed helmet of a Rampart hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/RampartHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/RampartHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.075
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.7
+      OrganDamage: 0.7
+      BoneDamage: 0.7
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.35
+        Heat: 0.55
+        Radiation: 0.55
+        Caustic: 0.55
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitInteQRanger
+  name: Ranger hardsuit helmet
+  suffix: CrookLv, Clothing, Inteq
+  description: A sealed helmet of a Ranger hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/RangerHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/InteQ/RangerHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.325
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.65
+        Heat: 0.75
+        Radiation: 0.65
+        Caustic: 0.75
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+# Gorlex Republic
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitNGRStandard
+  name: hardsuit helmet
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A sealed helmet of a hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/NGR/StandardHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/NGR/StandardHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.125
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.7
+        Radiation: 0.65
+        Caustic: 0.65
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitNGRElite
+  name: elite hardsuit helmet
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A sealed helmet of an elite hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/NGR/EliteHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/NGR/EliteHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.075
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.6
+      OrganDamage: 0.6
+      BoneDamage: 0.6
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.45
+        Heat: 0.45
+        Radiation: 0.45
+        Caustic: 0.45
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitNGREod
+  name: EOD hardsuit helmet
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A sealed helmet of an EOD hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/NGR/EodHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/NGR/EodHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.325
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.55
+        Piercing: 0.65
+        Heat: 0.45
+        Radiation: 0.55
+        Caustic: 0.55
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitNGRMiner
+  name: mining hardsuit helmet
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A sealed helmet of a mining hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/NGR/MinerHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/NGR/MinerHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.225
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.75
+        Heat: 0.65
+        Radiation: 0.45
+        Caustic: 0.65
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitNGROutrider
+  name: outrider hardsuit helmet
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A sealed helmet of an outrider hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/NGR/OutriderHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/NGR/OutriderHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.325
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.65
+        Heat: 0.75
+        Radiation: 0.65
+        Caustic: 0.75
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+# Rust Clique
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitRamziStandard
+  name: hardsuit helmet
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A sealed helmet of a hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Ramzi/StandardHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Ramzi/StandardHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.125
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.7
+        Radiation: 0.65
+        Caustic: 0.65
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitRamziElite
+  name: elite hardsuit helmet
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A sealed helmet of an elite hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Ramzi/EliteHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Ramzi/EliteHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.075
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.6
+      OrganDamage: 0.6
+      BoneDamage: 0.6
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.45
+        Heat: 0.45
+        Radiation: 0.45
+        Caustic: 0.45
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitRamziRamsee
+  name: raider hardsuit helmet
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A sealed helmet of a raider hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Ramzi/RamseeHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/Ramzi/RamseeHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.325
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.65
+        Heat: 0.75
+        Radiation: 0.65
+        Caustic: 0.75
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+# UEG
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitSolGovStandard
+  name: hardsuit helmet
+  suffix: CrookLv, Clothing, UEG
+  description: A sealed helmet of a hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SolGov/StandardHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SolGov/StandardHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.105
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.65
+        Radiation: 0.55
+        Caustic: 0.55
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+# Hunters' Order
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitSRMHunter
+  name: hunter hardsuit helmet
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A sealed helmet of a hunter hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SRM/HunterHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SRM/HunterHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.175
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.4
+        Piercing: 0.55
+        Heat: 0.55
+        Radiation: 0.65
+        Caustic: 0.65
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitSRMRouma
+  name: standard hunter hardsuit helmet
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A sealed helmet of a standard hunter hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SRM/RoumaHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SRM/RoumaHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.125
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.7
+        Radiation: 0.65
+        Caustic: 0.65
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitSRMMontagne
+  name: veteran hunter hardsuit helmet
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A sealed helmet of a veteran hunter hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SRM/MontagneHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SRM/MontagneHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.075
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.6
+      OrganDamage: 0.6
+      BoneDamage: 0.6
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.45
+        Heat: 0.45
+        Radiation: 0.45
+        Caustic: 0.45
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+# SUNS
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitSUNSVacuum
+  name: vacuum suit helmet
+  suffix: CrookLv, Clothing, SUNS
+  description: A sealed helmet of a vacuum suit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SUNS/VacuumHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SUNS/VacuumHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.525
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.9
+        Heat: 0.85
+        Radiation: 0.75
+        Caustic: 0.85
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitSUNSMining
+  name: mining hardsuit helmet
+  suffix: CrookLv, Clothing, SUNS
+  description: A sealed helmet of a mining hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SUNS/MiningHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SUNS/MiningHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.225
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.75
+        Heat: 0.65
+        Radiation: 0.45
+        Caustic: 0.65
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitSUNSCommand
+  name: command hardsuit helmet
+  suffix: CrookLv, Clothing, SUNS
+  description: A sealed helmet of a command hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SUNS/CommandHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SUNS/CommandHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.105
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.65
+        Radiation: 0.55
+        Caustic: 0.55
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHelmetHardsuitSUNSPeacekeeper
+  name: guard hardsuit helmet
+  suffix: CrookLv, Clothing, SUNS
+  description: A sealed helmet of a guard hardsuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SUNS/PeacekeeperHelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHardsuits/SUNS/PeacekeeperHelmet.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.125
+    lowPressureMultiplier: 1000
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.7
+        Radiation: 0.65
+        Caustic: 0.65
+  - type: FlashImmunity
+  - type: FlashSoundSuppression
+  - type: Tag
+    tags:
+    - WhitelistChameleon

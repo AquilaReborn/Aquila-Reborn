@@ -2,6 +2,7 @@
 
 using Content.Goobstation.Common.Pirates;
 using Content.Server.Access.Systems;
+using Content.Goobstation.Common.AlmanacBlade; // Goobstation
 using Content.Server.Cargo.Components;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.Cargo;
@@ -540,6 +541,11 @@ namespace Content.Server.Cargo.Systems
             if (!TryComp<StationCargoOrderDatabaseComponent>(station, out var orderDatabase))
                 return;
 
+            // Aquila-SoT: консоль со своим счётом (SotAthenaCargo / SotReapersCargo) может оказаться на станции,
+            // где этого счёта нет; ниже Orders[Account] читается прямым индексатором (ComponentInit консоли
+            // срабатывает раньше, чем SotShopLinkSystem успевает создать ключ), поэтому создаём ключ здесь.
+            orderDatabase.Orders.TryAdd(console.Account, new List<CargoOrderData>());
+
             if (_uiSystem.HasUi(consoleUid, CargoConsoleUiKey.Orders))
             {
                 _uiSystem.SetUiState(consoleUid,
@@ -932,10 +938,15 @@ namespace Content.Server.Cargo.Systems
 
             // Note that a market must be both on the station and on the console to be available.
             var markets = ent.Comp.AllowedGroups.Intersect(db.Markets).ToList();
+            var hiddenEv = new GetHiddenCargoProductsEvent(new HashSet<string>()); // Goobstation
+            RaiseLocalEvent(ref hiddenEv); // Goobstation
             foreach (var product in _protoMan.EnumeratePrototypes<CargoProductPrototype>())
             {
                 if (!markets.Contains(product.Group))
                     continue;
+
+                if (hiddenEv.Hidden.Contains(product.ID)) // Goobstation
+                    continue; // Goobstation
 
                 products.Add(product.ID);
             }

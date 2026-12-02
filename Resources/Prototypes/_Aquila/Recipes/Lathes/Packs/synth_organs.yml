@@ -1,0 +1,8 @@
+- type: latheRecipePack
+  id: SynthOrgansStatic
+  recipes:
+  - SynthOrganHeart
+  - SynthOrganLungs
+  - SynthOrganLiver
+  - SynthOrganKidneys
+  - SynthOrganPowerCell

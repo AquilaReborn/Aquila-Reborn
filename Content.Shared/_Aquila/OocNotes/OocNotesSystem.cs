@@ -16,6 +16,11 @@ public sealed class OocNotesSystem : EntitySystem
         SubscribeLocalEvent<OocNotesComponent, GetVerbsEvent<ExamineVerb>>(OnGetExamineVerbs);
     }
 
+    /// <summary>
+    /// Устанавливает текст OOC заметок сущности.
+    /// </summary>
+    /// <param name="uid">Сущность, которой задаются заметки.</param>
+    /// <param name="content">Текст заметок.</param>
     public void SetNotes(EntityUid uid, string content)
     {
         if (string.IsNullOrWhiteSpace(content))

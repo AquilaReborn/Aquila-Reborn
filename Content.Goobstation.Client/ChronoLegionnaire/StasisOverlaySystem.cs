@@ -8,10 +8,10 @@ using Robust.Shared.Player;
 
 namespace Content.Goobstation.Client.ChronoLegionnaire;
 
-public sealed class StasisOverlaySystem : EntitySystem
+public sealed partial class StasisOverlaySystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IOverlayManager _overlayManager = default!;
 
     private StasisOverlay _overlay = default!;
 
@@ -20,7 +20,8 @@ public sealed class StasisOverlaySystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<InsideStasisComponent, ComponentInit>(OnStasisInit);
-        SubscribeLocalEvent<InsideStasisComponent, ComponentShutdown>(OnStasisShutdown);
+        // SubscribeLocalEvent<InsideStasisComponent, ComponentShutdown>(OnStasisShutdown); // Aquila Change
+        InitializeAquila(); // Aquila Change
 
         SubscribeLocalEvent<InsideStasisComponent, LocalPlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<InsideStasisComponent, LocalPlayerDetachedEvent>(OnPlayerDetached);
@@ -44,11 +45,13 @@ public sealed class StasisOverlaySystem : EntitySystem
             _overlayManager.AddOverlay(_overlay);
     }
 
-    private void OnStasisShutdown(Entity<InsideStasisComponent> stasised, ref ComponentShutdown args)
-    {
-        if (_player.LocalEntity == stasised)
-        {
-            _overlayManager.RemoveOverlay(_overlay);
-        }
-    }
+    // Aquila Change start
+    // private void OnStasisShutdown(Entity<InsideStasisComponent> stasised, ref ComponentShutdown args)
+    // {
+    //     if (_player.LocalEntity == stasised)
+    //     {
+    //         _overlayManager.RemoveOverlay(_overlay);
+    //     }
+    // }
+    // Aquila Change end
 }

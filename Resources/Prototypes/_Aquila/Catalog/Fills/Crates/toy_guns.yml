@@ -1,0 +1,57 @@
+- type: entity
+  parent: CratePlastic
+  id: CrateToyShotgun
+  name: toy shotgun crate
+  description: A toy shotgun and a box of foam darts.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ToyShotgun
+        - id: BoxDonkSoftBox
+
+- type: entity
+  parent: CratePlastic
+  id: CrateToyPistol
+  name: toy pistol crate
+  description: A toy pistol, two magazines and a box of foam darts.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ToyPistol
+        - id: ToyMagazine
+          amount: 2
+        - id: BoxDonkSoftBox
+
+- type: entity
+  parent: CratePlastic
+  id: CrateToySMG
+  name: toy SMG crate
+  description: A toy SMG, two magazines and a box of foam darts.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ToySMG
+        - id: ToyMagazine
+          amount: 2
+        - id: BoxDonkSoftBox
+
+- type: entity
+  parent: CratePlastic
+  id: CrateToyLMG
+  name: toy LMG crate
+  description: A toy LMG, two magazines and a box of foam darts.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ToyLMG
+        - id: ToyMagazine
+          amount: 2
+        - id: BoxDonkSoftBox

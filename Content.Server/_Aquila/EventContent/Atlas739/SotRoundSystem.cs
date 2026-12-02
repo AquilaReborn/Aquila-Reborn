@@ -1,7 +1,4 @@
 // Работа выполнена Claude (Anthropic).
-// SPDX-FileCopyrightText: 2026 GromPlay739
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Server.GameTicking;
@@ -135,7 +132,7 @@ public sealed class SotRoundSystem : EntitySystem
     #region Preset check
 
     /// <summary>
-    ///     Проверяет, разрешено ли использование команд при текущем пресете (CVar aquila.sot_allowed_presets).
+    ///     Проверяет, разрешено ли использование команд при текущем пресете (CVar kakila.sot_allowed_presets).
     /// </summary>
     public bool CheckPreset(out string error)
     {

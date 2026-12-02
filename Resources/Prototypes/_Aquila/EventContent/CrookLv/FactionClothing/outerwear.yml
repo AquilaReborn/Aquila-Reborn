@@ -1,0 +1,2388 @@
+# LFC
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterCLIPSuitjacket
+  name: officer suit jacket
+  suffix: CrookLv, Clothing, LFC
+  description: A buttoned dress jacket.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/suitjacket_clip.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/suitjacket_clip.rsi
+
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterCLIPSuitjacketCommand
+  name: senior officer suit jacket
+  suffix: CrookLv, Clothing, LFC
+  description: A buttoned dress jacket for senior officers.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/suitjacket_clip_command.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/suitjacket_clip_command.rsi
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterCLIPGeneral
+  name: general's coat
+  suffix: CrookLv, Clothing, LFC
+  description: A flamboyant armored coat worn by field generals.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_general.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_general.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.55
+        Heat: 0.6
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: StaminaResistance
+    damageCoefficient: 0.8
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterCLIPAdmiral
+  name: admiral trenchcoat
+  suffix: CrookLv, Clothing, LFC
+  description: A very fancy armored trenchcoat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_admiral.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_admiral.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.55
+        Heat: 0.6
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: StaminaResistance
+    damageCoefficient: 0.8
+
+- type: entity
+  parent: [ ClothingOuterArmorRiot, BaseMajorContraband ]
+  id: ClothingOuterCLIPRiot
+  name: black riot suit
+  suffix: CrookLv, Clothing, LFC
+  description: A charcoal-painted suit of heavy armor for close-quarters fighting and riot control.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/riot_clip.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/riot_clip.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCLIPTrenchcoat
+  name: trenchcoat
+  suffix: CrookLv, Clothing, LFC
+  description: A trenchcoat with light padding and a lot of pockets.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_trenchcoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_trenchcoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.8
+        Heat: 0.75
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterCLIPCaptaincoat
+  name: captain's coat
+  suffix: CrookLv, Clothing, LFC
+  description: A thickly padded coat that protects well, though it is no substitute for proper armor.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_captaincoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_captaincoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterCLIPArmorCorrespondant
+  name: correspondent armor vest
+  suffix: CrookLv, Clothing, LFC
+  description: A slim Type I armored vest with the word PRESS printed across the front.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/armor_correspondant.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/armor_correspondant.rsi
+
+- type: entity
+  parent: ClothingOuterBioGeneral
+  id: ClothingOuterCLIPBardBiosuit
+  name: bio suit
+  suffix: CrookLv, Clothing, LFC
+  description: The iconic biosuit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_bard_biosuit.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_bard_biosuit.rsi
+
+- type: entity
+  parent: [ ClothingOuterBioGeneral, BaseMajorContraband ]
+  id: ClothingOuterCLIPBardBiosuitMedium
+  name: combat bio suit
+  suffix: CrookLv, Clothing, LFC
+  description: An armored bio suit for work in hazardous environments. Cumbersome.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_bard_biosuit_medium.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_bard_biosuit_medium.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.75
+        Heat: 0.75
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+
+- type: entity
+  parent: [ ClothingOuterBioGeneral, BaseMajorContraband ]
+  id: ClothingOuterCLIPBardBiosuitHeavy
+  name: heavy combat bio suit
+  suffix: CrookLv, Clothing, LFC
+  description: A heavily armored bio suit for the worst hazardous environments. Very cumbersome.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_bard_biosuit_heavy.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/CLIP/clip_bard_biosuit_heavy.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.6
+        Heat: 0.65
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+
+# Cybersun
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCybersunSuit
+  name: suit jacket
+  suffix: CrookLv, Clothing, Cybersun
+  description: A plain white suit jacket.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/cybersun_suit.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/cybersun_suit.rsi
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseSyndicateContraband ]
+  id: ClothingOuterCybersunCarapace
+  name: captain's haori
+  suffix: CrookLv, Clothing, Cybersun
+  description: An extraordinarily fashionable haori woven with armored fabric.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/carapace_cybersun.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/carapace_cybersun.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.55
+        Heat: 0.6
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: StaminaResistance
+    damageCoefficient: 0.8
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterCybersunSmock
+  name: smock
+  suffix: CrookLv, Clothing, Cybersun
+  description: A maroon smock beloved for how well it hides bloodstains.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/cybersun_smock.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/cybersun_smock.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    modifiers:
+      coefficients:
+        Caustic: 0.75
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterCybersunVest
+  name: armor vest
+  suffix: CrookLv, Clothing, Cybersun
+  description: Red plasteel plating with a white insert over the sternum that cynics call a target.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/cybersun_vest.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/cybersun_vest.rsi
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterCybersunTraumaVest
+  name: Trauma Team vest
+  suffix: CrookLv, Clothing, Cybersun
+  description: Highly visible white and teal plasteel worn by the Trauma Team.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/trauma_vest.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/trauma_vest.rsi
+
+- type: entity
+  parent: [ ClothingOuterArmorBulletproof, BaseSyndicateContraband ]
+  id: ClothingOuterCybersunBulletproof
+  name: bulletproof vest
+  suffix: CrookLv, Clothing, Cybersun
+  description: Ballistic plates made to catch bullets and shrapnel.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/cybersun_bulletproof.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/cybersun_bulletproof.rsi
+
+- type: entity
+  parent: [ ClothingOuterArmorBulletproof, BaseSyndicateContraband ]
+  id: ClothingOuterCybersunTraumaBulletproof
+  name: Trauma Team bulletproof vest
+  suffix: CrookLv, Clothing, Cybersun
+  description: A bulletproof vest in the bright white and teal of the Trauma Team.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/trauma_bulletproof.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/trauma_bulletproof.rsi
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterCybersunMarineLight
+  name: plasteel vest
+  suffix: CrookLv, Clothing, Cybersun
+  description: Molded plasteel plates with excellent all-around protection.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/marine_light_cybersun.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/marine_light_cybersun.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.35
+      OrganDamage: 0.35
+      BoneDamage: 0.35
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.35
+        Heat: 0.55
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterCybersunTraumaLight
+  name: Trauma Team combat vest
+  suffix: CrookLv, Clothing, Cybersun
+  description: Durable impact-resistant plates used by Trauma Team first responders.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/trauma_light_cybersun.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/trauma_light_cybersun.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.35
+      OrganDamage: 0.35
+      BoneDamage: 0.35
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.35
+        Heat: 0.55
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterCybersunMarineMedium
+  name: heavy armored suit
+  suffix: CrookLv, Clothing, Cybersun
+  description: Crystalline plasteel armor with arm and leg pieces for maximum survivability.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/marine_medium_cybersun.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/marine_medium_cybersun.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.3
+        Heat: 0.5
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterCybersunTraumaMedium
+  name: Trauma Team point suit
+  suffix: CrookLv, Clothing, Cybersun
+  description: Teal-tinted crystalline plasteel armor worn by the point man of a Trauma Team.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/trauma_medium_cybersun.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/trauma_medium_cybersun.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.3
+        Heat: 0.5
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterCybersunMarineHeavy
+  name: Solution combat armor
+  suffix: CrookLv, Clothing, Cybersun
+  description: Plastitanium plating filled with crystalline plasteel.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/marine_heavy_cybersun.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/marine_heavy_cybersun.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.3
+        Heat: 0.45
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+  - type: ExplosionResistance
+    damageCoefficient: 0.7
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterCybersunTraumaHeavy
+  name: Recovery combat armor
+  suffix: CrookLv, Clothing, Cybersun
+  description: Heavy plastitanium armor of the Trauma Team. If they send one of these for you, you will be found.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/trauma_heavy_cybersun.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Cybersun/trauma_heavy_cybersun.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.3
+        Heat: 0.45
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+  - type: ExplosionResistance
+    damageCoefficient: 0.7
+
+# Gezena
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterGezenaNavyjacket
+  name: silkenweave jacket
+  suffix: CrookLv, Clothing, Gezena
+  description: A light, comfortable and surprisingly warm jacket in navy blue.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/navyjacket.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/navyjacket.rsi
+
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterGezenaMarinejacket
+  name: green silkenweave jacket
+  suffix: CrookLv, Clothing, Gezena
+  description: A light, comfortable and surprisingly warm jacket in deep green.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/marinejacket.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/marinejacket.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterGezenaNavycoat
+  name: belted coat
+  suffix: CrookLv, Clothing, Gezena
+  description: A heavy belted coat with sleek epaulettes in deep green.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/navycoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/navycoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.8
+        Heat: 0.75
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterGezenaMedcoat
+  name: medical belted coat
+  suffix: CrookLv, Clothing, Gezena
+  description: A heavy belted coat with sleek epaulettes in sterile medical white.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/medcoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/medcoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.8
+        Heat: 0.75
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterGezenaEngicoat
+  name: orange belted coat
+  suffix: CrookLv, Clothing, Gezena
+  description: A heavy belted coat with sleek epaulettes in rugged engineering orange.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/engicoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/engicoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.8
+        Heat: 0.75
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterGezenaCaptaincoat
+  name: silver belted coat
+  suffix: CrookLv, Clothing, Gezena
+  description: A heavy belted coat with sleek epaulettes in regal command silver.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/captaincoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/captaincoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterGezenaNavyvest
+  name: flak vest
+  suffix: CrookLv, Clothing, Gezena
+  description: A sky blue flak vest with reflectors on the back that help crews find each other in emergencies.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/navyvest.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/navyvest.rsi
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterGezenaMarinevest
+  name: green combat vest
+  suffix: CrookLv, Clothing, Gezena
+  description: A bright green combat vest of heavy composite plating in its most basic configuration.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/marinevest.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/marinevest.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.35
+      OrganDamage: 0.35
+      BoneDamage: 0.35
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.35
+        Heat: 0.55
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterGezenaMarineinterceptor
+  name: green interceptor vest
+  suffix: CrookLv, Clothing, Gezena
+  description: A bright green combat vest with the full suite of extremity protectors.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/marineinterceptor.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Gezena/marineinterceptor.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.3
+        Heat: 0.5
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+
+# Blood Vanguard
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterHardlinersHlcoat
+  name: leather jacket
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A sturdy leather jacket.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hlcoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hlcoat.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterHardlinersApron
+  name: white smock
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A plain white surgical smock.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_apron.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_apron.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    modifiers:
+      coefficients:
+        Caustic: 0.75
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterHardlinersHazard
+  name: hazard vest
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A white high-visibility vest.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_hazard.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_hazard.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterHardlinersWinterCoat
+  name: winter coat
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A stark white winter coat with a hood.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/coathl.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/coathl.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: ClothingHeadHardlinersHood
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterHardlinersVest
+  name: armor vest
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A slim Type I armored vest painted in classic combat white, which makes bloodstains very obvious.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_vest.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_vest.rsi
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterHardlinersJacket
+  name: armored kutte
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A leather kutte over a slim Type I armored vest with a unit patch on the back.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_jacket.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_jacket.rsi
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseSyndicateContraband ]
+  id: ClothingOuterHardlinersSergeant
+  name: sergeant jacket
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: An armored sergeant's jacket.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_sergeant.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_sergeant.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterStorageFoldableBase, BaseSyndicateContraband ]
+  id: ClothingOuterHardlinersCaptain
+  name: captain coat
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: An imposing armored captain's coat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_captain.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Hardliners/hl_captain.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+# Inteq
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterInteQArmorBattlecoat
+  name: battle coat
+  suffix: CrookLv, Clothing, Inteq
+  description: An armored battle coat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/armor_inteq_battlecoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/armor_inteq_battlecoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterInteQArmorHonorableBattlecoat
+  name: honorable battlecoat
+  suffix: CrookLv, Clothing, Inteq
+  description: A sleek black coat with snow white fur trim, made to order.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/armor_inteq_honorable_battlecoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/armor_inteq_honorable_battlecoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.55
+        Heat: 0.6
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: StaminaResistance
+    damageCoefficient: 0.8
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterInteQMaacoat
+  name: master at arms' armored coat
+  suffix: CrookLv, Clothing, Inteq
+  description: A brown armored coat with a bulletproof vest over it.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/maacoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/maacoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterInteQArmorLabcoat
+  name: corpsman vest
+  suffix: CrookLv, Clothing, Inteq
+  description: A shortened brown labcoat over an armor vest.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/armor_inteq_labcoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/armor_inteq_labcoat.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterInteQWinterCoat
+  name: winter coat
+  suffix: CrookLv, Clothing, Inteq
+  description: An armored winter coat with a hood.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/coatinteq.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/coatinteq.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: ClothingHeadInteQHood
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterInteQHoodedCoat
+  name: hooded coat
+  suffix: CrookLv, Clothing, Inteq
+  description: A comfy hooded coat with fur trim.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/coatinteq_alt.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/coatinteq_alt.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: ClothingHeadInteQHoodAlt
+
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterInteQFlightinteq
+  name: pilot jacket
+  suffix: CrookLv, Clothing, Inteq
+  description: A fur-lined flight jacket.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/flightinteq.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/InteQ/flightinteq.rsi
+
+# Gorlex Republic
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterNGRForeman
+  name: foreman's jacket
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A beige high-visibility foreman's jacket.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_foreman.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_foreman.rsi
+
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterNGRGarrisoncoat
+  name: garrison jacket
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A comfy coat good at keeping out both cold and dust.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/garrisoncoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/garrisoncoat.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterNGRApron
+  name: blood red smock
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A blood red surgical smock.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_apron.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_apron.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    modifiers:
+      coefficients:
+        Caustic: 0.75
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterNGRHazard
+  name: hazard vest
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A blood red high-visibility vest.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_hazard.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_hazard.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterNGRWinterCoat
+  name: winter coat
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A sleek beige winter coat with a hood.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/coatngr.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/coatngr.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: ClothingHeadNGRHood
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterNGRVest
+  name: armor vest
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A slim Type I armored vest.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_vest.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_vest.rsi
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseSyndicateContraband ]
+  id: ClothingOuterNGRLieutenant
+  name: officer overcoat
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: An armored overcoat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_lieutenant.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_lieutenant.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseSyndicateContraband ]
+  id: ClothingOuterNGRCaptain
+  name: armored coat
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: An armored coat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_captain.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/NGR/ngr_captain.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+# Rust Clique
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterRamziWorker
+  name: torn worker's jacket
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A torn and patched worker's jacket that has clearly seen better days.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_worker.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_worker.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterRamziSmock
+  name: maroon smock
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A maroon smock that hides stains well.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_smock.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_smock.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    modifiers:
+      coefficients:
+        Caustic: 0.75
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterRamziVest
+  name: armor vest
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A battered armor vest.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_vest.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_vest.rsi
+
+- type: entity
+  parent: [ ClothingOuterArmorBulletproof, BaseSyndicateContraband ]
+  id: ClothingOuterRamziBullet
+  name: bulletproof vest
+  suffix: CrookLv, Clothing, Rust Clique
+  description: Heavy ballistic plates, probably taken off someone who no longer needed them.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_bullet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_bullet.rsi
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseSyndicateContraband ]
+  id: ClothingOuterRamziLead
+  name: overcoat
+  suffix: CrookLv, Clothing, Rust Clique
+  description: An armored overcoat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_lead.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_lead.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseSyndicateContraband ]
+  id: ClothingOuterRamziCaptain
+  name: armored captain's coat
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A heavily armored captain's coat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_captain.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_captain.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.55
+        Heat: 0.6
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: StaminaResistance
+    damageCoefficient: 0.8
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterRamziLight
+  name: tactical vest
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A tactical armor vest pieced together from stolen plates.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_light.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_light.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.35
+      OrganDamage: 0.35
+      BoneDamage: 0.35
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.35
+        Heat: 0.55
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseSyndicateContraband ]
+  id: ClothingOuterRamziMedium
+  name: medium tactical vest
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A tactical vest reinforced with extra plates and limb guards.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_medium.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/Ramzi/ramzi_medium.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.3
+        Heat: 0.5
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+
+# UEG
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterSolGovGambison
+  name: padded gambeson
+  suffix: CrookLv, Clothing, UEG
+  description: A thick padded gambeson.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_gambison.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_gambison.rsi
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterSolGovOverseerRobe
+  name: overseer robe
+  suffix: CrookLv, Clothing, UEG
+  description: An armored robe.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_overseer_robe.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_overseer_robe.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterSolGovCaptainCoat
+  name: captain coat
+  suffix: CrookLv, Clothing, UEG
+  description: An armored captain's coat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_coat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_coat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterSolGovHazard
+  name: hazard vest
+  suffix: CrookLv, Clothing, UEG
+  description: A high-visibility vest.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/hazard_solgov.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/hazard_solgov.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterSolGovRobe
+  name: robe
+  suffix: CrookLv, Clothing, UEG
+  description: A formal robe.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_robe.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_robe.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterSolGovDress
+  name: dress
+  suffix: CrookLv, Clothing, UEG
+  description: A formal dress.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_dress.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_dress.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterSolGovSuit
+  name: suit jacket
+  suffix: CrookLv, Clothing, UEG
+  description: A formal suit jacket.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_suit.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_suit.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterSolGovBureaucratRobe
+  name: bureaucrat robe
+  suffix: CrookLv, Clothing, UEG
+  description: A robe that smells faintly of paperwork.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_bureaucrat_robe.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_bureaucrat_robe.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterSolGovOvercoat
+  name: overcoat
+  suffix: CrookLv, Clothing, UEG
+  description: A long overcoat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_overcoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_overcoat.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterSolGovJacket
+  name: jacket
+  suffix: CrookLv, Clothing, UEG
+  description: A casual jacket.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_jacket.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/solgov_jacket.rsi
+
+- type: entity
+  parent: [ ClothingOuterStorageFoldableBase, BaseMajorContraband ]
+  id: ClothingOuterSolGovServiceCoat
+  name: coat
+  suffix: CrookLv, Clothing, UEG
+  description: An armored service coat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/coat_solgov.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/coat_solgov.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterStorageFoldableBase, BaseMajorContraband ]
+  id: ClothingOuterSolGovTerragovCoat
+  name: coat
+  suffix: CrookLv, Clothing, UEG
+  description: An armored service coat in an old-fashioned cut.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/coat_terragov.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/coat_terragov.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterSolGovArmorTrenchcoat
+  name: trenchcoat
+  suffix: CrookLv, Clothing, UEG
+  description: A trenchcoat with light padding.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/armor_solgov_trenchcoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/armor_solgov_trenchcoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.8
+        Heat: 0.75
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterSolGovWinterCoat
+  name: winter coat
+  suffix: CrookLv, Clothing, UEG
+  description: A winter coat with a hood.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/coatsolgov.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SolGov/coatsolgov.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: ClothingHeadSolGovHood
+
+# Hunters' Order
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterSRMArmor
+  name: duster
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A long armored duster.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterSRMArmorShadow
+  name: shadow duster
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A dark armored duster.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_shadow.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_shadow.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterStorageFoldableBase, BaseMajorContraband ]
+  id: ClothingOuterSRMMedCoat
+  name: medical duster
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: An armored medical duster.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/rouma_med_coat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/rouma_med_coat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterSRMArmorMachinist
+  name: machinist leather vest
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A thick leather machinist's vest.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_machinist.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_machinist.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.8
+        Heat: 0.75
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterSRMArmorFlamebearer
+  name: armored robes
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: Armored robes.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_flamebearer.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_flamebearer.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterSRMArmorPlate
+  name: heavy duster
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A duster reinforced with steel plates.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_plate.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_plate.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.5
+        Heat: 0.7
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterSRMArmorMonplate
+  name: plated battle coat
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A plated battle coat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_monplate.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_monplate.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.5
+        Heat: 0.7
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterSRMArmorColligne
+  name: long armored coat
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: An armored coat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_colligne.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_colligne.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterSRMArmorMontagne
+  name: heavy armored coat
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: An armored coat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_montagne.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_montagne.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterSRMArmorPlateMedium
+  name: three quarter plate harness
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A plate harness covering most of the body.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_plate_medium.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_plate_medium.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.5
+        Heat: 0.7
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterSRMArmorPlateHeavy
+  name: heavy three quarter plate harness
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A heavy plate harness for going against the worst beasts.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_plate_heavy.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SRM/armor_rouma_plate_heavy.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.4
+        Heat: 0.65
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
+
+# SUNS
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterSUNSJacket
+  name: jacket
+  suffix: CrookLv, Clothing, SUNS
+  description: A casual jacket.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_jacket.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_jacket.rsi
+
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterSUNSSchooljacket
+  name: black school jacket
+  suffix: CrookLv, Clothing, SUNS
+  description: A black school jacket.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_schooljacket.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_schooljacket.rsi
+
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterSUNSWorkervest
+  name: work vest
+  suffix: CrookLv, Clothing, SUNS
+  description: A practical work vest.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_workervest.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_workervest.rsi
+
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterSUNSCmocoat
+  name: medical instructor coat
+  suffix: CrookLv, Clothing, SUNS
+  description: A labcoat worn by medical instructors.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_cmocoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_cmocoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    modifiers:
+      coefficients:
+        Caustic: 0.55
+
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterSUNSDoctorlabcoat
+  name: doctor's labcoat
+  suffix: CrookLv, Clothing, SUNS
+  description: A labcoat worn by doctors.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_doctorlabcoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_doctorlabcoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    modifiers:
+      coefficients:
+        Caustic: 0.55
+
+- type: entity
+  parent: ClothingOuterStorageToggleableBase
+  id: ClothingOuterSUNSLabcoat
+  name: labcoat
+  suffix: CrookLv, Clothing, SUNS
+  description: A hooded labcoat that protects against chemical spills.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_labcoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_labcoat.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: ClothingHeadSUNSLabcoathood
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    modifiers:
+      coefficients:
+        Caustic: 0.55
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterSUNSPkarmor
+  name: armor plating
+  suffix: CrookLv, Clothing, SUNS
+  description: Armor plating for the torso.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_pkarmor.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_pkarmor.rsi
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, BaseMajorContraband ]
+  id: ClothingOuterSUNSLpkarmor
+  name: gilded armor plating
+  suffix: CrookLv, Clothing, SUNS
+  description: Gilded armor plating.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_lpkarmor.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_lpkarmor.rsi
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterSUNSGreatcoat
+  name: greatcoat
+  suffix: CrookLv, Clothing, SUNS
+  description: An armored greatcoat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_greatcoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_greatcoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterSUNSPkjacket
+  name: lightly padded coat
+  suffix: CrookLv, Clothing, SUNS
+  description: A lightly padded coat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_pkjacket.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_pkjacket.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.8
+        Heat: 0.75
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterSUNSCaptaincoat
+  name: decorated coat
+  suffix: CrookLv, Clothing, SUNS
+  description: An armored coat with decorations.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_captaincoat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_captaincoat.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterStorageBase, BaseMajorContraband ]
+  id: ClothingOuterSUNSXojacket
+  name: staff coat
+  suffix: CrookLv, Clothing, SUNS
+  description: An armored coat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_xojacket.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionOuter/SUNS/suns_xojacket.rsi
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.65
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.85

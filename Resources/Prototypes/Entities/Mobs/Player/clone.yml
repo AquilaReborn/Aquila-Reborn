@@ -18,17 +18,21 @@
   # traits
   - BlackAndWhiteOverlay
   - Clumsy
+  - Deaf # Aquila Change
   - ImpairedMobility
   # - LegsParalyzed (you get healed)
   - BlackAndWhiteOverlay # Goobstation?
   - LightweightDrunk
+  - MovementImpaired # Aquila Change
   - Muted # Goobstation?
   - Narcolepsy
   - Pacified
   - Paracusia
   - PermanentBlindness
   - Snoring
+  - SocialAnxiety # Aquila Change
   - Unrevivable
+  - Uncloneable # Aquila Change
   # job specific
   - BibleUser
   - CommandStaff
@@ -37,16 +41,20 @@
   - MimePowers
   - SpaceNinja # Goobstation?
   - Thieving # Goobstation?
+  - GrantCqc # Goobstation
   # accents
   - Accentless
   - BackwardsAccent
   - BarkAccent
   - BleatingAccent
+  - BoganAccent # Aquila Change
+  - CheeseAccent # Aquila Change
   - DamagedSiliconAccent # Goobstation?
   - FrenchAccent
   - FrontalLisp # Goobstation?
   - GermanAccent
   - LizardAccent
+  - MedievalAccent # Aquila Change
   - MobsterAccent
   - MonkeyAccent
   - MothAccent
@@ -79,9 +87,11 @@
   - ForeignerTrait
   # Einstein Engines - Language end
   - TTS # CorvaxGoob
+  - SpeechSynthesis # Aquila Change
   blacklist:
     components:
     - AttachedClothing # helmets, which are part of the suit
+    - ModPart # Goob
     - HumanoidAppearance # will cause problems for downstream felinids getting cloned as Urists
     - Implanter # they will spawn full again, but you already get the implant. And we can't do item slot copying yet # Goobstation?
     - VirtualItem

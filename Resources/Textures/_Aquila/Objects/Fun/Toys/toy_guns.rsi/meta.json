@@ -1,0 +1,23 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from Shiptest at commit 582b136be692fd82faf7f4a627063cad07129ab7",
+    "size": {
+        "x": 48,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "toypistol"
+        },
+        {
+            "name": "toysmg"
+        },
+        {
+            "name": "toylmg"
+        },
+        {
+            "name": "toyshotgun"
+        }
+    ]
+}

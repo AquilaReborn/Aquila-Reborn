@@ -7,7 +7,7 @@ namespace Content.Goobstation.Shared.Changeling.Systems;
 
 public abstract partial class SharedChanglingActionSystem : EntitySystem // Aquila Change
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     private EntityQuery<ChangelingIdentityComponent> _lingQuery;
 
@@ -39,7 +39,7 @@ public abstract partial class SharedChanglingActionSystem : EntitySystem // Aqui
             return; // Aquila Change
         }
 
-        if (ent.Comp.RequireAbsorbed > ling.TotalAbsorbedEntities)
+        if (IsAbsorbedRequirementEnabled() && ent.Comp.RequireAbsorbed > ling.TotalAbsorbedEntities) // Aquila Change
         {
             var delta = ent.Comp.RequireAbsorbed - ling.TotalAbsorbedEntities;
             var popup = Loc.GetString("changeling-action-fail-absorbed", ("number", delta));

@@ -20,11 +20,16 @@
   canBeAntag: false
   accessGroups:
   - AllAccess
+  access: [ SotReaper, SotFactionLeader ]
   special:
   - !type:AddComponentSpecial
     components:
       - type: SotFaction
         side: Reapers
+      - type: SotCurseCaster
+        curseColor: "#c80f0fCC"
+      - type: SotCurse
+        color: "#c80f0fCC"
 
 - type: startingGear
   id: SotBurningHeartCaptainGear
@@ -54,6 +59,7 @@
   joinNotifyCrew: false
   supervisors: job-supervisors-sot-burning-heart-captain
   canBeAntag: false
+  access: [ SotReaper ]
   accessGroups:
   - AllAccess
   special:

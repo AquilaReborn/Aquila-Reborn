@@ -162,6 +162,8 @@ namespace Content.Client.Paper.UI
             FooterImage.Margin = new Thickness(visuals.FooterMargin.Left, visuals.FooterMargin.Top,
                     visuals.FooterMargin.Right, visuals.FooterMargin.Bottom);
 
+            ApplyReceiptStamp(visuals); // Aquila Change
+
             PaperContent.ModulateSelfOverride = visuals.ContentImageModulate;
             WrittenTextLabel.ModulateSelfOverride = visuals.FontAccentColor;
             FillStatus.ModulateSelfOverride = visuals.FontAccentColor;

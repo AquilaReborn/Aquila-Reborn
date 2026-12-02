@@ -27,6 +27,7 @@ using YamlDotNet.RepresentationModel;
 using Content.Shared._CorvaxGoob.TTS;
 using Content.Corvax.Interfaces.Shared;
 using Robust.Shared.Enums;
+using Content.Shared.Sprite;
 
 namespace Content.Shared.Humanoid;
 
@@ -49,6 +50,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
     [Dependency] private readonly MarkingManager _markingManager = default!;
     [Dependency] private readonly GrammarSystem _grammarSystem = default!;
     [Dependency] private readonly IdentitySystem _identity = default!;
+    [Dependency] private readonly SharedScaleVisualsSystem _scaleVisuals = default!; // CorvaxGoob
     private ISharedSponsorsManager? _sponsors;
 
     // CorvaxGoob-TTS-Start
@@ -181,23 +183,27 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         if (!Resolve(source, ref sourceHumanoid, false) || !Resolve(target, ref targetHumanoid, false))
             return;
 
-        targetHumanoid.Species = sourceHumanoid.Species;
-        targetHumanoid.SkinColor = sourceHumanoid.SkinColor;
-        targetHumanoid.EyeColor = sourceHumanoid.EyeColor;
-        targetHumanoid.Age = sourceHumanoid.Age;
-        targetHumanoid.Height = sourceHumanoid.Height; // Goobstation: port EE height/width sliders
-        targetHumanoid.Width = sourceHumanoid.Width; // Goobstation: port EE height/width sliders
-        SetSex(target, sourceHumanoid.Sex, false, targetHumanoid);
-        targetHumanoid.CustomBaseLayers = new(sourceHumanoid.CustomBaseLayers);
-        targetHumanoid.MarkingSet = new(sourceHumanoid.MarkingSet);
-
-        targetHumanoid.Gender = sourceHumanoid.Gender;
-
-        if (TryComp<GrammarComponent>(target, out var grammar))
-            _grammarSystem.SetGender((target, grammar), sourceHumanoid.Gender);
-
-        _identity.QueueIdentityUpdate(target);
-        Dirty(target, targetHumanoid);
+        // Aquila Change start
+        // targetHumanoid.Species = sourceHumanoid.Species;
+        // targetHumanoid.SkinColor = sourceHumanoid.SkinColor;
+        // targetHumanoid.EyeColor = sourceHumanoid.EyeColor;
+        // targetHumanoid.Age = sourceHumanoid.Age;
+        // targetHumanoid.Height = sourceHumanoid.Height; // Goobstation: port EE height/width sliders
+        // targetHumanoid.Width = sourceHumanoid.Width; // Goobstation: port EE height/width sliders
+        // SetSex(target, sourceHumanoid.Sex, false, targetHumanoid);
+        // targetHumanoid.CustomBaseLayers = new(sourceHumanoid.CustomBaseLayers);
+        // targetHumanoid.MarkingSet = new(sourceHumanoid.MarkingSet);
+        //
+        // targetHumanoid.Gender = sourceHumanoid.Gender;
+        //
+        // if (TryComp<GrammarComponent>(target, out var grammar))
+        //     _grammarSystem.SetGender((target, grammar), sourceHumanoid.Gender);
+        //
+        // _identity.QueueIdentityUpdate(target);
+        // Dirty(target, targetHumanoid);
+        // RaiseMarkingsChanged(target); // Goob
+        // Aquila Change end
+        ApplyAppearance(target, sourceHumanoid); // Aquila Change
     }
 
     /// <summary>
@@ -294,6 +300,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         humanoid.MarkingSet.EnsureSpecies(species, humanoid.SkinColor, _markingManager);
         var oldMarkings = humanoid.MarkingSet.GetForwardEnumerator().ToList();
         humanoid.MarkingSet = new(oldMarkings, prototype.MarkingPoints, _markingManager, _proto);
+        RaiseMarkingsChanged(uid); // Goob
 
         if (sync)
             Dirty(uid, humanoid);
@@ -602,6 +609,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         }
 
         humanoid.MarkingSet.AddBack(prototype.MarkingCategory, markingObject);
+        RaiseMarkingsChanged(uid); // Goob
 
         if (sync)
             Dirty(uid, humanoid);
@@ -648,6 +656,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         var markingObject = new Marking(marking, colors);
         markingObject.Forced = forced;
         humanoid.MarkingSet.AddBack(prototype.MarkingCategory, markingObject);
+        RaiseMarkingsChanged(uid); // Goob
 
         if (sync)
             Dirty(uid, humanoid);

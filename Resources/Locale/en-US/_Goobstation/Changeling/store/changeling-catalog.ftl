@@ -1,12 +1,3 @@
-# SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
-
 # combat
 
 evolutionmenu-combat-armblade-name = Arm Blade
@@ -37,34 +28,34 @@ evolutionmenu-combat-boneshard-desc =
     Costs 15 chemicals.
 
 evolutionmenu-combat-armor-name = Chitinous Armor
+# Aquila Change
 evolutionmenu-combat-armor-desc =
     Inflate your body into an all-consuming chitinous mass of armor.
     Provides solid protection against physical damage.
     Maintaining its shape slows chemical generation.
-    WARNING: Requires you to absorb at least 2 organics to use the ability.
     Costs 25 chemicals.
 
 evolutionmenu-combat-shield-name = Organic Shield
+# Aquila Change
 evolutionmenu-combat-shield-desc =
     Reforms one of your arms into a large, fleshy shield.
     Reduces incoming damage, albeit is less durable than conventional shields.
-    WARNING: Requires you to absorb at least 1 organic to use the ability.
     Costs 20 chemicals.
 
 evolutionmenu-combat-shriek-dissonant-name = Dissonant Shriek
+# Aquila Change
 evolutionmenu-combat-shriek-dissonant-desc =
     You scream out an EMP blast, which disables technology in the surrounding area, including radio headsets.
     Good for escaping cyborgs and security.
-    WARNING: Requires you to absorb at least 1 organic to use the ability.
     Costs 30 chemicals.
 
 evolutionmenu-combat-shriek-resonant-name = Resonant Shriek
+# Aquila Change
 evolutionmenu-combat-shriek-resonant-desc =
     You scream out a disorienting high frequency sound,
     bursting lights as well as causing sensory overloads in organisms and silicons.
     Good for escaping groups, or hindering people from fleeing.
     Changelings are not affected by this sound, and ear protection will reduce disorientation.
-    WARNING: Requires you to absorb at least 1 organic to use the ability.
     Costs 30 chemicals.
 
 evolutionmenu-combat-strainedmuscles-name = Strained Muscles
@@ -147,7 +138,7 @@ evolutionmenu-utility-chameleon-desc =
     Costs 20 chemicals.
 
 evolutionmenu-utility-darkadapt-name = Darkness Adaption
-evolutionmenu-utility-darkadapt-desc = 
+evolutionmenu-utility-darkadapt-desc =
     Allows you to adapt and adjust your body to the shroud of darkness.
     While shrouded in the dark, become translucent and gain night vision.
     Passive adaption can be toggled.

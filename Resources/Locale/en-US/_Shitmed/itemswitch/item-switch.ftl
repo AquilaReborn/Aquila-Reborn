@@ -1,8 +1,60 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 itemswitch-component-on-examine-detailed-message = Current mode: {$state}
+
+# Aquila Change start
+itemswitch-component-state-gauntlet = gauntlet
+itemswitch-component-state-claws = claws
+itemswitch-component-state-ion = ion
+itemswitch-component-state-lethal = lethal
+itemswitch-component-state-empowered = empowered
+itemswitch-component-state-off = off
+itemswitch-component-state-stun = stun
+itemswitch-component-state-on = on
+itemswitch-component-state-Stealth = stealth
+itemswitch-component-state-Combat = combat
+itemswitch-component-state-cuffs = cuffing
+itemswitch-component-state-sleep = sedation
+itemswitch-component-state-damage = combat
+itemswitch-component-state-link = link
+itemswitch-component-state-hijack = hijack
+itemswitch-component-state-hemostat = hemostat
+itemswitch-component-state-retractor = retractor
+itemswitch-component-state-scalpel = scalpel
+itemswitch-component-state-bonesaw = bone saw
+itemswitch-component-state-bonegel = bone gel
+itemswitch-component-state-bonesetter = bone setter
+itemswitch-component-state-cautery = cautery
+itemswitch-component-state-drill = drill
+itemswitch-component-state-stitches = surgical stitches
+itemswitch-component-state-wound-tender = medical tool
+itemswitch-component-state-tweezers = tweezers
+itemswitch-component-state-both = both
+itemswitch-component-state-all = all
+itemswitch-component-state-cloak = cloak
+itemswitch-component-state-mantle = mantle
+itemswitch-component-state-wings = wings
+itemswitch-component-state-cloakblack = black cloak
+itemswitch-component-state-cloakwhite = white cloak
+itemswitch-component-state-altcloak = alt cloak
+itemswitch-component-state-auraless = no aura
+itemswitch-component-state-aura = aura
+itemswitch-component-state-buckled = buckled
+itemswitch-component-state-punishment = punishment
+itemswitch-component-state-beating = beating
+itemswitch-component-state-cloak-mantle = cloak and mantle
+itemswitch-component-state-cloak-wings = cloak and wings
+itemswitch-component-state-mantle-wings = mantle and wings
+itemswitch-component-state-cloakblack-mantle = black cloak and mantle
+itemswitch-component-state-cloakwhite-mantle = white cloak and mantle
+itemswitch-component-state-cloak-jewelry = cloak and jewelry
+itemswitch-component-state-cloak-sash = cloak and sash
+itemswitch-component-state-altcloak-mantle = alt cloak and mantle
+itemswitch-component-state-cloakmantle = cloak and mantle
+itemswitch-component-state-cloakwings = cloak and wings
+itemswitch-component-state-mantlewings = mantle and wings
+itemswitch-component-state-cloakblackmantle = black cloak and mantle
+itemswitch-component-state-cloakwhitemantle = white cloak and mantle
+itemswitch-component-state-cloakJewelry = cloak and jewelry
+itemswitch-component-state-cloakSash = cloak and sash
+itemswitch-component-state-cloakSashL = cloak and sash (left)
+itemswitch-component-state-altcloakmantle = alt cloak and mantle
+# Aquila Change end

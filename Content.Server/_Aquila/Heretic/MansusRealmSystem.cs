@@ -3,14 +3,17 @@ using System.Numerics;
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Chat.Managers;
+using Content.Server.Cloning;
 using Content.Server.GameTicking;
 using Content.Server.Ghost;
+using Content.Server.Pinpointer;
 using Content.Server.Station.Systems;
 using Content.Shared._Aquila.Heretic;
 using Content.Shared._EinsteinEngines.HeightAdjust;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Chat;
+using Content.Shared.Cloning;
 using Content.Shared.Ghost;
 using Content.Shared.Gravity;
 using Content.Shared.Humanoid;
@@ -19,10 +22,13 @@ using Content.Shared.Light.Components;
 using Content.Shared.Maps;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Parallax;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.StatusEffectNew;
+using Content.Shared.Store.Components;
+using Robust.Server.GameStates;
 using Robust.Server.Player;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Enums;
@@ -39,26 +45,14 @@ namespace Content.Server._Aquila.Heretic;
 
 public sealed class MansusRealmSystem : EntitySystem
 {
-    private enum MansusPattern : byte
-    {
-        Single,
-        Fan,
-        Pincer,
-        Wall,
-    }
-
-    private static readonly EntProtoId ForcedSleep = "StatusEffectForcedSleeping";
-    private const string ReturnMessageLoc = "influence-base-message";
-    private const int ReturnMessageSize = 22;
-    private const int RuneGlyphs = 12;
-
     [Dependency] private readonly IChatManager _chat = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly AtmosphereSystem _atmos = default!;
+    [Dependency] private readonly CloningSystem _cloning = default!;
+    [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly GameTicker _gameTicker = default!;
     [Dependency] private readonly GhostSystem _ghost = default!;
     [Dependency] private readonly HeightAdjustSystem _heightAdjust = default!;
@@ -66,6 +60,8 @@ public sealed class MansusRealmSystem : EntitySystem
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly MetaDataSystem _meta = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly NavMapSystem _navMap = default!;
     [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedMindSystem _mind = default!;
@@ -77,15 +73,44 @@ public sealed class MansusRealmSystem : EntitySystem
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly TileSystem _tileSystem = default!;
 
+    private static readonly ProtoId<CloningSettingsPrototype> BaseCloneSettings = "BaseClone";
+    private static readonly EntProtoId ForcedSleep = "StatusEffectForcedSleeping";
+    private static readonly LocId VictimSentMessage = "mansus-trial-victim-sent";
+    private static readonly LocId ReportPassedMessage = "mansus-trial-report-passed";
+    private static readonly LocId ReportFailedMessage = "mansus-trial-report-failed";
+    private static readonly LocId RealmMapName = "mansus-realm-map-name";
+    private static readonly LocId RealmArrival = "mansus-realm-arrival";
+    private static readonly LocId RealmFall = "mansus-realm-fall";
+    private static readonly LocId RealmLeaving = "mansus-realm-leaving";
+    private static readonly LocId RealmReturn = "mansus-realm-return";
+    private static readonly LocId ReturnMessageLoc = "influence-base-message";
+    private const int ReturnMessageSize = 22;
+    private const int RuneGlyphs = 12;
+
+    private readonly HashSet<EntityUid> _pvsVisionBuffer = new();
+    private readonly HashSet<EntityUid> _pvsAnchorBuffer = new();
+    private readonly List<EntityUid> _pvsEntitiesBuffer = new();
+
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<MansusVictimComponent, MobStateChangedEvent>(OnVictimMobStateChanged);
+        SubscribeLocalEvent<MansusReturnVisionComponent, ExpandPvsEvent>(OnExpandPvs);
     }
 
-    public bool TrySendToMansus(EntityUid victim, EntityUid? returnStation)
+    /// <summary>
+    /// Отправляет жертву на испытание Мансуса и создаёт для него отдельный мир.
+    /// </summary>
+    /// <param name="victim">Тело, которое отправляют на испытание.</param>
+    /// <param name="returnStation">Станция, куда вернётся жертва, может быть null.</param>
+    /// <param name="heretic">Еретик, который получит отчёт об исходе испытания.</param>
+    /// <returns><see langword="true"/>, если жертву удалось отправить.</returns>
+    public bool TrySendToMansus(EntityUid victim, EntityUid? returnStation, EntityUid? heretic = null)
     {
+        if (HasComp<MansusVictimComponent>(victim) || TryGetOpenRealm(victim, out _))
+            return false;
+
         if (!_mind.TryGetMind(victim, out var mindId, out var mind)
             || mind.UserId is not { } userId
             || !_player.TryGetSessionById(userId, out var victimSession)
@@ -94,10 +119,13 @@ public sealed class MansusRealmSystem : EntitySystem
             || !_proto.TryIndex(humanoid.Species, out var species))
             return false;
 
+        if (mind.VisitingEntity != null)
+            _mind.UnVisit(mindId, mind);
+
         var now = _timing.CurTime;
         var mapUid = _map.CreateMap(out var mapId);
         var realm = EnsureComp<MansusRealmComponent>(mapUid);
-        _meta.SetEntityName(mapUid, Loc.GetString("mansus-realm-map-name"));
+        _meta.SetEntityName(mapUid, Loc.GetString(RealmMapName));
 
         var light = EnsureComp<MapLightComponent>(mapUid);
         light.AmbientLightColor = realm.AmbientLight;
@@ -112,7 +140,7 @@ public sealed class MansusRealmSystem : EntitySystem
         parallax.Parallax = realm.Parallax;
         Dirty(mapUid, parallax);
 
-        var grid = _mapManager.CreateGridEntity(mapId);
+        var grid = _map.CreateGridEntity(mapId);
         RemComp<ImplicitRoofComponent>(grid);
 
         var gravity = EnsureComp<GravityComponent>(grid);
@@ -142,44 +170,82 @@ public sealed class MansusRealmSystem : EntitySystem
         for (var i = 0; i < realm.RuneCount; i++)
         {
             var distance = (edge + i * perimeter / realm.RuneCount) % perimeter;
-            var rune = Spawn(realm.DormantRune, new EntityCoordinates(grid, PerimeterPoint(distance, edge)));
+            var rune = SpawnAttachedTo(realm.DormantRune, new EntityCoordinates(grid, PerimeterPoint(distance, edge)));
             _appearance.SetData(rune, MansusRuneVisuals.Glyph, i % RuneGlyphs + 1);
             realm.Runes.Add(rune);
         }
 
-        var copy = Spawn(species.Prototype, new EntityCoordinates(grid, Vector2.Zero));
+        var copy = SpawnAttachedTo(species.Prototype, new EntityCoordinates(grid, Vector2.Zero));
         _humanoid.CloneAppearance(victim, copy, humanoid);
+        _cloning.CloneComponents(victim, copy, BaseCloneSettings);
+        RemComp<StoreComponent>(copy);
+
         _heightAdjust.SetScale(copy, new Vector2(humanoid.Width, humanoid.Height));
         _meta.SetEntityName(copy, Name(victim));
         foreach (var slot in realm.CarriedSlots)
         {
-            if (!_inventory.TryGetSlotEntity(victim, slot, out var item)
-                || Prototype(item.Value) is not { } itemProto)
-                continue;
+            if (_inventory.TryUnequip(victim, slot, out var worn, silent: true, force: true))
+            {
+                if (!_inventory.TryEquip(copy, worn.Value, slot, silent: true, force: true))
+                    SpawnEquippedCopy(copy, worn.Value, slot);
 
-            var clone = Spawn(itemProto.ID, Transform(copy).Coordinates);
-            if (!_inventory.TryEquip(copy, clone, slot, silent: true, force: true))
-                QueueDel(clone);
+                continue;
+            }
+
+            if (_inventory.TryGetSlotEntity(victim, slot, out var item))
+                SpawnEquippedCopy(copy, item.Value, slot);
         }
 
         var victimComp = EnsureComp<MansusVictimComponent>(copy);
         victimComp.ArrivalTime = now;
         Dirty(copy, victimComp);
         EnsureComp<MansusTouchedComponent>(mindId);
+        var ritualCoords = Transform(victim).Coordinates;
         _mind.TransferTo(mindId, copy, mind: mind);
 
         realm.Victim = copy;
         realm.Mind = mindId;
         realm.Grid = grid;
         realm.ReturnStation = returnStation;
+        realm.RitualCoords = ritualCoords;
+        realm.Heretic = heretic;
         realm.StartTime = now;
         realm.NextHand = now + realm.GracePeriod;
 
         if (_player.TryGetSessionByEntity(copy, out var session))
             realm.MusicStream = _audio.PlayGlobal(realm.Music, session)?.Entity;
 
-        _popup.PopupEntity(Loc.GetString("mansus-realm-arrival"), copy, copy, PopupType.LargeCaution);
+        _popup.PopupEntity(Loc.GetString(RealmArrival), copy, copy, PopupType.LargeCaution);
+
+        var sentMessage = Loc.GetString(VictimSentMessage);
+        _chat.ChatMessageToOne(ChatChannel.Server, sentMessage, sentMessage, default, false, victimSession.Channel, canCoalesce: false);
         return true;
+    }
+
+    private bool TryGetOpenRealm(EntityUid victim, out Entity<MansusRealmComponent> realm)
+    {
+        var query = EntityQueryEnumerator<MansusRealmComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (comp.Finished || comp.Victim != victim)
+                continue;
+
+            realm = (uid, comp);
+            return true;
+        }
+
+        realm = default;
+        return false;
+    }
+
+    private void SpawnEquippedCopy(EntityUid target, EntityUid item, string slot)
+    {
+        if (Prototype(item) is not { } proto)
+            return;
+
+        var copy = SpawnAttachedTo(proto.ID, Transform(target).Coordinates);
+        if (!_inventory.TryEquip(target, copy, slot, silent: true, force: true))
+            QueueDel(copy);
     }
 
     public override void Update(float frameTime)
@@ -201,7 +267,7 @@ public sealed class MansusRealmSystem : EntitySystem
 
             if (Transform(realm.Victim).GridUid != realm.Grid)
             {
-                _popup.PopupEntity(Loc.GetString("mansus-realm-fall"), realm.Victim, realm.Victim, PopupType.LargeCaution);
+                _popup.PopupEntity(Loc.GetString(RealmFall), realm.Victim, realm.Victim, PopupType.LargeCaution);
                 Finish((uid, realm), false);
                 continue;
             }
@@ -228,29 +294,73 @@ public sealed class MansusRealmSystem : EntitySystem
 
             var progress = Math.Clamp((float) (elapsed / realm.SurviveDuration), 0f, 1f);
             LightRunes(realm, (int) (progress * realm.RuneCount));
-            var interval = MathHelper.Lerp(realm.StartInterval, realm.EndInterval, progress);
-            var elapsedSeconds = (float) elapsed.TotalSeconds;
+            var intervalSeconds = MathHelper.Lerp((float) realm.StartInterval.TotalSeconds, (float) realm.EndInterval.TotalSeconds, progress);
 
             if (now >= realm.NextHand)
             {
                 SpawnPattern(realm, MansusPattern.Single);
-                realm.NextHand = now + TimeSpan.FromSeconds(interval);
+                realm.NextHand = now + TimeSpan.FromSeconds(intervalSeconds);
             }
 
-            if (elapsedSeconds >= realm.PatternUnlockTime && now >= realm.NextHeavy)
+            if (elapsed >= realm.PatternUnlockTime && now >= realm.NextHeavy)
             {
-                var heavy = PickHeavyPattern(realm, elapsedSeconds);
+                var heavy = PickHeavyPattern(realm, elapsed);
                 var (cost, lockout) = SpawnPattern(realm, heavy);
-                realm.NextHeavy = now + TimeSpan.FromSeconds(MathF.Max(interval * cost * realm.HeavyIntervalMultiplier, lockout));
+                var heavyDelay = TimeSpan.FromSeconds(intervalSeconds * cost * realm.HeavyIntervalMultiplier);
+                realm.NextHeavy = now + (heavyDelay > lockout ? heavyDelay : lockout);
 
-                var lockoutEnd = now + TimeSpan.FromSeconds(lockout);
+                var lockoutEnd = now + lockout;
                 if (heavy == MansusPattern.Wall && realm.NextHand < lockoutEnd)
                     realm.NextHand = lockoutEnd;
             }
         }
+
+        var visionQuery = EntityQueryEnumerator<MansusReturnVisionComponent, TransformComponent>();
+        while (visionQuery.MoveNext(out var visionUid, out var vision, out var xform))
+        {
+            if (now - vision.StartedAt >= vision.ExpireAfter)
+            {
+                RemCompDeferred<MansusReturnVisionComponent>(visionUid);
+                continue;
+            }
+
+            if (TerminatingOrDeleted(visionUid) || _mobState.IsDead(visionUid))
+            {
+                RemCompDeferred<MansusReturnVisionComponent>(visionUid);
+                continue;
+            }
+
+            if (vision.Anchor is not { } anchor)
+            {
+                RemCompDeferred<MansusReturnVisionComponent>(visionUid);
+                continue;
+            }
+
+            if (!Exists(anchor.EntityId))
+            {
+                RemCompDeferred<MansusReturnVisionComponent>(visionUid);
+                continue;
+            }
+
+            if (!xform.Coordinates.TryDistance(EntityManager, _transform, anchor, out var distance)
+                || distance > vision.Radius)
+            {
+                vision.InRangeSince = null;
+                continue;
+            }
+
+            if (vision.InRangeSince is not { } inRangeSince)
+            {
+                vision.InRangeSince = now;
+                continue;
+            }
+
+            if (now - inRangeSince >= vision.ClearDelay)
+                RemCompDeferred<MansusReturnVisionComponent>(visionUid);
+        }
     }
 
-    private MansusPattern PickHeavyPattern(MansusRealmComponent realm, float elapsed)
+    private MansusPattern PickHeavyPattern(MansusRealmComponent realm, TimeSpan elapsed)
     {
         var options = new List<(MansusPattern Pattern, float Weight)>
         {
@@ -273,10 +383,10 @@ public sealed class MansusRealmSystem : EntitySystem
         return options[^1].Pattern;
     }
 
-    private (float Cost, float Lockout) SpawnPattern(MansusRealmComponent realm, MansusPattern pattern)
+    private (float Cost, TimeSpan Lockout) SpawnPattern(MansusRealmComponent realm, MansusPattern pattern)
     {
         var speed = _random.NextFloat(realm.MinHandSpeed, realm.MaxHandSpeed);
-        var handLockout = (realm.SpawnRadius - realm.PlatformSize / 2f) / speed + realm.LockoutPadding;
+        var handLockout = TimeSpan.FromSeconds((realm.SpawnRadius - realm.PlatformSize / 2f) / speed) + realm.LockoutPadding;
         switch (pattern)
         {
             case MansusPattern.Fan:
@@ -305,7 +415,9 @@ public sealed class MansusRealmSystem : EntitySystem
                 var side = new Vector2(-direction.Y, direction.X);
                 var reach = realm.PlatformSize * 0.75f;
                 var count = (int) (reach * 2f / realm.WallSpacing) + 1;
-                var gapStart = _random.Next(count / 4, count * 3 / 4 - realm.WallGap);
+                var gapMin = count / 4;
+                var gapMax = Math.Max(gapMin + 1, count * 3 / 4 - realm.WallGap);
+                var gapStart = _random.Next(gapMin, gapMax);
                 for (var i = 0; i < count; i++)
                 {
                     if (i >= gapStart && i < gapStart + realm.WallGap)
@@ -321,7 +433,7 @@ public sealed class MansusRealmSystem : EntitySystem
             {
                 var start = RandomEdge(realm);
                 SpawnHand(realm, start, (RandomPlatformPoint(realm) - start).Normalized(), speed);
-                return (1f, 0f);
+                return (1f, TimeSpan.Zero);
             }
         }
     }
@@ -348,7 +460,7 @@ public sealed class MansusRealmSystem : EntitySystem
             var rune = realm.Runes[realm.LitRunes];
             var coords = Transform(rune).Coordinates;
             QueueDel(rune);
-            var lit = Spawn(realm.LitRune, coords);
+            var lit = SpawnAttachedTo(realm.LitRune, coords);
             _appearance.SetData(lit, MansusRuneVisuals.Glyph, realm.LitRunes % RuneGlyphs + 1);
             realm.Runes[realm.LitRunes] = lit;
             realm.LitRunes++;
@@ -373,7 +485,7 @@ public sealed class MansusRealmSystem : EntitySystem
 
     private void SpawnHand(MansusRealmComponent realm, Vector2 start, Vector2 direction, float speed)
     {
-        var hand = Spawn(_random.Pick(realm.HandPrototypes), new EntityCoordinates(realm.Grid, start));
+        var hand = SpawnAttachedTo(_random.Pick(realm.HandPrototypes), new EntityCoordinates(realm.Grid, start));
 
         var angle = direction.ToWorldAngle();
         if (TryComp<ProjectileComponent>(hand, out var projectile))
@@ -412,7 +524,7 @@ public sealed class MansusRealmSystem : EntitySystem
                 QueueDel(hand);
         }
 
-        _popup.PopupEntity(Loc.GetString("mansus-realm-leaving"), realm.Comp.Victim, realm.Comp.Victim, PopupType.Large);
+        _popup.PopupEntity(Loc.GetString(RealmLeaving), realm.Comp.Victim, realm.Comp.Victim, PopupType.Large);
     }
 
     private void OnVictimMobStateChanged(Entity<MansusVictimComponent> ent, ref MobStateChangedEvent args)
@@ -426,6 +538,30 @@ public sealed class MansusRealmSystem : EntitySystem
         Finish((mapUid, realm), false);
     }
 
+    private void OnExpandPvs(Entity<MansusReturnVisionComponent> ent, ref ExpandPvsEvent args)
+    {
+        var flags = LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Sundries;
+
+        _pvsVisionBuffer.Clear();
+        _lookup.GetEntitiesInRange(ent.Owner, ent.Comp.Radius, _pvsVisionBuffer, flags);
+
+        _pvsAnchorBuffer.Clear();
+        if (ent.Comp.Anchor is { } anchor && Exists(anchor.EntityId))
+            _lookup.GetEntitiesInRange(anchor, ent.Comp.Radius, _pvsAnchorBuffer, flags);
+
+        if (_pvsVisionBuffer.Count == 0 && _pvsAnchorBuffer.Count == 0)
+            return;
+
+        if (args.Entities == null)
+        {
+            _pvsEntitiesBuffer.Clear();
+            args.Entities = _pvsEntitiesBuffer;
+        }
+
+        args.Entities.AddRange(_pvsVisionBuffer);
+        args.Entities.AddRange(_pvsAnchorBuffer);
+    }
+
     private void Finish(Entity<MansusRealmComponent> realm, bool survived)
     {
         realm.Comp.Finished = true;
@@ -433,9 +569,16 @@ public sealed class MansusRealmSystem : EntitySystem
         var victim = realm.Comp.Victim;
 
         if (survived && !TerminatingOrDeleted(victim))
+        {
             ReturnVictim(realm.Comp, victim);
+            ReportToHeretic(realm.Comp, true, victim);
+        }
         else
-            ReleaseMind(realm);
+        {
+            ReturnFailedVictim(realm, victim);
+            if (!TerminatingOrDeleted(victim))
+                ReportToHeretic(realm.Comp, false, victim);
+        }
 
         QueueDel(realm);
     }
@@ -444,44 +587,116 @@ public sealed class MansusRealmSystem : EntitySystem
     {
         RemComp<MansusVictimComponent>(victim);
 
-        var coords = TryFindReturnCoordinates(realm.ReturnStation, out var found)
-            ? found
-            : _gameTicker.GetObserverSpawnPoint();
+        var coords = GetReturnCoordinates(realm);
 
         _transform.SetCoordinates(victim, coords);
         _transform.AttachToGridOrMap(victim);
 
-        Spawn(realm.ReturnEffect, coords);
+        var vision = EnsureComp<MansusReturnVisionComponent>(victim);
+        vision.Anchor = realm.RitualCoords;
+        vision.StartedAt = _timing.CurTime;
+        vision.InRangeSince = null;
+
+        SpawnAttachedTo(realm.ReturnEffect, coords);
         _audio.PlayPvs(realm.ReturnSound, coords);
 
         _status.TryAddStatusEffectDuration(victim, ForcedSleep, realm.SleepDuration);
 
+        SendReturnMessage(victim);
+    }
+
+    /// <summary>
+    /// Отправляет жертве в чат сообщение о возвращении из Мансуса.
+    /// </summary>
+    /// <param name="victim">Кому отправляем сообщение.</param>
+    public void SendReturnMessage(EntityUid victim)
+    {
         if (!_player.TryGetSessionByEntity(victim, out var session))
             return;
 
-        var message = Loc.GetString("mansus-realm-return");
+        var message = Loc.GetString(RealmReturn);
         var size = ReturnMessageSize;
         var wrapped = Loc.GetString(ReturnMessageLoc, ("size", size), ("text", message));
         SharedChatSystem.UpdateFontSize(size, ref message, ref wrapped);
         _chat.ChatMessageToOne(ChatChannel.Server, message, wrapped, default, false, session.Channel, canCoalesce: false);
     }
 
-    private void ReleaseMind(Entity<MansusRealmComponent> realm)
+    private void ReturnFailedVictim(Entity<MansusRealmComponent> realm, EntityUid victim)
+    {
+        EntityCoordinates? coords = null;
+        if (!TerminatingOrDeleted(victim))
+        {
+            coords = GetReturnCoordinates(realm.Comp);
+
+            _transform.SetCoordinates(victim, coords.Value);
+            _transform.AttachToGridOrMap(victim);
+
+            if (!_mobState.IsDead(victim))
+                _mobState.ChangeMobState(victim, MobState.Dead);
+
+            RemComp<MansusVictimComponent>(victim);
+
+            SpawnAttachedTo(realm.Comp.ReturnEffect, coords.Value);
+            _audio.PlayPvs(realm.Comp.ReturnSound, coords.Value);
+        }
+
+        ReleaseMind(realm, coords);
+    }
+
+    private void ReleaseMind(Entity<MansusRealmComponent> realm, EntityCoordinates? bodyCoords)
     {
         if (!TryComp<MindComponent>(realm.Comp.Mind, out var mind))
             return;
 
-        if (mind.VisitingEntity is { } visiting
-            && Transform(visiting).MapUid == realm.Owner
-            && TryComp<GhostComponent>(visiting, out var ghost))
+        if (mind.VisitingEntity is { } visiting)
         {
-            _transform.SetCoordinates(visiting, _gameTicker.GetObserverSpawnPoint());
-            _ghost.SetCanReturnToBody((visiting, ghost), false);
+            if (Transform(visiting).MapUid == realm.Owner
+                && TryComp<GhostComponent>(visiting, out var ghost))
+            {
+                _transform.SetCoordinates(visiting, bodyCoords ?? _gameTicker.GetObserverSpawnPoint());
+                _ghost.SetCanReturnToBody((visiting, ghost), false);
+            }
+
             return;
         }
 
-        if (mind.OwnedEntity == realm.Comp.Victim)
+        if (mind.OwnedEntity != realm.Comp.Victim)
+            return;
+
+        if (bodyCoords is not { } coords)
+        {
             _ghost.SpawnGhost((realm.Comp.Mind, mind));
+            return;
+        }
+
+        if (_ghost.SpawnGhost((realm.Comp.Mind, mind), coords, true) is not { } spawned
+            || !TryComp<GhostComponent>(spawned, out var spawnedGhost))
+            return;
+
+        _ghost.SetCanReturnToBody((spawned, spawnedGhost), false);
+    }
+
+    private void ReportToHeretic(MansusRealmComponent realm, bool survived, EntityUid victim)
+    {
+        if (realm.Heretic is not { } heretic
+            || TerminatingOrDeleted(victim)
+            || !_mind.TryGetMind(heretic, out _, out var hereticMind)
+            || hereticMind.UserId is not { } userId
+            || !_player.TryGetSessionById(userId, out var session))
+            return;
+
+        var location = FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString(victim));
+        var message = Loc.GetString(survived ? ReportPassedMessage : ReportFailedMessage,
+            ("victim", Name(victim)),
+            ("location", location));
+        _chat.ChatMessageToOne(ChatChannel.Server, message, message, default, false, session.Channel, canCoalesce: false);
+    }
+
+    private EntityCoordinates GetReturnCoordinates(MansusRealmComponent realm)
+    {
+        return TryFindReturnCoordinates(realm.ReturnStation, out var found)
+            ? found
+            : _gameTicker.GetObserverSpawnPoint();
     }
 
     private bool TryFindReturnCoordinates(EntityUid? station, out EntityCoordinates coords)

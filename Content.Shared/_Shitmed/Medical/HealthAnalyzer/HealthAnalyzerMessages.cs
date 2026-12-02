@@ -48,6 +48,7 @@ public abstract class HealthAnalyzerBaseMessage : BoundUserInterfaceMessage
 public sealed class HealthAnalyzerBodyMessage : HealthAnalyzerBaseMessage
 {
     public readonly bool? Unrevivable;
+    public readonly bool? Uncloneable; // Aquila Change
     public readonly NetEntity? SelectedPart;
     public readonly Dictionary<NetEntity, List<WoundableTraumaData>> Traumas;
     public readonly Dictionary<NetEntity, FixedPoint2> NervePainFeels;
@@ -59,6 +60,7 @@ public sealed class HealthAnalyzerBodyMessage : HealthAnalyzerBaseMessage
         float bloodLevel,
         bool? scanMode,
         bool? unrevivable,
+        bool? uncloneable, // Aquila Change
         Dictionary<TargetBodyPart, WoundableSeverity>? body,
         Dictionary<TargetBodyPart, bool> bleeding,
         FixedPoint2 vitalDamage,  // Goobstation
@@ -69,6 +71,7 @@ public sealed class HealthAnalyzerBodyMessage : HealthAnalyzerBaseMessage
         : base(targetEntity, temperature, bloodLevel, scanMode, HealthAnalyzerMode.Body, body, bleeding, vitalDamage)  // Goobstation
     {
         Unrevivable = unrevivable;
+        Uncloneable = uncloneable; // Aquila Change
         SelectedPart = selectedPart;
         Traumas = traumas;
         NervePainFeels = nervePainFeels;

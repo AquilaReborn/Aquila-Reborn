@@ -13,6 +13,7 @@ using Content.Server.Popups;
 using Robust.Shared.Prototypes;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Goobstation.Maths.FixedPoint;
 
 namespace Content.Server.Aquila.LifeCreator;
@@ -100,7 +101,7 @@ public sealed class SacrificeArmSystem : EntitySystem
         var cutDamage = new DamageSpecifier(_prototype.Index(CutDamageType), FixedPoint2.New(CutDamageAmount));
         _damageable.TryChangeDamage(performer, cutDamage, origin: performer);
 
-        var mob = Spawn(mobProto, spawnCoords);
+        var mob = SpawnAttachedTo(mobProto, spawnCoords);
 
         _faction.IgnoreEntity(mob, performer);
 

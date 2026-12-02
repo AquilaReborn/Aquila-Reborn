@@ -5,6 +5,7 @@ using System.Numerics;
 using Content.Shared.Atmos;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Goobstation.Shared.Disease;
@@ -51,7 +52,6 @@ namespace Content.Client.HealthAnalyzer.UI
         public event Action<HealthAnalyzerMode, EntityUid>? OnModeChanged;
         private EntityUid _spriteViewEntity;
 
-        [ValidatePrototypeId<EntityPrototype>]
         private readonly EntProtoId _bodyView = "AlertSpriteView";
 
         private readonly Dictionary<TargetBodyPart, TextureButton> _bodyPartControls;
@@ -183,7 +183,7 @@ namespace Content.Client.HealthAnalyzer.UI
 
             StatusLabel.Text =
                 _entityManager.TryGetComponent<MobStateComponent>(_target.Value, out var mobStateComponent)
-                    ? GetStatus(mobStateComponent.CurrentState)
+                    ? GetStatusAquila(_target.Value, mobStateComponent.CurrentState) // Aquila Change
                     : Loc.GetString("health-analyzer-window-entity-unknown-text");
 
             return true;
@@ -259,6 +259,15 @@ namespace Content.Client.HealthAnalyzer.UI
                     Text = Loc.GetString("condition-body-unrevivable", ("entity", Identity.Name(_target.Value, _entityManager))),
                     Margin = new Thickness(0, 4),
                 });
+
+            // Aquila Change start
+            if (msg.Uncloneable == true)
+                ConditionsListContainer.AddChild(new RichTextLabel
+                {
+                    Text = Loc.GetString("condition-body-uncloneable", ("entity", Identity.Name(_target.Value, _entityManager))),
+                    Margin = new Thickness(0, 4),
+                });
+            // Aquila Change end
 
             foreach (var (bodyPart, isBleeding) in msg.Bleeding)
             {

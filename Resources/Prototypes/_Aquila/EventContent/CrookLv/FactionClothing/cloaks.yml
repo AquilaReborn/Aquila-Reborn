@@ -1,0 +1,189 @@
+# Gezena
+- type: entity
+  parent: [ ClothingNeckBase, BaseFoldable ]
+  id: ClothingNeckGezenaCape
+  name: rank-cape
+  suffix: CrookLv, Clothing, Gezena
+  description: A flowing black drape. It can be worn on the shoulders or fully unfolded.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/Gezena/cape.rsi
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+    - state: icon-folded
+      map: [ "foldedLayer" ]
+      visible: false
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/Gezena/cape.rsi
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+  - type: FoldableClothing
+    foldedEquippedPrefix: folded
+
+- type: entity
+  parent: [ ClothingNeckBase, BaseFoldable ]
+  id: ClothingNeckGezenaEngicape
+  name: engineering rank-cape
+  suffix: CrookLv, Clothing, Gezena
+  description: A rank-cape with engineering trim. It can be worn on the shoulders or fully unfolded.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/Gezena/engicape.rsi
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+    - state: icon-folded
+      map: [ "foldedLayer" ]
+      visible: false
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/Gezena/engicape.rsi
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+  - type: FoldableClothing
+    foldedEquippedPrefix: folded
+
+- type: entity
+  parent: [ ClothingNeckBase, BaseFoldable ]
+  id: ClothingNeckGezenaMedcape
+  name: medic rank-cape
+  suffix: CrookLv, Clothing, Gezena
+  description: A white rank-cape with medical trim. It can be worn on the shoulders or fully unfolded.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/Gezena/medcape.rsi
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+    - state: icon-folded
+      map: [ "foldedLayer" ]
+      visible: false
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/Gezena/medcape.rsi
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+  - type: FoldableClothing
+    foldedEquippedPrefix: folded
+
+- type: entity
+  parent: [ ClothingNeckBase, BaseFoldable ]
+  id: ClothingNeckGezenaOfficercape
+  name: command rank-cape
+  suffix: CrookLv, Clothing, Gezena
+  description: A rank-cape with command trim. It can be worn on the shoulders or fully unfolded.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/Gezena/officercape.rsi
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+    - state: icon-folded
+      map: [ "foldedLayer" ]
+      visible: false
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/Gezena/officercape.rsi
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+  - type: FoldableClothing
+    foldedEquippedPrefix: folded
+
+- type: entity
+  parent: [ ClothingNeckBase, BaseFoldable ]
+  id: ClothingNeckGezenaCaptaincape
+  name: captain's rank-cape
+  suffix: CrookLv, Clothing, Gezena
+  description: A white rank-cape. It can be worn on the shoulders or fully unfolded.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/Gezena/captaincape.rsi
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+    - state: icon-folded
+      map: [ "foldedLayer" ]
+      visible: false
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/Gezena/captaincape.rsi
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+  - type: FoldableClothing
+    foldedEquippedPrefix: folded
+
+# UEG
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckSolGovCloak
+  name: overseer's cloak
+  suffix: CrookLv, Clothing, UEG
+  description: A cloak that smells faintly of bureaucracy.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SolGov/solgov_cloak.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SolGov/solgov_cloak.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckSolGovWeibel
+  name: weibel
+  suffix: CrookLv, Clothing, UEG
+  description: A ceremonial cloak.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SolGov/solgov_weibel.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SolGov/solgov_weibel.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckSolGovCapCloak
+  name: captain's cloak
+  suffix: CrookLv, Clothing, UEG
+  description: A captain's cloak.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SolGov/solgov_cap_cloak.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SolGov/solgov_cap_cloak.rsi
+
+# SUNS
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckSUNSShouldercape
+  name: short cloak
+  suffix: CrookLv, Clothing, SUNS
+  description: A short cloak worn by students and staff alike.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SUNS/suns_shouldercape.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SUNS/suns_shouldercape.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckSUNSXocape
+  name: staff cloak
+  suffix: CrookLv, Clothing, SUNS
+  description: A cloak worn by staff.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SUNS/suns_xocape.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SUNS/suns_xocape.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckSUNSCaptaincloak
+  name: captain's cloak
+  suffix: CrookLv, Clothing, SUNS
+  description: An imposing captain's cloak.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SUNS/suns_captaincloak.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionCloaks/SUNS/suns_captaincloak.rsi

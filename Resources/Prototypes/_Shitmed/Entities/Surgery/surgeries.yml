@@ -175,11 +175,12 @@
   - type: Surgery
     requirement: SurgeryOpenIncision
     steps:
+    - SurgeryStepClampBleeders # Aquila Change
     - SurgeryStepSawBones
     - SurgeryStepClampInternalBleeders
     - SurgeryStepMendBones
-  - type: SurgeryBleedsPresentCondition
-    inverted: true
+  # - type: SurgeryBleedsPresentCondition # Aquila Change
+  #   inverted: true # Aquila Change
   - type: SurgeryTraumaPresentCondition
     trauma: BoneDamage
 
@@ -191,10 +192,11 @@
   - type: Surgery
     requirement: SurgeryOpenIncision
     steps:
+    - SurgeryStepClampBleeders # Aquila Change
     - SurgeryStepClampInternalBleeders
     - SurgeryStepHealOrgans
-  - type: SurgeryBleedsPresentCondition
-    inverted: true
+  # - type: SurgeryBleedsPresentCondition # Aquila Change
+  #   inverted: true # Aquila Change
   - type: SurgeryTraumaPresentCondition
     trauma: OrganDamage
 
@@ -630,6 +632,10 @@
   - type: SurgeryOrganCondition
     organ:
     - type: Heart
+  # Aquila Change start
+  # - type: SurgeryIdentifiedCondition
+  #   organSlot: heart
+  # Aquila Change end
 
 - type: entity
   parent: BaseSurgeryInsertOrgan
@@ -1016,6 +1022,8 @@
     - type: AugmentArm
   - type: SurgeryOrganSlotCondition
     organSlot: armImplant
+  - type: SurgeryAugmentSlot # Aquila Change
+    slot: armImplant # Aquila Change
 
 - type: entity
   parent: SurgeryRemoveAugmentBase
@@ -1029,6 +1037,8 @@
   - type: SurgeryOrganCondition
     organ:
     - type: AugmentArm
+  - type: SurgeryAugmentSlot # Aquila Change
+    slot: armImplant # Aquila Change
 
 # Lobotomy
 - type: entity

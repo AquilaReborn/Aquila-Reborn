@@ -10,7 +10,9 @@ namespace Content.Shared._Aquila.PersonalLoadouts;
 
 /// <summary>
 /// Выдаёт личные вещи из лоадаута. Личная вещь занимает слот, а то, что в нём было,
-/// убирается в рюкзак или в руки, а не падает на пол.
+/// убирается в рюкзак или в руки, а не падает на пол. Если у лоадаута указан
+/// <see cref="LoadoutPrototype.Replace"/>, старая вещь без содержимого удаляется.
+/// Вещи из зависимых слотов (карманы, ID) после замены возвращаются на место.
 /// </summary>
 public sealed class PersonalLoadoutSystem : EntitySystem
 {
@@ -40,24 +42,24 @@ public sealed class PersonalLoadoutSystem : EntitySystem
                 continue;
 
             if (_prototype.Resolve(proto.StartingGear, out var startingGear))
-                Equip(uid, proto.ID, startingGear);
+                Equip(uid, proto.ID, startingGear, proto.Replace);
 
-            Equip(uid, proto.ID, proto);
+            Equip(uid, proto.ID, proto, proto.Replace);
         }
     }
 
-    private void Equip(EntityUid uid, string loadoutId, IEquipmentLoadout gear)
+    private void Equip(EntityUid uid, string loadoutId, IEquipmentLoadout gear, bool replace)
     {
         var coords = Transform(uid).Coordinates;
 
         foreach (var (slot, protoId) in gear.Equipment)
         {
-            EquipToSlot(uid, loadoutId, slot, Spawn(protoId, coords));
+            EquipToSlot(uid, loadoutId, slot, SpawnAttachedTo(protoId, coords), replace);
         }
 
         foreach (var protoId in gear.Inhand)
         {
-            var spawned = Spawn(protoId, coords);
+            var spawned = SpawnAttachedTo(protoId, coords);
             if (!_hands.TryPickupAnyHand(uid, spawned, checkActionBlocker: false, animate: false))
                 Stash(uid, spawned);
         }
@@ -66,7 +68,7 @@ public sealed class PersonalLoadoutSystem : EntitySystem
         {
             foreach (var protoId in protoIds)
             {
-                var spawned = Spawn(protoId, coords);
+                var spawned = SpawnAttachedTo(protoId, coords);
                 if (!_inventory.TryGetSlotEntity(uid, slot, out var slotEntity)
                     || !HasComp<StorageComponent>(slotEntity))
                 {
@@ -81,7 +83,7 @@ public sealed class PersonalLoadoutSystem : EntitySystem
         }
     }
 
-    private void EquipToSlot(EntityUid uid, string loadoutId, string slot, EntityUid item)
+    private void EquipToSlot(EntityUid uid, string loadoutId, string slot, EntityUid item, bool replace)
     {
         if (!_inventory.TryGetSlot(uid, slot, out var slotDefinition))
         {
@@ -105,9 +107,11 @@ public sealed class PersonalLoadoutSystem : EntitySystem
             return;
         }
 
-        if (HasOccupiedDependents(uid, slot)
-            || !_inventory.TryUnequip(uid, slot, out var old, silent: true, force: true))
+        var dependents = GetDependentItems(uid, slot);
+
+        if (!_inventory.TryUnequip(uid, slot, out var old, silent: true, force: true))
         {
+            RestoreDependents(uid, dependents);
             Stash(uid, item);
             return;
         }
@@ -115,25 +119,54 @@ public sealed class PersonalLoadoutSystem : EntitySystem
         if (!_inventory.TryEquip(uid, item, slot, silent: true, force: true))
         {
             _inventory.TryEquip(uid, old.Value, slot, silent: true, force: true);
+            RestoreDependents(uid, dependents);
             Stash(uid, item);
             return;
         }
 
-        Stash(uid, old.Value);
+        RestoreDependents(uid, dependents);
+        ReplaceOldItem(uid, old.Value, replace);
     }
 
-    private bool HasOccupiedDependents(EntityUid uid, string slot)
+    private List<(string Slot, EntityUid Item)> GetDependentItems(EntityUid uid, string slot)
     {
-        if (!_inventory.TryGetSlots(uid, out var slots))
-            return false;
+        var dependents = new List<(string Slot, EntityUid Item)>();
 
+        if (_inventory.TryGetSlots(uid, out var slots))
+            CollectDependentItems(uid, slot, slots, dependents, new HashSet<string>());
+
+        return dependents;
+    }
+
+    private void CollectDependentItems(EntityUid uid, string parent, SlotDefinition[] slots, List<(string Slot, EntityUid Item)> dependents, HashSet<string> visited)
+    {
         foreach (var definition in slots)
         {
-            if (definition.DependsOn == slot && _inventory.TryGetSlotEntity(uid, definition.Name, out _))
-                return true;
-        }
+            if (definition.DependsOn != parent || !visited.Add(definition.Name))
+                continue;
 
-        return false;
+            if (_inventory.TryGetSlotEntity(uid, definition.Name, out var dependent))
+                dependents.Add((definition.Name, dependent.Value));
+
+            CollectDependentItems(uid, definition.Name, slots, dependents, visited);
+        }
+    }
+
+    private void RestoreDependents(EntityUid uid, List<(string Slot, EntityUid Item)> dependents)
+    {
+        foreach (var (slot, item) in dependents)
+        {
+            if (_inventory.TryGetSlotEntity(uid, slot, out var current))
+            {
+                if (current != item)
+                    Stash(uid, item);
+
+                continue;
+            }
+
+            if (!_inventory.TryEquip(uid, item, slot, silent: true, force: true))
+                Stash(uid, item);
+        }
     }
 
     private bool TryInsertIntoSlotStorage(EntityUid uid, string slot, EntityUid item)
@@ -141,6 +174,17 @@ public sealed class PersonalLoadoutSystem : EntitySystem
         return _inventory.TryGetSlotEntity(uid, slot, out var slotEntity)
                && TryComp<StorageComponent>(slotEntity, out var storage)
                && _storage.Insert(slotEntity.Value, item, out _, storageComp: storage, playSound: false);
+    }
+
+    private void ReplaceOldItem(EntityUid uid, EntityUid item, bool replace)
+    {
+        if (!replace || Transform(item).ChildCount > 0)
+        {
+            Stash(uid, item);
+            return;
+        }
+
+        QueueDel(item);
     }
 
     private void Stash(EntityUid uid, EntityUid item)

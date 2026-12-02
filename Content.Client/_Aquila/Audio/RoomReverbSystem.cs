@@ -19,20 +19,19 @@ namespace Content.Client._Aquila.Audio;
 
 public sealed class RoomReverbSystem : EntitySystem
 {
-    private static readonly ProtoId<RoomReverbPrototype> SettingsId = "Default";
-    private static readonly Vector2i[] Directions = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
-
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IEyeManager _eye = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly VacuumAudioSystem _vacuum = default!;
+
+    private static readonly ProtoId<RoomReverbPrototype> SettingsId = "Default";
+    private static readonly Vector2i[] Directions = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
 
     public override void Initialize()
     {
@@ -175,7 +174,7 @@ public sealed class RoomReverbSystem : EntitySystem
         var position = _eye.CurrentEye.Position;
         if (_player.LocalEntity is { } player && _vacuum.IsInVacuum(player)
             || position.MapId == MapId.Nullspace
-            || !_mapManager.TryFindGridAt(position, out var gridUid, out var grid))
+            || !_map.TryFindGridAt(position, out var gridUid, out var grid))
             return dry;
 
         var start = _map.TileIndicesFor(gridUid, grid, position);
@@ -238,7 +237,7 @@ public sealed class RoomReverbSystem : EntitySystem
         if (!_map.TryGetTileRef(gridUid, grid, indices, out var tileRef) || _turf.IsSpace(tileRef))
             return false;
 
-        var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, indices);
+        var anchored = _map.GetAnchoredEntities(gridUid, grid, indices);
         while (anchored.MoveNext(out var uid))
         {
             if (TryComp(uid, out OccluderComponent? occluder) && occluder.Enabled)

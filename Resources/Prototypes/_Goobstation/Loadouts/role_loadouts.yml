@@ -109,7 +109,8 @@
   - MedicalGloves
   - BrigmedicBackpack
   - SecurityMelee # EE parity, make corpsman able to carry weapons like the rest of security
-  - SecurityShoes
+  - TrinketsSecurity
+  - BrigmedicShoesAquila # Aquila Change
   - SecurityNeck
   - SurvivalSecurity
   - Trinkets

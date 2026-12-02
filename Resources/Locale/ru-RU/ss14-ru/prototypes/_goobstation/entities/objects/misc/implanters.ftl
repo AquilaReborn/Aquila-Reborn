@@ -43,11 +43,16 @@ ent-StypticStimulatorImplanter = { ent-BaseImplantOnlyImplanterSyndi }
 ent-KravMagaImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .suffix = Крав-маг
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-ClumsyImplanter = имплантер Синдиката
+# Aquila Change
+ent-ClumsyImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .suffix = Вождение
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-BinaryImplanter = имплантер Синдиката
+# Aquila Change
+ent-BinaryImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .suffix = Бинарный декодер
+    .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
+# Aquila Change
+ent-JaunterImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
 ent-VaporizeImplanter = { ent-BaseImplantOnlyImplanterCentcomm }
     .suffix = Испарение, НЕ МАППИТЬ

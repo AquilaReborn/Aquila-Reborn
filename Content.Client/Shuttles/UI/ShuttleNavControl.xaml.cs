@@ -23,7 +23,6 @@ namespace Content.Client.Shuttles.UI;
 [GenerateTypedNameReferences]
 public sealed partial class ShuttleNavControl : BaseShuttleControl
 {
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
     private readonly SharedShuttleSystem _shuttles;
     private readonly SharedTransformSystem _transform;
@@ -77,7 +76,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
     private float _lastFireTime;
     private const float FireRateLimit = 0.1f; // 100ms between shots
 
-    public ShuttleNavControl() : base(64f, 256f, 256f)
+    public ShuttleNavControl() : base(4f, 256f, 256f) // Aquila Change
     {
         RobustXamlLoader.Load(this);
         _shuttles = EntManager.System<SharedShuttleSystem>();
@@ -116,6 +115,8 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         if (args.Function != EngineKeyFunctions.UIClick)
             return;
 
+        if (IsOverDock(args.RelativePixelPosition)) return; // Aquila Change
+
         _isMouseDown = true;
         _lastMousePos = args.RelativePosition;
         TryFireAtPosition(args.RelativePosition);
@@ -131,6 +132,8 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         }
 
         _isMouseDown = false;
+
+        if (TrySelectDock(args.RelativePixelPosition)) return; // Aquila Change
 
         if (_coordinates == null || _rotation == null || OnRadarClick == null)
         {
@@ -238,7 +241,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
     {
         base.Draw(handle);
 
-        DrawBacking(handle);
+        DrawDisplayBacking(handle); // Aquila Change
         DrawCircles(handle);
 
         // No data
@@ -267,6 +270,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
         // Frontier Corvax: north line drawing
         var rot = ourEntRot + _rotation.Value;
+        ResetDockHitBoxes(); // Aquila Change
         DrawNorthLine(handle, rot);
 
         // Draw our grid in detail
@@ -281,6 +285,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
             DrawGrid(handle, ourGridToView, (ourGridId.Value, ourGrid), color);
             DrawDocks(handle, ourGridId.Value, ourGridToView);
+            DrawDockSelection(handle, ourGridId.Value, ourGridToView, true); // Aquila Change
         }
 
         // Draw radar position on the station
@@ -299,7 +304,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         var viewAABB = viewBounds.CalcBoundingBox();
 
         _grids.Clear();
-        _mapManager.FindGridsIntersecting(xform.MapID, new Box2(mapPos.Position - MaxRadarRangeVector, mapPos.Position + MaxRadarRangeVector), ref _grids, approx: true, includeMap: false);
+        Maps.FindGridsIntersecting(xform.MapID, new Box2(mapPos.Position - MaxRadarRangeVector, mapPos.Position + MaxRadarRangeVector), ref _grids, approx: true, includeMap: false);
 
         // Frontier - collect blip location data outside foreach - more changes ahead
         var blipDataList = new List<BlipData>();
@@ -486,7 +491,10 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
             DrawGrid(handle, curGridToView, grid, labelColor);
             DrawDocks(handle, gUid, curGridToView);
+            DrawDockSelection(handle, gUid, curGridToView, false); // Aquila Change
         }
+
+        DrawDockLine(handle, worldToShuttle * shuttleToView); // Aquila Change
 
         // If we've set the controlling console, and it's on a different grid
         // to the shuttle itself, then draw an additional marker to help the

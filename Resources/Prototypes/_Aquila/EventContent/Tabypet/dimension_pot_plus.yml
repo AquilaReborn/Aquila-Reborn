@@ -1,0 +1,9 @@
+- type: entity
+  id: DimensionPotPlus
+  parent: DimensionPot
+  suffix: Dimension
+  components:
+  - type: PocketDimension
+    pocketDimensionPath: /Maps/_Aquila/EventContent/Tabypet/DimensionPotPlusMap.yml
+  
+   

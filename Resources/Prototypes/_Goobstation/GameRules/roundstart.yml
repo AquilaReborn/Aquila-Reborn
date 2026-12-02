@@ -44,6 +44,7 @@
       blacklist:
         components:
         - CommandStaff
+        - Silicon # Aquila Change
       lateJoinAdditional: true
       mindRoles:
       - MindRoleChangeling
@@ -257,6 +258,7 @@
         components:
         - CommandStaff
         - AntagImmune
+        - Silicon
       briefing:
         text: blob-carrier-role-greeting
         color: Plum
@@ -279,6 +281,7 @@
       Hostile: 200
       Death: 300
       Medical: 200
+    destruction: 2
     eventType: HostilesSpawn
   - type: GameRule
     chaosScore: 1000

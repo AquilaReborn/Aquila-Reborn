@@ -53,7 +53,7 @@ namespace Content.Server.GameTicking.Rules;
 /// Where all the main stuff for Revolutionaries happens (Assigning Head Revs, Command on station, and checking for the game to end.)
 /// </summary>
 // Heavily edited by goobstation. If you want to upstream something think twice
-public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleComponent>
+public sealed partial class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleComponent> // Aquila Change
 {
     [Dependency] private readonly AntagSelectionSystem _antag = default!;
     [Dependency] private readonly EmergencyShuttleSystem _emergencyShuttle = default!;
@@ -86,6 +86,7 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
         SubscribeLocalEvent<HeadRevolutionaryComponent, MobStateChangedEvent>(OnHeadRevMobStateChanged);
 
         SubscribeLocalEvent<RevolutionaryRoleComponent, GetBriefingEvent>(OnGetBriefing);
+        AquilaInitializeRoleCleanup(); // Aquila Change
 
     }
 
@@ -121,7 +122,9 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
                     var entity = ms.Item1.Owner;
 
                     // assign eotrs
-                    if (HasComp<RevolutionEnemyComponent>(entity))
+                    if (HasComp<RevolutionEnemyComponent>(entity)
+                        || HasComp<RevolutionaryComponent>(entity)
+                        || HasComp<HeadRevolutionaryComponent>(entity))
                         continue;
                     var revenemy = EnsureComp<RevolutionEnemyComponent>(entity);
                     _antag.SendBriefing(entity, Loc.GetString("rev-eotr-gain"), Color.Red, revenemy.RevStartSound);
@@ -207,7 +210,8 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
         var convEv = new BeforeConversionEvent(ev.Target);
         RaiseLocalEvent(ev.Target, ref convEv, true);
 
-        if (HasComp<RevolutionaryComponent>(ev.Target) ||
+        if (convEv.Blocked || // Goob
+            HasComp<RevolutionaryComponent>(ev.Target) ||
             HasComp<MindShieldComponent>(ev.Target) ||
             !HasComp<HumanoidAppearanceComponent>(ev.Target) &&
             !alwaysConvertible ||
@@ -234,6 +238,7 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
         if (HasComp<RevolutionEnemyComponent>(ev.Target))
             RemComp<RevolutionEnemyComponent>(ev.Target);
 
+        AquilaRememberConversionFactions(ev.Target); // Aquila Change
         _npcFaction.AddFaction(ev.Target, RevolutionaryNpcFaction);
         var revComp = EnsureComp<RevolutionaryComponent>(ev.Target);
 

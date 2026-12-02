@@ -17,7 +17,7 @@ namespace Content.Goobstation.Server.Xenobiology.HTN;
 
 public sealed partial class PickCorpseEaterTargetOperator : HTNOperator
 {
-    [Dependency] private readonly IEntityManager _ent = default!;
+    [Dependency] private IEntityManager _ent = default!;
     private NpcFactionSystem _factions = default!;
     private GoobHungerSystem _hunger = default!;
     private PathfindingSystem _pathfinding = default!;
@@ -69,6 +69,7 @@ public sealed partial class PickCorpseEaterTargetOperator : HTNOperator
 
         if (!blackboard.TryGetValue<float>(RangeKey, out var range, _ent)
         || !_corpseQuery.TryComp(owner, out var eaterComp)
+        || !_eatCorpse.CanNpcTryEat((owner, eaterComp)) // Aquila Change
         || _hunger.IsHungerAboveState(owner, HungerThreshold.Peckish)) // eat corpses only if very hungry
             return (false, null);
 

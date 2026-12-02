@@ -134,16 +134,18 @@
 #   eyes: ClothingEyesGlassesMedSec # CorvaxGoob-loadouts: replaced on a BrigmedicGlasses loadout
     id: BrigmedicPDA
     ears: ClothingHeadsetBrigmedic # EE parity like i was told to do
-    belt: ClothingBeltMedicalEMTFilled
-    #pocket1: WeaponPistolMk58 # EE parity, make corpsman able to carry weapons like the rest of security
-    pocket1: WeaponPistolMk58Empty # CorvaxGoob : поставлен пустой прототип пистолета
-    pocket2: WeaponDisabler # Goob
+    belt: ClothingBeltWebbingBrigmedicAquila # Aquila Change
+    #pocket1: WeaponPistolMk58 # EE parity | Goob - moved to loadouts
+    # pocket2: WeaponDisabler # Goob # Aquila Change
   storage:
     back:
     - Flash
-    - MagazinePistol # CorvaxGoob-RubberAmmo
-    - MagazinePistol # CorvaxGoob-RubberAmmo
-    - MagazinePistolRubber # CorvaxGoob-RubberAmmo
+    # Aquila Change start
+    # - MagazinePistol # CorvaxGoob-RubberAmmo
+    # - MagazinePistol # CorvaxGoob-RubberAmmo
+    # - MagazinePistolRubber # CorvaxGoob-RubberAmmo
+    # Aquila Change end
+    - SecuritySidearmUndetermined # Aquila Change
 #   - ClothingMaskBreathMedicalSecurity # CorvaxGoob-loadouts: replaced on a BrigmedicMask loadout
 
 # Aghost

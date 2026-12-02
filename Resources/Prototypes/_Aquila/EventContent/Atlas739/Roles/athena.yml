@@ -20,11 +20,16 @@
   canBeAntag: false
   accessGroups:
   - AllAccess
+  access: [ SotAthena, SotFactionLeader ]
   special:
   - !type:AddComponentSpecial
     components:
       - type: SotFaction
         side: Athena
+      - type: SotCurseCaster
+        curseColor: "#00ffb7CC"
+      - type: SotCurse
+        color: "#00ffb7CC"
 
 - type: startingGear
   id: SotSupremePirateGear
@@ -54,6 +59,7 @@
   joinNotifyCrew: false
   supervisors: job-supervisors-sot-supreme-pirate
   canBeAntag: false
+  access: [ SotAthena ]
   accessGroups:
   - AllAccess
   special:

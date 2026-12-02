@@ -11,6 +11,7 @@
   - TargetHuman
   - TargetSyndicate
   - Zipties
+  - EvidenceBag # CorvaxGoob
 
 # Practice ammo/mags and practice weapons
 - type: latheRecipePack
@@ -62,6 +63,8 @@
   - MagazinePistolSubMachineGunEmpty
   - MagazinePistolSubMachineGunTopMounted
   - MagazinePistolSubMachineGunTopMountedEmpty
+  - MagazineMP7 # Aquila Change
+  - MagazineMP7Rubber # Aquila Change
   - MagazineRifle
   - MagazineRifleEmpty
   - SpeedLoaderMagnum
@@ -91,6 +94,7 @@
   - PowerCageSmall
   - TelescopicShield
   - ClothingBackpackHarmpack
+  - ClothingShoesBootsMagSec # CorvaxGoob
 
 - type: latheRecipePack
   id: SecurityBoards

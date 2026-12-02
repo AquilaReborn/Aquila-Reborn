@@ -154,6 +154,7 @@
 - type: entity
   parent: BaseImplantOnlyImplanterSyndi
   id: SmokeImplanter
+  name: implant extractor # Aquila Change
   suffix: Smoke
   components:
   - type: Implanter
@@ -162,6 +163,7 @@
 - type: entity
   parent: BaseImplantOnlyImplanterSyndi
   id: JaunterImplanter
+  name: implant extractor # Aquila Change
   suffix: the swap
   components:
   - type: Implanter
@@ -169,6 +171,7 @@
 
 - type: entity
   id: NutrimentImplanter
+  name: implant extractor # Aquila Change
   suffix: Nutriment Pump
   parent: BaseImplantOnlyImplanterSyndi
   components:
@@ -177,6 +180,7 @@
 
 - type: entity
   id: StypticStimulatorImplanter
+  name: implant extractor # Aquila Change
   suffix: Styptic Stimulator
   parent: BaseImplantOnlyImplanterSyndi
   components:
@@ -186,6 +190,7 @@
 - type: entity
   parent: BaseImplantOnlyImplanterSyndi
   id: KravMagaImplanter
+  name: implant extractor # Aquila Change
   suffix: Krav Maga
   components:
   - type: Implanter
@@ -194,6 +199,7 @@
 - type: entity
   parent: BaseImplantOnlyImplanterSyndi
   id: ClumsyImplanter
+  name: implant extractor # Aquila Change
   suffix: Clumsy
   components:
   - type: Implanter
@@ -201,6 +207,7 @@
 
 - type: entity
   id: BinaryImplanter
+  name: implant extractor # Aquila Change
   suffix: Binary Decoder
   parent: BaseImplantOnlyImplanterSyndi
   components:
@@ -285,6 +292,7 @@
 
 - type: entity
   id: RedspaceLifelineImplanter
+  name: implant extractor # Aquila Change
   suffix: Redspace Lifeline
   parent: BaseImplantOnlyImplanterSyndi
   components:

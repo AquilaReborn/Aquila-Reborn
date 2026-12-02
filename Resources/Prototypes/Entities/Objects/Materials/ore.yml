@@ -260,6 +260,12 @@
     energy: 0.8
     castShadows: false
     color: "#9be792"
+  # Aquila Change start
+  - type: RadiationSource
+    intensity: 0.01
+    terminalDecayDistance: 2
+    terminalDecaySlope: 0.1
+  # Aquila Change end
   - type: Extractable
     grindableSolutionName: uraniumore
   - type: SolutionContainerManager
@@ -345,6 +351,15 @@
   - type: Material
   - type: Extractable
     grindableSolutionName: coal
+  # Goob start - Afterlight synths
+  - type: Edible
+    requiresSpecialDigestion: true
+    solution: coal
+  - type: FlavorProfile
+    flavors:
+    - bitter
+  - type: BadFood
+  # Goob end
   - type: SolutionContainerManager
     solutions:
       coal:

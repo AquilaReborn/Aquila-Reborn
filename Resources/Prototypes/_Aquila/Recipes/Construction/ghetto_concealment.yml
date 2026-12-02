@@ -1,0 +1,7 @@
+- type: construction
+  id: GhettoConcealmentImplanterCraft
+  graph: GhettoConcealmentGraph
+  startNode: start
+  targetNode: result
+  category: construction-category-tools
+  objectType: Item

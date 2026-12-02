@@ -312,6 +312,9 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             return;
         }
 
+        if (TryValidateAugmentSlot(ent, ref args)) // Aquila Change
+            return; // Aquila Change
+
         foreach (var reg in ent.Comp.Organ.Values)
         {
             if (_body.TryGetBodyPartOrgans(args.Part, reg.Component.GetType(), out var organs)
@@ -447,7 +450,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             return false;
 
 
-        var ev = new SurgeryValidEvent(body, targetPart);
+        var ev = new SurgeryValidEvent(body, targetPart, User: user); // Aquila Change
         if (_timing.IsFirstTimePredicted)
         {
             RaiseLocalEvent(stepEnt, ref ev);
