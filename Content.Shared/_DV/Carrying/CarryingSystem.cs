@@ -25,15 +25,17 @@ using Content.Shared.Throwing;
 using Content.Shared.Verbs;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
+using Robust.Shared.Timing; // Goob edit
+using Content.Goobstation.Common.Carrying; // Goob
 using System.Numerics;
 using Content.Shared._EinsteinEngines.Contests;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind.Components;
-using Content.Goobstation.Common.Traits; // CorvaxGoob edit
+// using Content.Goobstation.Common.Traits; // CorvaxGoob edit, Aquila Change
 
 namespace Content.Shared._DV.Carrying;
 
-public sealed class CarryingSystem : EntitySystem
+public sealed partial class CarryingSystem : EntitySystem // Aquila Change
 {
     [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly CarryingSlowdownSystem _slowdown = default!;
@@ -48,10 +50,12 @@ public sealed class CarryingSystem : EntitySystem
     [Dependency] private readonly SharedVirtualItemSystem  _virtualItem = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly ContestsSystem _contests = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
 
     public override void Initialize()
     {
         base.Initialize();
+        InitializeCarryKnockdownAquila(); // Aquila Change
 
         SubscribeLocalEvent<CarriableComponent, GetVerbsEvent<AlternativeVerb>>(AddCarryVerb);
         SubscribeLocalEvent<CarryingComponent, GetVerbsEvent<InnateVerb>>(AddInsertCarriedVerb);
@@ -155,6 +159,9 @@ public sealed class CarryingSystem : EntitySystem
 
     private void OnParentChanged(Entity<CarryingComponent> ent, ref EntParentChangedMessage args)
     {
+        // Goob edit: the server already networks the drop, and Carried may not be resolvable on the client yet.
+        if (_timing.ApplyingState)
+            return;
         var xform = Transform(ent);
         if (xform.MapUid != args.OldMapId)
             return;
@@ -171,7 +178,9 @@ public sealed class CarryingSystem : EntitySystem
 
     private void OnMobStateChanged(Entity<CarryingComponent> ent, ref MobStateChangedEvent args)
     {
-        if (!ent.Comp.Carried.IsValid()) // CorvaxGoob fix 
+        // Goob edit: this fires from DamageableHandleState while applying server state, where Carried can be
+        // EntityUid.Invalid (not in PVS). The server networks the drop itself.
+        if (_timing.ApplyingState || !ent.Comp.Carried.IsValid()) // CorvaxGoob fix
             return;
         DropCarried(ent, ent.Comp.Carried);
     }
@@ -255,7 +264,7 @@ public sealed class CarryingSystem : EntitySystem
             return;
         }
 
-        if (!HasComp<KnockedDownComponent>(carried))
+        if (!IsCrawlingAquila(carried)) // Aquila Change
             length *= 2f;
 
         var ev = new CarryDoAfterEvent();
@@ -289,7 +298,7 @@ public sealed class CarryingSystem : EntitySystem
         var carriedComp = EnsureComp<BeingCarriedComponent>(carried);
         carriedComp.Carrier = carrier;
         Dirty(carried, carriedComp);
-        EnsureComp<KnockedDownComponent>(carried);
+        ApplyCarryKnockdownAquila((carried, carriedComp)); // Aquila Change
 
         ApplyCarrySlowdown(carrier, carried);
 
@@ -334,11 +343,15 @@ public sealed class CarryingSystem : EntitySystem
 
     private void Drop(EntityUid carried)
     {
-        if (!Exists(carried)) // CorvaxGoob fix
+        // Goob edit: carried can be invalid/deleted (e.g. out of PVS on the client), nothing to drop then.
+        if (TerminatingOrDeleted(carried))
             return;
-        RemComp<BeingCarriedComponent>(carried);
-        if (!HasComp<LegsParalyzedComponent>(carried)) // CorvaxGoob edit
-            RemComp<KnockedDownComponent>(carried);
+        // Aquila Change start
+        // RemComp<BeingCarriedComponent>(carried);
+        // if (!HasComp<LegsParalyzedComponent>(carried)) // CorvaxGoob edit
+        //     RemComp<KnockedDownComponent>(carried);
+        // Aquila Change end
+        RemoveCarryKnockdownAquila(carried); // Aquila Change
         _actionBlocker.UpdateCanMove(carried);
         Transform(carried).AttachToGridOrMap();
         _standingState.Stand(carried);
@@ -378,6 +391,10 @@ public sealed class CarryingSystem : EntitySystem
 
         var mod = _contests.MassContest(carried, carrier);
         length *= mod;
+
+        var ev = new ModifyCarryDurationEvent(carried); // Goob
+        RaiseLocalEvent(carrier, ref ev); // Goob
+        length *= ev.Multiplier; // Goob
 
         return length;
     }

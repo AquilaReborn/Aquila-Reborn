@@ -1,0 +1,25 @@
+# Shared storage profiles for Shiptest faction webbing.
+
+- type: entity
+  abstract: true
+  parent: ClothingBeltStorageBase
+  id: BaseFactionBeltCombatWebbing
+  components:
+  - type: Storage
+    maxItemSize: Normal
+
+- type: entity
+  abstract: true
+  parent: ClothingBeltStorageBase
+  id: BaseFactionBeltMedicalWebbing
+  components:
+  - type: Storage
+    maxItemSize: Normal
+
+- type: entity
+  abstract: true
+  parent: ClothingBeltStorageBase
+  id: BaseFactionBeltIndustrialWebbing
+  components:
+  - type: Storage
+    maxItemSize: Normal

@@ -2,6 +2,7 @@
 
 - type: entity
   id: MindcontrolImplanter
+  name: implant extractor # Aquila Change
   suffix: Mind Control
   parent: BaseImplantOnlyImplanterSyndi
   components:

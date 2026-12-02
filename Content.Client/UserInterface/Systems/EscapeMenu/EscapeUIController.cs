@@ -29,6 +29,8 @@ using Content.Shared.Preferences;
 using Content.Client.Guidebook;
 using Content.Client.Lobby.UI;
 using Content.Client.Players.PlayTimeTracking;
+using Content.Client._CorvaxGoob.Lobby.Old; // CorvaxGoob-SwitchLobby
+// using Content.Goobstation.Common.CCVar; // Goobstation - Voice chat // CorvaxGoob: voice chat removed
 
 namespace Content.Client.UserInterface.Systems.EscapeMenu;
 
@@ -164,8 +166,17 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
             _guidebook.ToggleGuidebook();
         };
 
+        /* CorvaxGoob: voice chat removed
+        _escapeWindow.VoiceChatButton.OnPressed += _ => // Goobstation - Voice chat
+        {
+            CloseEscapeWindow();
+            _console.ExecuteCommand("voicechat");
+        };
+        */
+
         // Hide wiki button if we don't have a link for it.
         _escapeWindow.WikiButton.Visible = _cfg.GetCVar(CCVars.InfoLinksWiki) != "";
+        // _cfg.OnValueChanged(GoobCVars.VoiceChatEnabled, OnVoiceChatEnabledChanged, true); // Goobstation - Voice chat // CorvaxGoob: voice chat removed
 
         CommandBinds.Builder
             .Bind(EngineKeyFunctions.EscapeMenu,
@@ -182,9 +193,18 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
         }
 
         CloseCharacterSetup(); // Goobstation - Character customization in escape menu
+        // _cfg.UnsubValueChanged(GoobCVars.VoiceChatEnabled, OnVoiceChatEnabledChanged); // Goobstation - Voice chat // CorvaxGoob: voice chat removed
 
         CommandBinds.Unregister<EscapeUIController>();
     }
+
+    /* CorvaxGoob: voice chat removed
+    private void OnVoiceChatEnabledChanged(bool enabled) // Goobstation - Voice chat
+    {
+        if (_escapeWindow != null)
+            _escapeWindow.VoiceChatButton.Visible = enabled;
+    }
+    */
 
     private void EscapeButtonOnOnPressed(ButtonEventArgs obj)
     {
@@ -220,6 +240,9 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
 
     private void OpenCharacterSetup()
     {
+        if (UIManager.GetUIController<OldCharacterWindowUIController>().TryOpenCharacterSetup()) // CorvaxGoob-SwitchLobby
+            return;
+
         if (_characterWindow is { IsOpen: true })
         {
             _characterWindow.MoveToFront();

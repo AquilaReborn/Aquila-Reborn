@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Aquila - Boxing
+
+- type: entity
+  parent: BaseItem
+  id: BoxingManual
+  name: boxing manual
+  description: A worn manual on the sweet science. Reading it teaches you how to throw combinations and keep your guard up.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Misc/martial_arts.rsi
+    layers:
+    - state: capoeira
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 3000
+  - type: GrantBoxing
+  - type: GuideHelp
+    guides:
+    - Boxing

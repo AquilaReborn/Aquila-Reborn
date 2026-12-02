@@ -18,7 +18,7 @@ using Robust.Shared.Audio;
 namespace Content.Client.GameTicking.Managers
 {
     [UsedImplicitly]
-    public sealed class ClientGameTicker : SharedGameTicker
+    public sealed partial class ClientGameTicker : SharedGameTicker // Goob
     {
         [Dependency] private readonly IStateManager _stateManager = default!;
         [Dependency] private readonly IClientAdminManager _admin = default!;
@@ -67,11 +67,13 @@ namespace Content.Client.GameTicking.Managers
 
             _admin.AdminStatusUpdated += OnAdminUpdated;
             OnAdminUpdated();
+            InitializeAutoReplay(); // Aquila Change
         }
 
         public override void Shutdown()
         {
             _admin.AdminStatusUpdated -= OnAdminUpdated;
+            ShutdownAutoReplay(); // Aquila Change
             base.Shutdown();
         }
 
@@ -126,6 +128,7 @@ namespace Content.Client.GameTicking.Managers
 
         private void LobbyStatus(TickerLobbyStatusEvent message)
         {
+            UpdateAutoReplayRecording(message.IsRoundStarted, message.RoundStartTimeSpan); // Aquila Change
             StartTime = message.StartTime;
             RoundStartTimeSpan = message.RoundStartTimeSpan;
             IsGameStarted = message.IsRoundStarted;
@@ -152,6 +155,9 @@ namespace Content.Client.GameTicking.Managers
 
         private void JoinGame(TickerJoinGameEvent message)
         {
+            if (GoobJoinGameAttempt()) // Goob
+                return; // Goob
+
             _stateManager.RequestStateChange<GameplayState>();
         }
 
@@ -163,6 +169,7 @@ namespace Content.Client.GameTicking.Managers
 
         private void RoundEnd(RoundEndMessageEvent message)
         {
+            QueueAutoReplayStop(); // Aquila Change
             // Force an update in the event of this song being the same as the last.
             RestartSound = message.RestartSound;
 

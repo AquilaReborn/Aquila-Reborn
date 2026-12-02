@@ -44,13 +44,16 @@
   equipment:
     eyes: ClothingEyesGlassesSecurity
     ears: ClothingHeadsetAltSecurityRegular # Goobstation
-    pocket1: WeaponPistolMk58Empty # CorvaxGoob : поставлен пустой прототип пистолета
+    #pocket1: WeaponPistolMk58 - Goob, moved to loadouts
   storage:
     back:
     - Flash
-    - MagazinePistol
-    - MagazinePistol # CorvaxGoob-RubberAmmo
-    - MagazinePistolRubber # CorvaxGoob-RubberAmmo
+    # Aquila Change start
+    # - MagazinePistol
+    # - MagazinePistol # CorvaxGoob-RubberAmmo
+    # - MagazinePistolRubber # CorvaxGoob-RubberAmmo
+    # Aquila Change end
+    - SecuritySidearmUndetermined # Aquila Change
 
 - type: chameleonOutfit
   id: SecurityOfficerChameleonOutfit

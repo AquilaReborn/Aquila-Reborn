@@ -6,6 +6,7 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
 using Content.Shared.Damage;
 using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.Damage.Components;
 
 namespace Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 
@@ -23,6 +24,7 @@ public sealed partial class WoundSystem
         WoundableComponent? woundable = null)
     {
         if (!Resolve(uid, ref wound)
+            || !TryRestoreHoldingWoundable((uid, wound)) // Aquila Change
             || !Resolve(wound.HoldingWoundable, ref woundable))
             return;
 
@@ -61,6 +63,7 @@ public sealed partial class WoundSystem
         WoundableComponent? woundable = null)
     {
         if (!Resolve(uid, ref wound)
+            || !TryRestoreHoldingWoundable((uid, wound)) // Aquila Change
             || !Resolve(wound.HoldingWoundable, ref woundable))
             return;
 

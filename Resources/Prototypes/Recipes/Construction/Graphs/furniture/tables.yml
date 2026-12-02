@@ -60,6 +60,14 @@
             - tool: Welding
               doAfter: 3
 
+        - to: TableChem # Aquila Change
+          steps:
+            - material: Plasteel
+              amount: 1
+              doAfter: 1
+            - tool: Welding
+              doAfter: 3
+
         - to: TableGlass
           steps:
             - material: Glass
@@ -157,6 +165,18 @@
               doAfter: 3
             - tool: Anchoring
               doAfter: 1
+
+    - node: TableChem # Aquila Change
+      entity: TableChem
+      edges:
+        - to: TableFrame # Aquila Change
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetPlasteel1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 3
 
     - node: TableGlass
       entity: TableGlass

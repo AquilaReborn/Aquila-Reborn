@@ -88,9 +88,9 @@
   description: Can hold various things.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/utility.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Belt/utility.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/Belt/utility.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Belt/utility.rsi # Aquila Change
   - type: Tag
     tags:
     - UtilityBelt
@@ -270,6 +270,7 @@
       - Seed
       - Smokable
       - HandLabeler
+      - PlantAnalyzer # CorvaxGoob
   - type: ItemMapper
     sprite: *BeltOverlay
     mapLayers:
@@ -293,6 +294,12 @@
         whitelist:
           tags:
           - Bottle
+      # CorvaxGoob start
+      hydro:
+        whitelist:
+          tags:
+          - PlantAnalyzer
+      # CorvaxGoob end
   - type: Appearance
 
 - type: entity
@@ -379,9 +386,9 @@
   description: Can hold security gear like handcuffs and flashes.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/security.rsi
+    sprite: _Aquila/Clothing/Security/Refresh/Belt/security.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/Belt/security.rsi
+    sprite: _Aquila/Clothing/Security/Refresh/Belt/security.rsi # Aquila Change
   - type: ExplosionResistance
     damageCoefficient: 0.9
   - type: Storage

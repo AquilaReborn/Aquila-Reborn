@@ -24,6 +24,7 @@ ent-BoxFolderGreen = { ent-BoxFolderBase }
     .suffix = Зелёная
     .desc = { ent-BoxFolderBase.desc }
 ent-BoxFolderCentCom = папка ЦК
+    .suffix = НЕ МАППИТЬ, Заполнена
     .desc = Жалкая кучка секретов Центрального Командования!
 ent-BoxFolderClipboard = планшет
     .desc = Оружие тех, кто действует на передовой бюрократии.
@@ -110,3 +111,9 @@ ent-BoxFolderPlasticClipboardEmpty = пластиковый планшет
 
 ent-BoxFolderCentComClipboardEmpty = планшет Центком
     .desc = Роскошный планшет, обитый зелёным бархатом. Представители Центком часто носят его с собой, но редко используют.
+
+ent-BoxFolderFillThreePapers = { "" }
+    .suffix = 3 листа бумаги
+    .desc = { "" }
+ent-BoxFolderPlasticClipboard = { ent-BoxFolderPlasticClipboardEmpty }
+    .desc = { ent-BoxFolderPlasticClipboardEmpty.desc }

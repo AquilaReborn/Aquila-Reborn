@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Common.Actions;
+// using Content.Goobstation.Common.Actions; // Aquila Change
 using Content.Goobstation.Common.Body;
 using Content.Goobstation.Common.Changeling;
 using Content.Goobstation.Common.Conversion;
+using Content.Goobstation.Common.Gibbing;
 using Content.Goobstation.Common.Magic;
 using Content.Goobstation.Common.MartialArts;
 using Content.Goobstation.Common.Medical;
@@ -88,46 +89,46 @@ namespace Content.Goobstation.Server.Changeling;
 public sealed partial class ChangelingSystem : SharedChangelingSystem
 {
     // this is one hell of a star wars intro text
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly IRobustRandom _rand = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly StoreSystem _store = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly PolymorphSystem _polymorph = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly BloodstreamSystem _blood = default!;
-    [Dependency] private readonly ISerializationManager _serialization = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly EmpSystem _emp = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly PoweredLightSystem _light = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _recoil = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly GravitySystem _gravity = default!;
-    [Dependency] private readonly PullingSystem _pull = default!;
-    [Dependency] private readonly SharedCuffableSystem _cuffs = default!;
-    [Dependency] private readonly SharedPuddleSystem _puddle = default!;
-    [Dependency] private readonly StunSystem _stun = default!;
-    [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly SelectableAmmoSystem _selectableAmmo = default!;
-    [Dependency] private readonly ChangelingRuleSystem _changelingRuleSystem = default!;
-    [Dependency] private readonly SharedInternalResourcesSystem _resources = default!;
-    [Dependency] private readonly EnsnareableSystem _snare = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private IRobustRandom _rand = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private StoreSystem _store = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private PolymorphSystem _polymorph = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MobThresholdSystem _mobThreshold = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private DamageableSystem _damage = default!;
+    [Dependency] private BloodstreamSystem _blood = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private HumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private EmpSystem _emp = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private PoweredLightSystem _light = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private SharedCameraRecoilSystem _recoil = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private MovementSpeedModifierSystem _speed = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!;
+    [Dependency] private GravitySystem _gravity = default!;
+    [Dependency] private PullingSystem _pull = default!;
+    [Dependency] private SharedCuffableSystem _cuffs = default!;
+    [Dependency] private SharedPuddleSystem _puddle = default!;
+    [Dependency] private StunSystem _stun = default!;
+    [Dependency] private ExplosionSystem _explosionSystem = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private SelectableAmmoSystem _selectableAmmo = default!;
+    [Dependency] private ChangelingRuleSystem _changelingRuleSystem = default!;
+    [Dependency] private SharedInternalResourcesSystem _resources = default!;
+    [Dependency] private EnsnareableSystem _snare = default!;
 
     public EntProtoId ArmbladePrototype = "ArmBladeChangeling";
     public EntProtoId FakeArmbladePrototype = "FakeArmBladeChangeling";
@@ -171,13 +172,20 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
         SubscribeLocalEvent<ChangelingIdentityComponent, VoidAdaptionPurchasedEvent>(OnVoidAdaptionPurchased);
 
         SubscribeAbilities();
+
+        InitializeAquila(); // Aquila Change
     }
 
     private void OnPolymorphed(Entity<ChangelingIdentityComponent> ent, ref PolymorphedEvent args)
-        => _polymorph.CopyPolymorphComponent<ChangelingIdentityComponent>(ent, args.NewEntity);
+        => CopyChangelingIdentity(ent, args); // Aquila Change
 
     private void OnPolymorphedTakeTwo(Entity<ChangelingComponent> ent, ref PolymorphedEvent args)
-        => _polymorph.CopyPolymorphComponent<ChangelingComponent>(ent, args.NewEntity);
+    {
+        _polymorph.CopyPolymorphComponent<ChangelingComponent>(ent, args.NewEntity);
+
+        if (HasComp<DamageGibImmuneComponent>(ent))
+            EnsureComp<DamageGibImmuneComponent>(args.NewEntity);
+    }
 
     private void OnLimbAmputation(Entity<ChangelingComponent> ent, ref BeforeAmputationDamageEvent args)
     {
@@ -291,7 +299,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
 
     private void UpdateChemicals(Entity<ChangelingIdentityComponent> ent, float amount, ChangelingChemicalComponent? chemComp = null)
     {
-        if (!Resolve(ent, ref chemComp)
+        if (!Resolve(ent, ref chemComp, false)
             || chemComp.ResourceData == null)
             return;
 
@@ -551,7 +559,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
         {
             Name = metadata.EntityName,
             DNA = dna.DNA ?? Loc.GetString("forensics-dna-unknown"),
-            Appearance = appearance,
+            Appearance = SnapshotTransformAppearance(appearance), // Aquila Change
             Voice = tts.VoicePrototypeId // CorvaxGoob-TTS
         };
 
@@ -566,15 +574,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
             objective.DNAStolen += 1;
         }
 
-        if (comp.AbsorbedDNA.Count >= comp.MaxAbsorbedDNA)
-            _popup.PopupEntity(Loc.GetString("changeling-sting-extract-max"), uid, uid);
-        else
-        {
-            comp.AbsorbedHistory.Add(data); // so we can't just come back and sting them again
-
-            comp.AbsorbedDNA.Add(data);
-            comp.TotalStolenDNA++;
-        }
+        StoreAbsorbedForm(comp, data); // Aquila Change
 
         return true;
     }
@@ -599,9 +599,11 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
             pid = protoId;
         else return null;
 
-        if (data != null
-            && comp != null)
-            comp.AbsorbedDNA.Remove(data); // discard the DNA
+        // Aquila Change start
+        // if (data != null
+        //     && comp != null)
+        //     comp.AbsorbedDNA.Remove(data); // discard the DNA
+        // Aquila Change end
 
         var config = new PolymorphConfiguration
         {
@@ -613,6 +615,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
             RevertOnDeath = false
         };
 
+        CloseTransformationInterfaces(uid); // Aquila Change
         var newUid = _polymorph.PolymorphEntity(uid, config);
 
         if (newUid == null)
@@ -625,7 +628,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
             Comp<FingerprintComponent>(newEnt).Fingerprint = data.Fingerprint;
             Comp<DnaComponent>(newEnt).DNA = data.DNA;
             Comp<TTSComponent>(newEnt).VoicePrototypeId = data.Voice; // CorvaxGoob-TTS
-            _humanoid.CloneAppearance(data.Appearance.Owner, newEnt);
+            ApplyTransformAppearance(newEnt, data.Appearance); // Aquila Change
             _metaData.SetEntityName(newEnt, data.Name);
             var message = Loc.GetString("changeling-transform-finish", ("target", data.Name));
             _popup.PopupEntity(message, newEnt, newEnt);
@@ -652,7 +655,9 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
             && comp != null)
             newComp.AbsorbedDNA = comp.AbsorbedDNA;
 
-        RaiseNetworkEvent(new LoadActionsEvent(GetNetEntity(uid)), newEnt);
+        UpdateTransformedForm(newEnt, data, comp); // Aquila Change
+
+        CompleteTransformation(uid, newEnt); // Aquila Change
 
         return newUid;
     }
@@ -665,6 +670,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
             return false;
         }
 
+        RestoreTransformationForms(target, comp, sting); // Aquila Change
         var data = comp.SelectedForm;
 
         if (data == null)
@@ -672,7 +678,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
             _popup.PopupEntity(Loc.GetString("changeling-transform-fail-self"), target, target);
             return false;
         }
-        if (data == comp.CurrentForm)
+        if (IsCurrentTransformation(comp, data, sting)) // Aquila Change
         {
             _popup.PopupEntity(Loc.GetString("changeling-transform-fail-choose"), target, target);
             return false;
@@ -737,6 +743,8 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
 
         // make their blood unreal
         _blood.ChangeBloodReagent(ent.Owner, "BloodChangeling");
+
+        SaveOriginalForm(ent); // Aquila Change
     }
 
     // in the future ChangelingIdentity should have its own system and be ONLY used for holding stored DNA and handling transformations.

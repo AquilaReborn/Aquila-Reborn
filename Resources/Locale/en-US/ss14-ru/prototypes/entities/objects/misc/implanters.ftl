@@ -9,8 +9,9 @@ ent-ImplanterAdmeme = { ent-Implanter }
     .desc = { ent-Implanter.desc }
 ent-BaseImplantOnlyImplanter = { ent-Implanter }
     .desc = A disposable syringe exclusively designed for the injection of subdermal implants.
-ent-BaseImplantOnlyImplanterSyndi = syndicate implanter
-    .desc = A compact disposable syringe exclusively designed for the injection of subdermal implants. Make sure to scrub it with soap to remove residual DNA after use!
+# Aquila Change
+ent-BaseImplantOnlyImplanterSyndi = { ent-BaseImplantOnlyImplanter }
+    .desc = { ent-BaseImplantOnlyImplanter.desc }
 ent-SadTromboneImplanter = sad trombone implanter
     .desc = { ent-BaseImplantOnlyImplanter.desc }
 ent-LightImplanter = light implanter
@@ -19,33 +20,47 @@ ent-BikeHornImplanter = bike horn implanter
     .desc = { ent-BaseImplantOnlyImplanter.desc }
 ent-TrackingImplanter = tracking implanter
     .desc = { ent-BaseImplantOnlyImplanter.desc }
-ent-StorageImplanter = storage implanter
+# Aquila Change
+ent-StorageImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-FreedomImplanter = freedom implanter
+# Aquila Change
+ent-FreedomImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-RadioImplanter = syndicate radio implanter
+# Aquila Change
+ent-RadioImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-UplinkImplanter = uplink implanter
+# Aquila Change
+ent-UplinkImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-EmpImplanter = EMP implanter
+# Aquila Change
+ent-EmpImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-ScramImplanter = scram implanter
+# Aquila Change
+ent-ScramImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-DnaScramblerImplanter = DNA scrambler implanter
+# Aquila Change
+ent-DnaScramblerImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-ChameleonControllerImplanter = chameleon controller implanter
+# Aquila Change
+ent-ChameleonControllerImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-VoiceMaskImplanter = voice mask implanter
+# Aquila Change
+ent-VoiceMaskImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-MicroBombImplanter = micro-bomb implanter
+# Aquila Change
+ent-MicroBombImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-MacroBombImplanter = macro-bomb implanter
+# Aquila Change
+ent-MacroBombImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-DeathRattleImplanter = death rattle implanter
+# Aquila Change
+ent-DeathRattleImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-DeathAcidifierImplanter = death acidifier implanter
+# Aquila Change
+ent-DeathAcidifierImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
-ent-FakeMindShieldImplanter = fake mindshield implanter
+# Aquila Change
+ent-FakeMindShieldImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
 ent-MindShieldImplanter = { ent-BaseImplantOnlyImplanter }
     .suffix = Mindshield

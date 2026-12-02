@@ -37,6 +37,7 @@
   - alertType: Stealthy
   - alertType: ShadowCloak # Goobstation
   - alertType: DragonPower # Goobstation
+  - alertType: BoxingGuard # Aquila
   - category: Ninjutsu # Goobstation
   - category: Counter # WD EDIT
 

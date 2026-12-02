@@ -11,6 +11,7 @@ using Content.Shared.Salvage.Magnet;
 using Robust.Shared.Exceptions;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Map.Components;
 
 namespace Content.Server.Salvage;
 
@@ -194,6 +195,7 @@ public sealed partial class SalvageSystem
         }
 
         data.Comp.EndTime = null;
+        data.Comp.ActiveDuration = null; // Aquila Change
         UpdateMagnetUIs(data);
     }
 
@@ -251,7 +253,7 @@ public sealed partial class SalvageSystem
             new SalvageMagnetBoundUserInterfaceState(dataComp.Offered)
             {
                 Cooldown = dataComp.OfferCooldown,
-                Duration = dataComp.ActiveTime,
+                Duration = GetMagnetActiveDuration(dataComp), // Aquila Change
                 EndTime = dataComp.EndTime,
                 NextOffer = dataComp.NextOffer,
                 ActiveSeed = dataComp.ActiveSeed,
@@ -273,7 +275,7 @@ public sealed partial class SalvageSystem
                 new SalvageMagnetBoundUserInterfaceState(data.Comp.Offered)
                 {
                     Cooldown = data.Comp.OfferCooldown,
-                    Duration = data.Comp.ActiveTime,
+                    Duration = GetMagnetActiveDuration(data.Comp), // Aquila Change
                     EndTime = data.Comp.EndTime,
                     NextOffer = data.Comp.NextOffer,
                     ActiveSeed = data.Comp.ActiveSeed,
@@ -295,19 +297,20 @@ public sealed partial class SalvageSystem
 
         // Set values while awaiting asteroid dungeon if relevant so we can't double-take offers.
         data.Comp.ActiveSeed = seed;
-        data.Comp.EndTime = _timing.CurTime + data.Comp.ActiveTime;
+        data.Comp.ActiveDuration = GetAsteroidEventDuration(offering); // Aquila Change
+        data.Comp.EndTime = _timing.CurTime + GetMagnetActiveDuration(data.Comp); // Aquila Change
         data.Comp.NextOffer = data.Comp.EndTime.Value;
         UpdateMagnetUIs(data);
 
         switch (offering)
         {
             case AsteroidOffering asteroid:
-                var grid = _mapManager.CreateGridEntity(salvMap);
+                var grid = _mapSystem.CreateGridEntity(salvMap);
                 await _dungeon.GenerateDungeonAsync(asteroid.DungeonConfig, grid.Owner, grid.Comp, Vector2i.Zero, seed);
                 break;
             case DebrisOffering debris:
                 var debrisProto = _prototypeManager.Index<DungeonConfigPrototype>(debris.Id);
-                var debrisGrid = _mapManager.CreateGridEntity(salvMap);
+                var debrisGrid = _mapSystem.CreateGridEntity(salvMap);
                 await _dungeon.GenerateDungeonAsync(debrisProto, debrisGrid.Owner, debrisGrid.Comp, Vector2i.Zero, seed);
                 break;
             case SalvageOffering wreck:
@@ -413,7 +416,8 @@ public sealed partial class SalvageSystem
             }
         }
 
-        Report(magnet.Owner, MagnetChannel, "salvage-system-announcement-arrived", ("timeLeft", data.Comp.ActiveTime.TotalSeconds));
+        var timeLeft = GetMagnetActiveDuration(data.Comp); // Aquila Change
+        Report(magnet.Owner, MagnetChannel, "salvage-system-announcement-arrived", ("timeLeft", timeLeft.TotalSeconds)); // Aquila Change
         _mapSystem.DeleteMap(salvMapXform.MapID);
 
         data.Comp.Announced = false;
@@ -447,7 +451,9 @@ public sealed partial class SalvageSystem
 
             // This doesn't stop it from spawning on top of random things in space
             // Might be better like this, ghosts could stop it before
-            if (_mapManager.FindGridsIntersecting(finalCoords.MapId, box2Rot).Any())
+            var intersecting = new List<Entity<MapGridComponent>>();
+            _mapSystem.FindGridsIntersecting(finalCoords.MapId, box2Rot, ref intersecting);
+            if (intersecting.Count > 0)
             {
                 // Bump it further and further just in case.
                 fraction += 0.1f;

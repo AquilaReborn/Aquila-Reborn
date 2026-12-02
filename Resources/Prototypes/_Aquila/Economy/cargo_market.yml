@@ -7,8 +7,8 @@
 - type: cargoMarketCategory
   id: Gases
   priority: 50
-  freeVolume: 50000
-  capacity: 100000
+  freeVolume: 100000
+  capacity: 200000
   components:
   - GasCanister
   - GasTank
@@ -16,33 +16,33 @@
 - type: cargoMarketCategory
   id: Ores
   priority: 40
-  freeVolume: 20000
-  capacity: 40000
+  freeVolume: 40000
+  capacity: 80000
   tags:
   - Ore
 
 - type: cargoMarketCategory
   id: Materials
   priority: 30
-  freeVolume: 20000
-  capacity: 40000
+  freeVolume: 40000
+  capacity: 80000
   components:
   - Material
 
 - type: cargoMarketCategory
   id: Artifacts
   priority: 20
-  freeVolume: 30000
-  capacity: 60000
+  freeVolume: 60000
+  capacity: 120000
   components:
   - XenoArtifact
 
 - type: entity
   parent: CratePrivateSecure
   id: CratePersonalOrder
+  categories: [ HideSpawnMenu ]
   name: personal order crate
   description: A crate with a personal order. Only the buyer's ID card can open it.
-  categories: [ HideSpawnMenu ]
   components:
   - type: AccessReader
     access: [["CentralCommand"]]

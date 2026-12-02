@@ -92,6 +92,7 @@
     horizontalRotation: 90
   - type: HumanoidAppearance
     species: Human
+  - type: Wagging # Goob
   - type: TypingIndicator
   - type: SlowOnDamage
     speedModifierThresholds:
@@ -143,7 +144,6 @@
     - Vulgarity # Goobstation - add Profanol
     - Brainrotted # Goobstation - skibidi rizz ohio update
     - Adrenaline
-    - Brainrotted # Goobstation - skibidi rizz ohio update
     - Dementia # Goobstation - Amnestic spray!
   - type: Body
     prototype: Human
@@ -186,6 +186,14 @@
     interactSuccessString: hugging-success-generic
     interactSuccessSound: /Audio/Effects/thudswoosh.ogg
     messagePerceivedByOthers: hugging-success-generic-others
+    bodyPartSuccessStrings: # Aquila Change
+      Head: patting-success-generic # Aquila Change
+      LeftArm: shoulder-pat-success-generic # Aquila Change
+      RightArm: shoulder-pat-success-generic # Aquila Change
+    bodyPartOthersStrings: # Aquila Change
+      Head: patting-success-generic-others # Aquila Change
+      LeftArm: shoulder-pat-success-generic-others # Aquila Change
+      RightArm: shoulder-pat-success-generic-others # Aquila Change
   - type: CanHostGuardian
   - type: NpcFactionMember
     factions:
@@ -266,6 +274,12 @@
   - type: MindControllable # Goobstation
   - type: VisibleContraband # Goobstation
   - type: MomentumSteering # Goobstation - No steer
+  - type: PreCritical # Aquila Change
+  - type: MobThresholds # Aquila Change
+    thresholds: # Aquila Change
+      0: Alive # Aquila Change
+      125: Critical # Aquila Change
+      200: Dead # Aquila Change
 
 - type: entity
   save: false

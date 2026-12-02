@@ -24,6 +24,7 @@
     - 00000000-0000-0000-0000-000000000000 # Ваш UUID
     # roles: # Необязательно: роли, у которых вещь появится в "Мой инвентарь". Без списка вещь доступна у всех ролей
     # - Warden
+  # replace: true # Старую вещь из слота удалить, а не класть в рюкзак. Вещь с содержимым не удаляется
   equipment: # Наденется на вас, заменяя старую вещь, старая вещь кладётся в рюкзак, либо в руку, если места нет
     head: ClothingHeadHatBeret # Слот головы
     # jumpsuit: ClothingUniformJumpsuitColorGrey # Слот комбинезона
@@ -59,7 +60,7 @@
 
 # CrookLv
 - type: loadout
-  id: PersonalLoadoutCrookLvPlushie # плюшевый Круки-Лим
+  id: PersonalLoadoutCrookLvPlushie
   effects:
   - !type:PersonalLoadoutEffect
     users:
@@ -67,6 +68,43 @@
   storage:
     back:
     - PlushieCrookie
+
+- type: loadout
+  id: PersonalLoadoutCrookLvScienceJumpsuit
+  replace: true
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 2efe22d0-4ff1-4d5b-9cc7-324bf9452cff
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSUNSSciencejumpsuit
+
+- type: loadout
+  id: PersonalLoadoutCrookLvLongGloves
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 2efe22d0-4ff1-4d5b-9cc7-324bf9452cff
+  equipment:
+    gloves: ClothingHandsGlovesSUNSLongglovesblack
+
+- type: loadout
+  id: PersonalLoadoutCrookLvLaceups
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 2efe22d0-4ff1-4d5b-9cc7-324bf9452cff
+  equipment:
+    shoes: ClothingShoesSUNSLaceups
+
+- type: loadout
+  id: PersonalLoadoutCrookLvShoulderCape
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 2efe22d0-4ff1-4d5b-9cc7-324bf9452cff
+  equipment:
+    neck: ClothingNeckSUNSShouldercape
 # CrookLv
 
 # KEEYN
@@ -81,6 +119,7 @@
 
 - type: loadout
   id: PersonalLoadoutKeeynSkirt
+  replace: true
   effects:
   - !type:PersonalLoadoutEffect
     users:
@@ -121,6 +160,7 @@
 
 - type: loadout
   id: PersonalLoadoutMcDonaldsBlackDivisionUniform
+  replace: true
   effects:
   - !type:PersonalLoadoutEffect
     users:
@@ -132,6 +172,7 @@
 # gleb_debrucho
 - type: loadout
   id: PersonalLoadoutGlebDebruchoShirt
+  replace: true
   effects:
   - !type:PersonalLoadoutEffect
     users:
@@ -153,6 +194,7 @@
 # VergilAndDante
 - type: loadout
   id: PersonalLoadoutVergilAndDanteJumpsuit
+  replace: true
   effects:
   - !type:PersonalLoadoutEffect
     users:
@@ -193,6 +235,91 @@
   equipment:
     eyes: ClothingEyesGlassesProtectiveFilm
 # onionsenpai
+
+# obaldui
+- type: loadout
+  id: PersonalLoadoutGoliathCloak03d32492
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 03d32492-6371-4515-8f67-59926b377400
+  equipment:
+    neck: ClothingNeckCloakGoliathCloak
+
+- type: loadout
+  id: PersonalLoadoutBanana03d32492
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 03d32492-6371-4515-8f67-59926b377400
+  storage:
+    back:
+    - FoodBanana
+# obaldui
+
+# taburet29
+- type: loadout
+  id: PersonalLoadoutSatoruBowler
+  replace: true
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - f944c8e2-f059-4833-9dbb-3ecca19da31d
+  equipment:
+    head: ClothingHeadHatAquilaBowler
+
+- type: loadout
+  id: PersonalLoadoutSatoruScarf
+  replace: true
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - f944c8e2-f059-4833-9dbb-3ecca19da31d
+  equipment:
+    neck: ClothingNeckScarfAquilaRed
+
+- type: loadout
+  id: PersonalLoadoutSatoruSuit
+  replace: true
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - f944c8e2-f059-4833-9dbb-3ecca19da31d
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitAquilaBusiness
+
+- type: loadout
+  id: PersonalLoadoutSatoruGloves
+  replace: true
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - f944c8e2-f059-4833-9dbb-3ecca19da31d
+  equipment:
+    gloves: ClothingHandsGlovesColorWhite
+
+- type: loadout
+  id: PersonalLoadoutSatoruShoes
+  replace: true
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - f944c8e2-f059-4833-9dbb-3ecca19da31d
+  equipment:
+    shoes: ClothingShoesColorWhite
+# taburet29
+
+# sheme
+- type: loadout
+  id: PersonalLoadoutShemeBlackDivisionUniform
+  replace: true
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 228f4ddb-0c8e-47e0-9c8b-7ac17f57e885
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBlackDivision
+# sheme
 
 # Ckey
 # something

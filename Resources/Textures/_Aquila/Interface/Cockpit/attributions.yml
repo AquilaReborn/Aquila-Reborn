@@ -1,0 +1,4 @@
+- files: ["button_normal.png", "button_hover.png", "button_pressed.png", "button_disabled.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "crookielv (discord)"
+  source: "NA"

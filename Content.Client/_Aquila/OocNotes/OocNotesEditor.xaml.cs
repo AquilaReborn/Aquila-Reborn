@@ -19,6 +19,10 @@ public sealed partial class OocNotesEditor : Control
         NotesInput.OnTextChanged += _ => OnNotesChanged?.Invoke(Rope.Collapse(NotesInput.TextRope).Trim());
     }
 
+    /// <summary>
+    /// Задаёт текст OOC заметок.
+    /// </summary>
+    /// <param name="notes">Текст заметок.</param>
     public void SetNotes(string notes)
     {
         NotesInput.TextRope = new Rope.Leaf(notes);

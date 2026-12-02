@@ -9,7 +9,7 @@ namespace Content.Goobstation.Server.Xenobiology.HTN;
 
 public sealed partial class EatCorpseOperator : HTNOperator
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
     private EatCorpseSystem _eatCorpse = default!;
     private SharedDoAfterSystem _doAfter = default!;
 
@@ -47,14 +47,16 @@ public sealed partial class EatCorpseOperator : HTNOperator
             if (status == DoAfterStatus.Finished)
                 return HTNOperatorStatus.Finished;
 
+            _eatCorpse.StartNpcRetryCooldown((owner, eater)); // Aquila Change
             return HTNOperatorStatus.Failed;
         }
 
-        if (_eatCorpse.TryEatCorpse(owner, target, eater))
+        if (_eatCorpse.NpcTryEatCorpse((owner, eater), target)) // Aquila Change
         {
             return HTNOperatorStatus.Continuing;
         }
 
+        _eatCorpse.StartNpcRetryCooldown((owner, eater)); // Aquila Change
         return HTNOperatorStatus.Failed;
     }
 }

@@ -48,6 +48,19 @@
     - type: Unrevivable
       cloneable: true
 
+# Aquila Change start
+- type: trait
+  id: Uncloneable
+  name: trait-uncloneable-name
+  description: trait-uncloneable-desc
+  category: Disabilities
+  excludedSpecies:
+    - IPC
+    - Vox
+  components:
+    - type: Uncloneable
+# Aquila Change end
+
 - type: trait
   id: Monochromacy
   name: trait-monochromacy-name

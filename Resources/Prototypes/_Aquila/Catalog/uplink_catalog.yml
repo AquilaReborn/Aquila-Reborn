@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Aquila - Boxing
+
+- type: listing
+  id: UplinkBoxingManual
+  name: uplink-boxing-name
+  description: uplink-boxing-desc
+  productEntity: BoxingManual
+  cost:
+    Telecrystal: 35
+  categories:
+  - UplinkWeaponry

@@ -1,0 +1,17 @@
+- type: soundCollection
+  id: AltBeeps
+  files:
+  - /Audio/_Aquila/Voice/Synth/MiniMuleTalkeA_1.ogg
+  - /Audio/_Aquila/Voice/Synth/MiniMuleTalkeA_2.ogg
+  - /Audio/_Aquila/Voice/Synth/MiniMuleTalkeA_3.ogg
+  - /Audio/_Aquila/Voice/Synth/MiniMuleTalkeA_4.ogg
+  - /Audio/_Aquila/Voice/Synth/MollyTalkA_1.ogg
+  - /Audio/_Aquila/Voice/Synth/MollyTalkA_2.ogg
+  - /Audio/_Aquila/Voice/Synth/MollyTalkA_3.ogg
+
+- type: soundCollection
+  id: SynthHums
+  files:
+  - /Audio/_Aquila/Voice/Synth/ds-ring-2.ogg
+  - /Audio/_Aquila/Voice/Synth/ds-ring-3.ogg
+  - /Audio/_Aquila/Voice/Synth/ds-ring-4.ogg

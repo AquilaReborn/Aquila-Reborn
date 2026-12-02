@@ -26,7 +26,7 @@ using Direction = Robust.Shared.Maths.Direction;
 namespace Content.Client.Examine
 {
     [UsedImplicitly]
-    public sealed class ExamineSystem : ExamineSystemShared
+    public sealed partial class ExamineSystem : ExamineSystemShared // Goob
     {
         [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
         [Dependency] private readonly IPlayerManager _playerManager = default!;
@@ -91,6 +91,10 @@ namespace Content.Client.Examine
 
         public override bool CanExamine(EntityUid examiner, MapCoordinates target, Ignored? predicate = null, EntityUid? examined = null, ExaminerComponent? examinerComp = null)
         {
+            if (IsExamineBlockedAquila(examiner, examined)) return false; // Aquila Change
+
+            if (CanReplayExamineAquila(examiner, target)) return true; // Aquila Change
+
             if (!Resolve(examiner, ref examinerComp, false))
                 return false;
 
@@ -166,6 +170,7 @@ namespace Content.Client.Examine
 
         public override void SendExamineTooltip(EntityUid player, EntityUid target, FormattedMessage message, bool getVerbs, bool centerAtCursor)
         {
+            ResetDetailsModeAquila(); // Aquila Change
             OpenTooltip(player, target, centerAtCursor);
             UpdateTooltipInfo(player, target, message, getVerbs: getVerbs);
         }
@@ -281,7 +286,7 @@ namespace Content.Client.Examine
                     continue;
 
                 var richLabel = new RichTextLabel() { Margin = new Thickness(4, 4, 0, 4)};
-                richLabel.SetMessage(message);
+                richLabel.SetMessage(message, ExamineTooltipTags); // Goob
                 vBox.AddChild(richLabel);
                 break;
             }
@@ -311,6 +316,7 @@ namespace Content.Client.Examine
             }
 
             AddVerbsToTooltip(totalVerbs);
+            ApplyProfileImageAquila(target); // Aquila Change
         }
 
         private void AddVerbsToTooltip(IEnumerable<Verb> verbs)
@@ -400,6 +406,7 @@ namespace Content.Client.Examine
 
         public void DoExamine(EntityUid entity, bool centeredOnCursor = true, EntityUid? userOverride = null)
         {
+            ResetDetailsModeAquila(); // Aquila Change
             var playerEnt = userOverride ?? _playerManager.LocalEntity;
             if (playerEnt == null)
                 return;
@@ -414,7 +421,7 @@ namespace Content.Client.Examine
             message = GetExamineText(entity, playerEnt);
             UpdateTooltipInfo(playerEnt.Value, entity, message);
 
-            if (!IsClientSide(entity))
+            if (CanRequestExamineAquila(entity)) // Aquila Change
             {
                 // Ask server for extra examine info.
                 unchecked

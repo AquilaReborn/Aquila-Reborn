@@ -1,0 +1,55 @@
+- type: entity
+  parent: BaseSubdermalImplant
+  id: SyndicateConcealmentImplant
+  categories: [ HideSpawnMenu ]
+  name: concealment implant
+  description: A subdermal implant that hides every other implant of its owner from implant scanners. A scan shows a clean body, as if nothing sits under the skin.
+  components:
+  - type: SubdermalImplant
+  - type: Cyberware
+    load: 10
+  - type: ImplantConcealment
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: GhettoConcealmentImplant
+  categories: [ HideSpawnMenu ]
+  name: ghetto concealment implant
+  description: A homemade jammer that also hides the implants of its owner from scanners, but it strains the body badly.
+  components:
+  - type: SubdermalImplant
+  - type: Cyberware
+    load: 50
+  - type: ImplantConcealment
+
+- type: entity
+  parent: BaseImplantOnlyImplanterSyndi
+  id: SyndicateConcealmentImplanter
+  name: implant extractor
+  description: A disposable syringe exclusively designed for the injection of subdermal implants.
+  components:
+  - type: Implanter
+    implant: SyndicateConcealmentImplant
+
+- type: entity
+  parent: BaseImplantOnlyImplanter
+  id: GhettoConcealmentImplanter
+  name: ghetto concealment implanter
+  description: A crude homemade syringe with a ghetto concealment implant. It does the job, but the body pays for it.
+  components:
+  - type: Implanter
+    implant: GhettoConcealmentImplant
+  - type: Construction
+    graph: GhettoConcealmentGraph
+    node: result
+
+- type: listing
+  id: UplinkSyndicateConcealmentImplanter
+  name: uplink-syndicate-concealment-implanter-name
+  description: uplink-syndicate-concealment-implanter-desc
+  icon: { sprite: Objects/Specific/Medical/syndi_implanter.rsi, state: implanter1 }
+  productEntity: SyndicateConcealmentImplanter
+  cost:
+    Telecrystal: 20
+  categories:
+  - UplinkImplants

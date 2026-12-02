@@ -124,7 +124,7 @@ public sealed class CCCVars
     /// Will skills be applied to players.
     /// </summary>
     public static readonly CVarDef<bool> SkillsEnabled =
-        CVarDef.Create("skills.enabled", false, CVar.SERVERONLY); // Aquila Change
+        CVarDef.Create("skills.enabled", false, CVar.SERVER | CVar.REPLICATED); // Aquila Change
 
     /// <summary>
     /// Show MRP-designated jobs in the lobby and late join.
@@ -177,11 +177,23 @@ public sealed class CCCVars
     ///     Лимит по общему количеству наигранного времени для возвраждения.
     /// </summary>
     public static readonly CVarDef<float> GhostGoLobbyTimeHours =
-        CVarDef.Create("ghost.go_lobby.require_time", 25f, CVar.SERVERONLY);
+        CVarDef.Create("ghost.go_lobby.require_time", 0f, CVar.SERVERONLY); // Aquila Change
 
     /// <summary>
     ///     Длительность до возможность возврадиться.
     /// </summary>
     public static readonly CVarDef<float> GhostGoLobbyDeathTimeMinutes =
         CVarDef.Create("ghost.go_lobby.death_time", 5f, CVar.SERVERONLY); // Aquila Change
+    /*
+     * Decals
+     */
+
+    /// <summary>
+    ///     Минимальный интервал (в секундах) между отправками изменённых чанков декалей игрокам. 0 - каждый тик.
+    /// </summary>
+    public static readonly CVarDef<float> DecalSendInterval =
+        CVarDef.Create("decals.send_interval", 0.2f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> OldLobby =
+        CVarDef.Create("lobby.old", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

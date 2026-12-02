@@ -10,8 +10,8 @@
 - type: entity
   parent: BaseItem
   id: ArmorPlateBallistic
-  name: пуленепробиваемая бронепластина
-  description: Тяжёлая керамическая пластина, поглощающая кинетическую энергию пуль. Крайне удобно можно повесить на ваш комбинезон.
+  name: bulletproof armor plate
+  description: A heavy ceramic plate that absorbs the kinetic energy of bullets. Conveniently hangs on your jumpsuit.
   components:
   - type: ExaminableDamage
     messages: ArmorPlateMessages
@@ -45,8 +45,8 @@
 - type: entity
   parent: BaseItem
   id: ArmorPlateBlunt
-  name: противоударная бронепластина
-  description: Тяжёлая керамическая пластина, поглощающая кинетическую энергию тупых ударов. Крайне удобно можно повесить на ваш комбинезон.
+  name: impact-resistant armor plate
+  description: A heavy ceramic plate that absorbs the kinetic energy of blunt strikes. Conveniently hangs on your jumpsuit.
   components:
   - type: ExaminableDamage
     messages: ArmorPlateMessages
@@ -73,6 +73,40 @@
     - trigger:
         !type:DamageTrigger
         damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseItem
+  id: ArmorPlateSlash
+  name: slash-resistant armor plate
+  description: A heavy ceramic plate that absorbs the kinetic energy of slashing strikes. Conveniently hangs on your jumpsuit.
+  components:
+  - type: ExaminableDamage
+    messages: ArmorPlateMessages
+  - type: Tag
+    tags:
+    - ArmorPlate
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    modifiers:
+      coefficients:
+        Slash: 0.8
+        Blunt: 0.95
+        Piercing: 0.95
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/metal.rsi
+    state: plasteel
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 45
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]

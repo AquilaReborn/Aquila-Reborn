@@ -50,6 +50,10 @@
   parent: [ BaseSecurityBartenderContraband, ClothingOuterArmorBase]
   id: ClothingOuterArmorBasic
   components:
+  - type: Sprite # Aquila Change
+    sprite: _Aquila/Clothing/Security/Refresh/OuterClothing/Armor/security.rsi # Aquila Change
+  - type: Clothing # Aquila Change
+    sprite: _Aquila/Clothing/Security/Refresh/OuterClothing/Armor/security.rsi # Aquila Change
   - type: Tag
     tags:
     - CorgiWearable
@@ -65,9 +69,9 @@
   description: A slim Type I armored vest that provides decent protection against most types of damage.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/security_slim.rsi
+    sprite: _Aquila/Clothing/Security/Refresh/OuterClothing/Armor/security_slim.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/security_slim.rsi
+    sprite: _Aquila/Clothing/Security/Refresh/OuterClothing/Armor/security_slim.rsi # Aquila Change
 
 - type: entity
   parent: ClothingOuterArmorBase
@@ -371,7 +375,7 @@
     color: "#80ff80"
     radius: 5
     energy: 2
-    mask: /Textures/Effects/LightMasks/cone.png
+    lightMask: ConeSingle
     autoRot: true
     netsync: false
   - type: LightBehaviour
@@ -508,19 +512,24 @@
       NerveDamage: 1
     modifiers:
       coefficients:
-        Blunt: 0.2
-        Slash: 0.2
-        Piercing: 0.2
-        Heat: 0.5
-        Radiation: 0
-        Caustic: 0.75
+      # CorvaxGoob - heavy armor nerf start
+        Blunt: 0.3
+        Slash: 0.4
+        Piercing: 0.4
+        Heat: 0.8
+        # Radiation: 0
+        # Caustic: 0.75
+      # CorvaxGoob - heavy armor nerf end
   - type: GroupExamine
   - type: ProtectedFromStepTriggers
     slots: WITHOUT_POCKET
   - type: ModifyDelayedKnockdown # Goobstation
     cancel: true
   - type: StaminaResistance # Goobstation
-    damageCoefficient: 0.2
+    damageCoefficient: 0.8 # CorvaxGoob - heavy armor nerf
+  - type: ClothingSpeedModifier # CorvaxGoob - heavy armor nerf
+    walkModifier: 0.75
+    sprintModifier: 0.75
 
 - type: entity
   parent: ClothingOuterArmorHeavy

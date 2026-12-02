@@ -1,0 +1,1 @@
+ent-BoxingManual = boxing manual

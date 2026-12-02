@@ -1,0 +1,9 @@
+- type: entity
+  parent: DeskBell
+  id: TableBellBrass
+  name: ornate table bell
+  description: A small bell with intricate engravings and four clawed legs.
+  components:
+  - type: Sprite
+    sprite: _Aquila/Objects/Misc/table_bell_brass.rsi
+    state: table-bell-brass

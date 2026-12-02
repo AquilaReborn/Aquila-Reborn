@@ -7,12 +7,13 @@
   - type: Sprite
     sprite: _Aquila/EventContent/KoQdiev/HolyCorpse.rsi
     state: HolyCorpseSkull
-  - type: HolyCorpseCreator
-    guardianProto: MobGuardianKingCrimson
+  - type: HolyCorpseLimb
     flashProto: HolyCorpseEffect
-    delay: 1.9
-    components:
-    - type: ErasureTime
+    implantDelay: 1.9
+    sets:
+    - guardianProto: MobGuardianKingCrimson
+      components:
+      - type: ErasureTime
 
 - type: entity
   name: holy corpse heart
@@ -22,12 +23,13 @@
   - type: Sprite
     sprite: _Aquila/EventContent/KoQdiev/HolyCorpse.rsi
     state: HolyCorpseHeart
-  - type: HolyCorpseCreator
-    guardianProto: MobGuardianD4C
+  - type: HolyCorpseLimb
     flashProto: HolyCorpseEffect
-    delay: 1.9
-    components:
-    - type: CloneSummonerAction
+    implantDelay: 1.9
+    sets:
+    - guardianProto: MobGuardianD4C
+      components:
+      - type: CloneSummonerAction
 
 - type: entity
   name: holy corpse chest
@@ -37,12 +39,14 @@
   - type: Sprite
     sprite: _Aquila/EventContent/KoQdiev/HolyCorpse.rsi
     state: HolyCorpseChest
-  - type: HolyCorpseCreator
-    guardianProto: MobGuardianTheWorld
+  - type: HolyCorpseLimb
     flashProto: HolyCorpseEffect
-    delay: 1.9
-    components:
-    - type: TimeStop
+    implantDelay: 1.9
+    sets:
+    - guardianProto: MobGuardianTheWorld
+      components:
+      - type: TimeStop
+      - type: TimeStopImmune
 
 - type: entity
   name: holy corpse right hand
@@ -52,11 +56,17 @@
   - type: Sprite
     sprite: _Aquila/EventContent/KoQdiev/HolyCorpse.rsi
     state: HolyCorpseRightHand
-  - type: HolyCorpseCreator
-    guardianProto: MobGuardianTuskOne
+  - type: HolyCorpseLimb
     flashProto: HolyCorpseEffect
-    delay: 1.9
-    components: []
+    implantDelay: 1.9
+    sets:
+    - guardianProto: MobGuardianStarPlatinum
+      components: 
+      - type: TimeStop
+        duration: 4
+        actionId: ActionAquilaTimeStopPt
+      - type: TimeStopImmune
+      - type: JumpAbility
 
 - type: entity
   name: holy corpse left hand
@@ -66,11 +76,12 @@
   - type: Sprite
     sprite: _Aquila/EventContent/KoQdiev/HolyCorpse.rsi
     state: HolyCorpseLeftHand
-  - type: HolyCorpseCreator
-    guardianProto: MobGuardianTuskOne
+  - type: HolyCorpseLimb
     flashProto: HolyCorpseEffect
-    delay: 1.9
-    components: []
+    implantDelay: 1.9
+    sets:
+    - guardianProto: MobGuardianTuskOne
+      components: []
 
 - type: entity
   name: holy corpse right foot
@@ -80,12 +91,13 @@
   - type: Sprite
     sprite: _Aquila/EventContent/KoQdiev/HolyCorpse.rsi
     state: HolyCorpseRightFoot
-  - type: HolyCorpseCreator
-    guardianProto: MobGuardianGoldExperience
+  - type: HolyCorpseLimb
     flashProto: HolyCorpseEffect
-    delay: 1.9
-    components:
-    - type: LifeCreator
+    implantDelay: 1.9
+    sets:
+    - guardianProto: MobGuardianGoldExperience
+      components:
+      - type: LifeCreator
 
 - type: entity
   name: holy corpse left foot
@@ -95,12 +107,13 @@
   - type: Sprite
     sprite: _Aquila/EventContent/KoQdiev/HolyCorpse.rsi
     state: HolyCorpseLeftFoot
-  - type: HolyCorpseCreator
-    guardianProto: MobGuardianMandom
+  - type: HolyCorpseLimb
     flashProto: HolyCorpseEffect
-    delay: 1.9
-    components:
-    - type: TimeRewind
+    implantDelay: 1.9
+    sets:
+    - guardianProto: MobGuardianMandom
+      components:
+      - type: TimeRewind
 
 - type: entity
   name: holy corpse left eye
@@ -110,12 +123,12 @@
   - type: Sprite
     sprite: _Aquila/EventContent/KoQdiev/HolyCorpse.rsi
     state: HolyCorpseLeftEye
-  - type: HolyCorpseCreator
-    guardianProto: MobGuardianMandom
+  - type: HolyCorpseLimb
     flashProto: HolyCorpseEffect
-    delay: 1.9
-    components:
-    - type: TimeRewind
+    implantDelay: 1.9
+    sets:
+    - guardianProto: WonderOfUm1
+      components: []
 
 - type: entity
   name: holy corpse right eye
@@ -125,9 +138,51 @@
   - type: Sprite
     sprite: _Aquila/EventContent/KoQdiev/HolyCorpse.rsi
     state: HolyCorpseRightEye
-  - type: HolyCorpseCreator
-    guardianProto: MobGuardianMandom
+  - type: HolyCorpseLimb
     flashProto: HolyCorpseEffect
-    delay: 1.9
-    components:
-    - type: TimeRewind
+    implantDelay: 1.9
+    sets:
+    - guardianProto: MobGuardianMandom
+      components:
+      - type: TimeRewind
+
+- type: entity
+  name: meteorite arrowhead
+  id: MeteoriteArrowhead
+  parent: HolyCorpseSkull
+  description: 'An ancient artifact forged from the fragments of an otherworldly meteorite that crashed to Earth millennia ago. It harbors a dormant cosmic virus that tests the very fabric of ones soul. Piercing oneself with it will either manifest an incredible embodiment of your spiritual power, or bring absolute demise.'
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/KoQdiev/MeteoriteArrowhead.rsi
+    state: icon
+  - type: HolyCorpseLimb
+    flashProto: HolyCorpseEffect
+    implantDelay: 1.9
+    sets:
+    - guardianProto: MobGuardianMandom
+      components:
+      - type: TimeRewind
+    - guardianProto: MobGuardianD4C
+      components:
+      - type: CloneSummonerAction
+    - guardianProto: MobGuardianGoldExperience
+      components:
+      - type: LifeCreator
+    - guardianProto: MobGuardianTuskOne
+      components: []
+    - guardianProto: MobGuardianTheWorld
+      components:
+      - type: TimeStop
+      - type: TimeStopImmune
+    - guardianProto: MobGuardianKingCrimson
+      components:
+      - type: ErasureTime
+    - guardianProto: WonderOfUm1
+      components: []
+    - guardianProto: MobGuardianStarPlatinum
+      components: 
+      - type: TimeStop
+        duration: 4
+        actionId: ActionAquilaTimeStopPt
+      - type: TimeStopImmune
+      - type: JumpAbility

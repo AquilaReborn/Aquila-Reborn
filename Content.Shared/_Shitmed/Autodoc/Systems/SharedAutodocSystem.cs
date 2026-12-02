@@ -24,7 +24,7 @@ using System.Linq;
 
 namespace Content.Shared._Shitmed.Autodoc.Systems;
 
-public abstract class SharedAutodocSystem : EntitySystem
+public abstract partial class SharedAutodocSystem : EntitySystem // Aquila Change
 {
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
     [Dependency] protected readonly IGameTiming Timing = default!;
@@ -168,6 +168,8 @@ public abstract class SharedAutodocSystem : EntitySystem
         if (program.SkipFailed)
         {
             Say(ent, Loc.GetString("autodoc-error", ("error", error)));
+            ent.Comp.CurrentSurgery = null;
+            ent.Comp.Waiting = false;
             ent.Comp.ProgramStep++;
         }
         else
@@ -226,6 +228,7 @@ public abstract class SharedAutodocSystem : EntitySystem
 
     public bool GrabItem(Entity<AutodocComponent, HandsComponent> ent, EntityUid item)
     {
+        FreeItemHand(ent, item); // Aquila Change
         return _hands.TryPickup(ent, item, ent.Comp1.ItemSlot, animate: false, handsComp: ent.Comp2);
     }
 
@@ -285,6 +288,17 @@ public abstract class SharedAutodocSystem : EntitySystem
         return patient;
     }
 
+    public bool IsPartAttached(EntityUid body, EntityUid part)
+    {
+        foreach (var child in _body.GetBodyChildren(body))
+        {
+            if (child.Id == part)
+                return true;
+        }
+
+        return false;
+    }
+
     public EntityUid? FindPart(EntityUid patient, BodyPartType type, BodyPartSymmetry? symmetry)
     {
         foreach (var ent in _body.GetBodyChildrenOfType(patient, type, symmetry: symmetry))
@@ -316,6 +330,7 @@ public abstract class SharedAutodocSystem : EntitySystem
 
         var index = pair.Item2;
         var nextStep = nextSurgery.Comp.Steps[index];
+        PrepareInsertItem(ent, nextSurgery, nextStep); // Aquila Change
         if (!_surgery.TryDoSurgeryStep(patient, part, ent, surgeryId, nextStep, out var error))
         {
             // if the omnitool is held inserting organ etc will fail
@@ -478,7 +493,7 @@ public abstract class SharedAutodocSystem : EntitySystem
             if (ent.Comp2.CurrentSurgery is {} args)
             {
                 var (body, part, surgery) = args;
-                if (StartSurgeryOrThrow((ent.Owner, ent.Comp1), body, part, surgery))
+                if (IsPartAttached(body, part) && StartSurgeryOrThrow((ent.Owner, ent.Comp1), body, part, surgery))
                     return false;
 
                 // done with the surgery onto next step!!!
@@ -506,6 +521,7 @@ public abstract class SharedAutodocSystem : EntitySystem
             if (program.SkipFailed)
             {
                 Say(ent, Loc.GetString("autodoc-error", ("error", error)));
+                ent.Comp2.CurrentSurgery = null;
                 ent.Comp2.ProgramStep++;
             }
             else

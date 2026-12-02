@@ -66,9 +66,9 @@
   description: Standard security gear. Protects the head from impacts.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Helmets/security.rsi
+    sprite: _Aquila/Clothing/Security/Refresh/Head/Helmets/security.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/Head/Helmets/security.rsi
+    sprite: _Aquila/Clothing/Security/Refresh/Head/Helmets/security.rsi # Aquila Change
   - type: Tag
     tags:
     - WhitelistChameleon
@@ -660,7 +660,7 @@
     energy: 2.5
     color: red
     netsync: false
-    mask: /Textures/Effects/LightMasks/double_cone.png
+    lightMask: ConeDouble
   - type: RotatingLight
     speed: 360
   - type: PowerCellSlot

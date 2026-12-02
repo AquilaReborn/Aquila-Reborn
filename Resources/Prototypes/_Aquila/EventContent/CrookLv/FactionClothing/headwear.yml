@@ -1,0 +1,1625 @@
+# LFC
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadCLIPM10
+  name: M10 helmet
+  suffix: CrookLv, Clothing, LFC
+  description: A standard M10 combat helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_m10.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_m10.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadCLIPX11
+  name: X11 helmet
+  suffix: CrookLv, Clothing, LFC
+  description: A heavier X11 combat helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_x11.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_x11.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.7
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCLIPSlouchHat
+  name: slouch hat
+  suffix: CrookLv, Clothing, LFC
+  description: A wide-brimmed slouch hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_slouch_hat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_slouch_hat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCLIPOfficerHat
+  name: officer hat
+  suffix: CrookLv, Clothing, LFC
+  description: A peaked officer hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_officer_hat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_officer_hat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCLIPGeneralHat
+  name: general hat
+  suffix: CrookLv, Clothing, LFC
+  description: An imposing general's hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_general_hat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_general_hat.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadCLIPRiot
+  name: riot helmet
+  suffix: CrookLv, Clothing, LFC
+  description: A riot helmet with a face shield.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/riot_clip.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/riot_clip.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.35
+      OrganDamage: 0.35
+      BoneDamage: 0.35
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.75
+        Heat: 0.75
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCLIPFedora
+  name: fedora
+  suffix: CrookLv, Clothing, LFC
+  description: A blue fedora.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_fedora.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_fedora.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCLIPFlatcap
+  name: flat cap
+  suffix: CrookLv, Clothing, LFC
+  description: A blue flat cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/flatcap_clip.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/flatcap_clip.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCLIPCap
+  name: cap
+  suffix: CrookLv, Clothing, LFC
+  description: A soft cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_cap.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_cap.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCLIPMediccap
+  name: medic cap
+  suffix: CrookLv, Clothing, LFC
+  description: A white cap with a medical cross.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_mediccap.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_mediccap.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCLIPBoonie
+  name: boonie hat
+  suffix: CrookLv, Clothing, LFC
+  description: A blue boonie hat for field duty.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_boonie.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_boonie.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCLIPBardBio
+  name: biohazard hood
+  suffix: CrookLv, Clothing, LFC
+  description: A sealed biohazard hood.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_bard_bio.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_bard_bio.rsi
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Caustic: 0.5
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadCLIPBardBioArmored
+  name: armored biohazard hood
+  suffix: CrookLv, Clothing, LFC
+  description: An armored biohazard hood.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_bard_bio_armored.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/CLIP/clip_bard_bio_armored.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.7
+        Heat: 0.7
+        Caustic: 0.5
+
+# Cybersun
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunAgentsoft
+  name: black cap
+  suffix: CrookLv, Clothing, Cybersun
+  description: A black cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/agentsoft.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/agentsoft.rsi
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunCybersunsoft
+  name: cap
+  suffix: CrookLv, Clothing, Cybersun
+  description: A teal cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/cybersunsoft.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/cybersunsoft.rsi
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunSurgicalWhite
+  name: white surgical cap
+  suffix: CrookLv, Clothing, Cybersun
+  description: A white surgical cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/surgical_white.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/surgical_white.rsi
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunSurgicalMaroon
+  name: maroon surgical cap
+  suffix: CrookLv, Clothing, Cybersun
+  description: A maroon surgical cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/surgical_maroon.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/surgical_maroon.rsi
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunCybersunhat
+  name: officer hat
+  suffix: CrookLv, Clothing, Cybersun
+  description: A maroon peaked officer hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/cybersunhat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/cybersunhat.rsi
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunMeddirectorberet
+  name: medical director beret
+  suffix: CrookLv, Clothing, Cybersun
+  description: A beret worn by medical directors.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/meddirectorberet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/meddirectorberet.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunM10helm
+  name: M10 helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A maroon M10 combat helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/cybersun_m10helm.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/cybersun_m10helm.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunX11helm
+  name: X11 helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A maroon X11 combat helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/cybersun_x11helm.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/cybersun_x11helm.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.7
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunRiot
+  name: riot helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A riot helmet with a face shield.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/riot_cybersun.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/riot_cybersun.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.35
+      OrganDamage: 0.35
+      BoneDamage: 0.35
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.75
+        Heat: 0.75
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunTraumaM10helm
+  name: Trauma Team M10 helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A white M10 helmet of the Trauma Team.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/trauma_m10helm.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/trauma_m10helm.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunTraumaX11helm
+  name: Trauma Team X11 helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A white X11 helmet of the Trauma Team.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/trauma_x11helm.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/trauma_x11helm.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.7
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunRiotTrauma
+  name: Trauma Team riot helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A white riot helmet of the Trauma Team.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/riot_trauma.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/riot_trauma.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.35
+      OrganDamage: 0.35
+      BoneDamage: 0.35
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.75
+        Heat: 0.75
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunTraumaTealM10helm
+  name: teal M10 helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A teal M10 helmet worn by Trauma Team medics.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/trauma_teal_m10helm.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/trauma_teal_m10helm.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunTraumaTealX11helm
+  name: teal X11 helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A teal X11 helmet worn by Trauma Team medics.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/trauma_teal_x11helm.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/trauma_teal_x11helm.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.7
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadCybersunRiotTraumaTeal
+  name: teal riot helmet
+  suffix: CrookLv, Clothing, Cybersun
+  description: A teal riot helmet worn by Trauma Team medics.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/riot_trauma_teal.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Cybersun/riot_trauma_teal.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.35
+      OrganDamage: 0.35
+      BoneDamage: 0.35
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.75
+        Heat: 0.75
+
+# Gezena
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadGezenaCaptainhat
+  name: captain hat
+  suffix: CrookLv, Clothing, Gezena
+  description: A peaked captain's hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/captainhat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/captainhat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadGezenaCaptainflap
+  name: captain flap cap
+  suffix: CrookLv, Clothing, Gezena
+  description: A captain's flap cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/captainflap.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/captainflap.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadGezenaNavyhat
+  name: blue hat
+  suffix: CrookLv, Clothing, Gezena
+  description: A blue peaked hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyhat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyhat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadGezenaNavyflap
+  name: blue flap cap
+  suffix: CrookLv, Clothing, Gezena
+  description: A blue flap cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyflap.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyflap.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadGezenaEngihat
+  name: engineer hat
+  suffix: CrookLv, Clothing, Gezena
+  description: A peaked engineer's hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/engihat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/engihat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadGezenaEngiflap
+  name: engineer flap cap
+  suffix: CrookLv, Clothing, Gezena
+  description: An engineer's flap cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/engiflap.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/engiflap.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadGezenaMedichat
+  name: medic hat
+  suffix: CrookLv, Clothing, Gezena
+  description: A peaked medic's hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/medichat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/medichat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadGezenaMedicflap
+  name: medic flap cap
+  suffix: CrookLv, Clothing, Gezena
+  description: A medic's flap cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/medicflap.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/medicflap.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadGezenaMarinehat
+  name: field hat
+  suffix: CrookLv, Clothing, Gezena
+  description: A peaked field hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marinehat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marinehat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadGezenaMarineflap
+  name: field flap cap
+  suffix: CrookLv, Clothing, Gezena
+  description: A field flap cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marineflap.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marineflap.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadGezenaMarinehelmet
+  name: combat helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: The standard combat helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marinehelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marinehelmet.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadGezenaMarinehelmetMedic
+  name: medic combat helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: A combat helmet with medical markings.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marinehelmet_medic.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marinehelmet_medic.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadGezenaNavyhelmet
+  name: blue combat helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: A blue combat helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyhelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyhelmet.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadGezenaNavyhelmetMedic
+  name: blue medic helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: A blue helmet with medical markings.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyhelmet_medic.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyhelmet_medic.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadGezenaMarineraiderhelmet
+  name: raider helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: A sleek helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marineraiderhelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marineraiderhelmet.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.35
+      OrganDamage: 0.35
+      BoneDamage: 0.35
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.65
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadGezenaMarineraiderhelmetMedic
+  name: raider medic helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: A raider helmet with medical markings.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marineraiderhelmet_medic.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marineraiderhelmet_medic.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.35
+      OrganDamage: 0.35
+      BoneDamage: 0.35
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.65
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadGezenaMarinejuggernauthelmet
+  name: juggernaut helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: A massive helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marinejuggernauthelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marinejuggernauthelmet.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.4
+        Heat: 0.6
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadGezenaMarinejuggernauthelmetMedic
+  name: juggernaut medic helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: A juggernaut helmet with medical markings.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marinejuggernauthelmet_medic.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/marinejuggernauthelmet_medic.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.4
+        Heat: 0.6
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadGezenaNavyjuggernauthelmet
+  name: heavy juggernaut helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: A massive helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyjuggernauthelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyjuggernauthelmet.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.4
+        Heat: 0.6
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadGezenaNavyjuggernauthelmetMedic
+  name: heavy juggernaut medic helmet
+  suffix: CrookLv, Clothing, Gezena
+  description: A juggernaut helmet with medical markings.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyjuggernauthelmet_medic.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Gezena/navyjuggernauthelmet_medic.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.4
+        Heat: 0.6
+
+# Blood Vanguard
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadHardlinersSurgery
+  name: surgical cap
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A surgical cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Hardliners/hl_surgery.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Hardliners/hl_surgery.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetBase, BaseSyndicateContraband ]
+  id: ClothingHeadHardlinersHardhat
+  name: hard hat
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A hard hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Hardliners/hl_hardhat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Hardliners/hl_hardhat.rsi
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.8
+        Piercing: 0.8
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadHardlinersX11
+  name: X11 helmet
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: An X11 combat helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Hardliners/hl_x11.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Hardliners/hl_x11.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.7
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadHardlinersPilot
+  name: pilot helmet
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A light flight helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Hardliners/hl_pilot.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Hardliners/hl_pilot.rsi
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadHardlinersOfficer
+  name: officer cap
+  suffix: CrookLv, Clothing, Blood Vanguard
+  description: A peaked officer cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Hardliners/hl_officer.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Hardliners/hl_officer.rsi
+
+# Inteq
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadInteQPeaked
+  name: peaked cap
+  suffix: CrookLv, Clothing, Inteq
+  description: A peaked officer cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteq_peaked.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteq_peaked.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadInteQHonorableBeret
+  name: honorable beret
+  suffix: CrookLv, Clothing, Inteq
+  description: A white beret.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteq_honorable_beret.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteq_honorable_beret.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadInteQBeret
+  name: beret
+  suffix: CrookLv, Clothing, Inteq
+  description: A brown beret.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteq_beret.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteq_beret.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadInteQMaahat
+  name: Master at Arms hat
+  suffix: CrookLv, Clothing, Inteq
+  description: A wide-brimmed Master at Arms hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/maahat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/maahat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadInteQInteqsoft
+  name: cap
+  suffix: CrookLv, Clothing, Inteq
+  description: A brown cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteqsoft.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteqsoft.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadInteQInteqmedsoft
+  name: corpsman cap
+  suffix: CrookLv, Clothing, Inteq
+  description: A white corpsman cap with a medical cross.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteqmedsoft.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteqmedsoft.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadInteQM10helm
+  name: M10 helmet
+  suffix: CrookLv, Clothing, Inteq
+  description: An M10 combat helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteq_m10helm.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteq_m10helm.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadInteQX11helm
+  name: X11 helmet
+  suffix: CrookLv, Clothing, Inteq
+  description: An X11 combat helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteq_x11helm.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/InteQ/inteq_x11helm.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.7
+
+# Gorlex Republic
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadNGRGarrison
+  name: garrison cap
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A garrison cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_garrison.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_garrison.rsi
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadNGRSurgery
+  name: surgical cap
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A surgical cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_surgery.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_surgery.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetBase, BaseSyndicateContraband ]
+  id: ClothingHeadNGRHardhat
+  name: hard hat
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A hard hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_hardhat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_hardhat.rsi
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.8
+        Piercing: 0.8
+
+- type: entity
+  parent: [ ClothingHeadHelmetBase, BaseSyndicateContraband ]
+  id: ClothingHeadNGRForeman
+  name: foreman hard hat
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A foreman's hard hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_foreman.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_foreman.rsi
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.8
+        Piercing: 0.8
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadNGRFlap
+  name: flap cap
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A flap cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_flap.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_flap.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadNGRX11
+  name: X11 helmet
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: An X11 combat helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_x11.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_x11.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.7
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadNGRPilot
+  name: pilot helmet
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A light flight helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_pilot.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_pilot.rsi
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadNGROfficer
+  name: officer cap
+  suffix: CrookLv, Clothing, Gorlex Republic
+  description: A peaked officer cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_officer.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/NGR/ngr_officer.rsi
+
+# Rust Clique
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadRamziMinor
+  name: bandana
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A worn bandana.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_minor.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_minor.rsi
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadRamziMajor
+  name: lieutenant hat
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A lieutenant's hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_major.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_major.rsi
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadRamziPeak
+  name: peaked cap
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A peaked cap taken from someone who no longer needs it.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_peak.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_peak.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetBase, BaseSyndicateContraband ]
+  id: ClothingHeadRamziHardhat
+  name: hard hat
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A dented mechanic's hard hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_hardhat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_hardhat.rsi
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.8
+        Piercing: 0.8
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadRamziFlap
+  name: flap cap
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A flap cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_flap.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_flap.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadRamziM10
+  name: M10 helmet
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A stolen M10 helmet with a fresh paint job.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_m10.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_m10.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseSyndicateContraband ]
+  id: ClothingHeadRamziX11
+  name: X11 helmet
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A stolen X11 helmet with a fresh paint job.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_x11.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_x11.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.7
+
+- type: entity
+  parent: [ ClothingHeadBase, BaseSyndicateContraband ]
+  id: ClothingHeadRamziSurgery
+  name: surgical cap
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A surgical cap worn by a sawbones.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_surgery.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_surgery.rsi
+
+- type: entity
+  parent: [ WeldingMaskBase, BaseSyndicateContraband ]
+  id: ClothingHeadRamziWelder
+  name: welding helmet
+  suffix: CrookLv, Clothing, Rust Clique
+  description: A welding helmet with a fresh paint job.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_welder.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/Ramzi/ramzi_welder.rsi
+
+# UEG
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSolGovBicorne
+  name: bicorne
+  suffix: CrookLv, Clothing, UEG
+  description: A ceremonial bicorne.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/solgov_bicorne.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/solgov_bicorne.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSolGovSonnensoldnerHat
+  name: plumed hat
+  suffix: CrookLv, Clothing, UEG
+  description: A plumed hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/sonnensoldner_hat.rsi
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: "0, 0.125"
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/sonnensoldner_hat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSolGovCap
+  name: cap
+  suffix: CrookLv, Clothing, UEG
+  description: A navy blue cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/cap_solgov.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/cap_solgov.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSolGovCapTerragov
+  name: cap
+  suffix: CrookLv, Clothing, UEG
+  description: An olive cap in an old-fashioned cut.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/cap_terragov.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/cap_terragov.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSolGovSurgery
+  name: surgical cap
+  suffix: CrookLv, Clothing, UEG
+  description: A surgical cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/solgov_surgery.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/solgov_surgery.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSolGovBeret
+  name: beret
+  suffix: CrookLv, Clothing, UEG
+  description: A navy blue beret.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/beret_solgov.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/beret_solgov.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSolGovBeretTerragov
+  name: beret
+  suffix: CrookLv, Clothing, UEG
+  description: An olive beret.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/beret_terragov.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/beret_terragov.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSolGovBeretSolgovplain
+  name: plain beret
+  suffix: CrookLv, Clothing, UEG
+  description: A plain navy blue beret.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/beret_solgovplain.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/beret_solgovplain.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSolGovBeretTerragovplain
+  name: plain beret
+  suffix: CrookLv, Clothing, UEG
+  description: A plain olive beret.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/beret_terragovplain.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/beret_terragovplain.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSolGovHat
+  name: hat
+  suffix: CrookLv, Clothing, UEG
+  description: A navy blue dress hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/hat_solgov.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/hat_solgov.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSolGovFlatcap
+  name: flat cap
+  suffix: CrookLv, Clothing, UEG
+  description: A navy blue flat cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/flatcap_solgov.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/flatcap_solgov.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetBase
+  id: ClothingHeadSolGovHardhat
+  name: hard hat
+  suffix: CrookLv, Clothing, UEG
+  description: A hard hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/hardhat_solgov.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SolGov/hardhat_solgov.rsi
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.8
+        Piercing: 0.8
+
+# Hunters' Order
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSRMShadowHat
+  name: shadow hat
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A pale hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_shadow_hat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_shadow_hat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSRMHat
+  name: wide-brimmed hat
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A wide-brimmed hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_hat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_hat.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadSRMHelm
+  name: helm
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A steel helm.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_helm.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_helm.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadSRMHeavy
+  name: heavy helm
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A heavy steel helm.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_heavy.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_heavy.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.7
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSRMMachinistHat
+  name: machinist hat
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A machinist's hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_machinist_hat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_machinist_hat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSRMMedHat
+  name: medic hat
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A medic's hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_med_hat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_med_hat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSRMFlamebearerHat
+  name: pointed hat
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A pointed hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_flamebearer_hat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_flamebearer_hat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSRMColligneHat
+  name: broad hat
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A broad hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_colligne_hat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_colligne_hat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSRMMontagneHat
+  name: red plumed hat
+  suffix: CrookLv, Clothing, Hunters' Order
+  description: A plumed red hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_montagne_hat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SRM/rouma_montagne_hat.rsi
+
+# SUNS
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSUNSCaptainbicorne
+  name: captain bicorne
+  suffix: CrookLv, Clothing, SUNS
+  description: A captain's bicorne.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_captainbicorne.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_captainbicorne.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSUNSXoberet
+  name: executive officer beret
+  suffix: CrookLv, Clothing, SUNS
+  description: An executive officer's beret.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_xoberet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_xoberet.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSUNSDoctorcap
+  name: doctor cap
+  suffix: CrookLv, Clothing, SUNS
+  description: A purple doctor's cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_doctorcap.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_doctorcap.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetBase
+  id: ClothingHeadSUNSWorkerhelmet
+  name: worker helmet
+  suffix: CrookLv, Clothing, SUNS
+  description: A hard hat for maintenance workers.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_workerhelmet.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_workerhelmet.rsi
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.8
+        Piercing: 0.8
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSUNSPkcap
+  name: guard cap
+  suffix: CrookLv, Clothing, SUNS
+  description: A peaked guard cap.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_pkcap.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_pkcap.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadSUNSDoctorhat
+  name: doctor hat
+  suffix: CrookLv, Clothing, SUNS
+  description: A purple doctor's hat.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_doctorhat.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/suns_doctorhat.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadSUNSSunsvisor
+  name: visor helmet
+  suffix: CrookLv, Clothing, SUNS
+  description: A visored guard helmet.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/sunsvisor.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/sunsvisor.rsi
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseMajorContraband ]
+  id: ClothingHeadSUNSSunslpkvisor
+  name: lead guard helmet
+  suffix: CrookLv, Clothing, SUNS
+  description: A visored helmet of a guard lead.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/sunslpkvisor.rsi
+  - type: Clothing
+    sprite: _Aquila/EventContent/CrookLv/FactionHeadwear/SUNS/sunslpkvisor.rsi
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+      NerveDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.7

@@ -16,7 +16,7 @@
     equippedPrefix: off
   - type: PointLight
     enabled: false
-    mask: /Textures/Effects/LightMasks/cone.png
+    lightMask: ConeSingle
     autoRot: true
     radius: 7
     netsync: false
@@ -92,6 +92,10 @@
   - type: ToggleHideLayersClothing # Aquila Change
     slots: HEAD # Aquila Change
     groups:
+    # Aquila Change start
+    - layers: [ HeadTop, HeadSide ]
+      action: ActionToggleHideLayersHelmet
+    # Aquila Change end
     - layers: [ Hair ] # Aquila Change
       action: ActionToggleHideLayersHair # Aquila Change
 
@@ -102,9 +106,9 @@
   description: A hard hat, painted in blue, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/blue.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/blue.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/blue.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/blue.rsi # Aquila Change
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -113,9 +117,9 @@
   description: A hard hat, painted in orange, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/orange.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/orange.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/orange.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/orange.rsi # Aquila Change
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -124,9 +128,9 @@
   description: A hard hat, painted in red, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/red.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/red.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/red.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/red.rsi # Aquila Change
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -135,9 +139,9 @@
   description: A hard hat, painted in white, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/white.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/white.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/white.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/white.rsi # Aquila Change
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -146,9 +150,9 @@
   description: A hard hat, painted in yellow, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/yellow.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/yellow.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/yellow.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/yellow.rsi # Aquila Change
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -157,9 +161,9 @@
   description: A hard hat, painted in dark yellow, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/dark_yellow.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/dark_yellow.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/dark_yellow.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/dark_yellow.rsi # Aquila Change
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -168,9 +172,9 @@
   description: An armored hard hat. Provides the best of both worlds in both protection & utility - perfect for the engineer on the frontlines.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/armored.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/armored.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/armored.rsi
+    sprite: _Aquila/Clothing/EngExtraDrip/Head/Hardhats/armored.rsi # Aquila Change
   - type: Armor #Copied from the sec helmet, as it's hard to give these sane values without locational damage existing.
     coverage:
     - Head

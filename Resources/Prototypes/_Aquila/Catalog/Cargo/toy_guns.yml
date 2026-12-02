@@ -1,0 +1,39 @@
+- type: cargoProduct
+  id: ToyShotgunCrate
+  icon:
+    sprite: _Aquila/Objects/Fun/Toys/toy_guns.rsi
+    state: toyshotgun
+  product: CrateToyShotgun
+  cost: 2000
+  category: cargoproduct-category-name-fun
+  group: market
+
+- type: cargoProduct
+  id: ToyPistolCrate
+  icon:
+    sprite: _Aquila/Objects/Fun/Toys/toy_guns.rsi
+    state: toypistol
+  product: CrateToyPistol
+  cost: 3000
+  category: cargoproduct-category-name-fun
+  group: market
+
+- type: cargoProduct
+  id: ToySMGCrate
+  icon:
+    sprite: _Aquila/Objects/Fun/Toys/toy_guns.rsi
+    state: toysmg
+  product: CrateToySMG
+  cost: 4500
+  category: cargoproduct-category-name-fun
+  group: market
+
+- type: cargoProduct
+  id: ToyLMGCrate
+  icon:
+    sprite: _Aquila/Objects/Fun/Toys/toy_guns.rsi
+    state: toylmg
+  product: CrateToyLMG
+  cost: 6000
+  category: cargoproduct-category-name-fun
+  group: market

@@ -11,6 +11,7 @@ using Content.Shared._CorvaxGoob.TTS;
 using Content.Shared.Contraband;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Events;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Electrocution;
 using Content.Shared.Explosion;
 using Content.Shared.Eye.Blinding.Systems;
@@ -135,6 +136,7 @@ public partial class InventorySystem
         while (enumerator.NextItem(out var item))
         {
             RaiseLocalEvent(item, ev);
+            RelayStoredClothing(item, ev); // Aquila Change
         }
 
         // and now we copy it back
@@ -151,6 +153,7 @@ public partial class InventorySystem
         while (enumerator.NextItem(out var item))
         {
             RaiseLocalEvent(item, ev);
+            RelayStoredClothing(item, ev); // Aquila Change
         }
     }
 

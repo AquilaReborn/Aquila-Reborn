@@ -1,0 +1,498 @@
+- type: entity
+  abstract: true
+  parent: Paper
+  id: BaseFactionLeaflet
+  components:
+  - type: Paper
+    editingDisabled: true
+    stampState: paper_stamp-generic
+
+# CrookLv, Decor, LFC
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletClipMinutemen
+  name: militia recruitment leaflet
+  suffix: CrookLv, Decor, LFC
+  description: A call to join a frontier militia.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#cfd8f0"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#2b4a9c"
+      visible: false
+  - type: Paper
+    content: leaflet-clip-minutemen
+    stampedBy:
+    - stampedName: stamp-faction-clip
+      stampedColor: "#2b4a9c"
+
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletClipBard
+  name: biohazard warning
+  suffix: CrookLv, Decor, LFC
+  description: A warning issued by a biohazard response division.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#cfd8f0"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#2b4a9c"
+      visible: false
+  - type: Paper
+    content: leaflet-clip-bard
+    stampedBy:
+    - stampedName: stamp-faction-clip
+      stampedColor: "#2b4a9c"
+
+# CrookLv, Decor, Cybersun
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletCybersunImplants
+  name: implants advertisement
+  suffix: CrookLv, Decor, Cybersun
+  description: A glossy advertisement for corporate cybernetics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#f2d9e6"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#8c1a4a"
+      visible: false
+  - type: Paper
+    content: leaflet-cybersun-implants
+    stampedBy:
+    - stampedName: stamp-faction-cybersun
+      stampedColor: "#8c1a4a"
+
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletCybersunTrauma
+  name: trauma response advertisement
+  suffix: CrookLv, Decor, Cybersun
+  description: An advertisement for a trauma response subscription.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#f2d9e6"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#8c1a4a"
+      visible: false
+  - type: Paper
+    content: leaflet-cybersun-trauma
+    stampedBy:
+    - stampedName: stamp-faction-cybersun
+      stampedColor: "#8c1a4a"
+
+# CrookLv, Decor, Gezena
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletPgfNavy
+  name: navy recruitment leaflet
+  suffix: CrookLv, Decor, Gezena
+  description: A call to serve in the navy.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#d3efdd"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#1f7a4a"
+      visible: false
+  - type: Paper
+    content: leaflet-pgf-navy
+    stampedBy:
+    - stampedName: stamp-faction-pgf
+      stampedColor: "#1f7a4a"
+
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletPgfPiracy
+  name: anti-piracy notice
+  suffix: CrookLv, Decor, Gezena
+  description: A navy notice offering rewards for information on pirates.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#d3efdd"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#1f7a4a"
+      visible: false
+  - type: Paper
+    content: leaflet-pgf-piracy
+    stampedBy:
+    - stampedName: stamp-faction-pgf
+      stampedColor: "#1f7a4a"
+
+# CrookLv, Decor, Blood Vanguard
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletHardlinersWar
+  name: propaganda leaflet
+  suffix: CrookLv, Decor, Blood Vanguard
+  description: A crumpled, blood-stained leaflet insisting that the war is not over.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#e8c9c9"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#8c1a34"
+      visible: false
+  - type: Paper
+    content: leaflet-hardliners-war
+    stampedBy:
+    - stampedName: stamp-faction-hardliners
+      stampedColor: "#8c1a34"
+
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletHardlinersTraitors
+  name: death list
+  suffix: CrookLv, Decor, Blood Vanguard
+  description: A leaflet condemning republican and mercenary forces as traitors.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#e8c9c9"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#8c1a34"
+      visible: false
+  - type: Paper
+    content: leaflet-hardliners-traitors
+    stampedBy:
+    - stampedName: stamp-faction-hardliners
+      stampedColor: "#8c1a34"
+
+# CrookLv, Decor, Inteq
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletInteqRecruitment
+  name: recruitment leaflet
+  suffix: CrookLv, Decor, Inteq
+  description: A recruitment leaflet of a private military company.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#ecd9c2"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#b35a1f"
+      visible: false
+  - type: Paper
+    content: leaflet-inteq-recruitment
+    stampedBy:
+    - stampedName: stamp-faction-inteq
+      stampedColor: "#b35a1f"
+
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletInteqServices
+  name: client brochure
+  suffix: CrookLv, Decor, Inteq
+  description: A brochure listing the services of a private military company.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#ecd9c2"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#b35a1f"
+      visible: false
+  - type: Paper
+    content: leaflet-inteq-services
+    stampedBy:
+    - stampedName: stamp-faction-inteq
+      stampedColor: "#b35a1f"
+
+# CrookLv, Decor, Gorlex Republic
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletNgrService
+  name: conscription leaflet
+  suffix: CrookLv, Decor, Gorlex Republic
+  description: A call to serve a frontier republic.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#efd2c4"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#a8321e"
+      visible: false
+  - type: Paper
+    content: leaflet-ngr-service
+    stampedBy:
+    - stampedName: stamp-faction-ngr
+      stampedColor: "#a8321e"
+
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletNgrOutriders
+  name: patrol orders
+  suffix: CrookLv, Decor, Gorlex Republic
+  description: Standing orders for the outrider patrols of a frontier republic.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#efd2c4"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#a8321e"
+      visible: false
+  - type: Paper
+    content: leaflet-ngr-outriders
+    stampedBy:
+    - stampedName: stamp-faction-ngr
+      stampedColor: "#a8321e"
+
+# CrookLv, Decor, Rust Clique
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletRamziMark
+  name: black mark
+  suffix: CrookLv, Decor, Rust Clique
+  description: A threatening note from a pirate crew.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#d9cbb8"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#3a2a1e"
+      visible: false
+  - type: Paper
+    content: leaflet-ramzi-mark
+    stampedBy:
+    - stampedName: stamp-faction-ramzi
+      stampedColor: "#3a2a1e"
+
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletRamziRecruitment
+  name: recruitment leaflet
+  suffix: CrookLv, Decor, Rust Clique
+  description: A suspicious leaflet inviting you to join a pirate crew.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#d9cbb8"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#3a2a1e"
+      visible: false
+  - type: Paper
+    content: leaflet-ramzi-recruitment
+    stampedBy:
+    - stampedName: stamp-faction-ramzi
+      stampedColor: "#3a2a1e"
+
+# CrookLv, Decor, UEG
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletSolgovProclamation
+  name: proclamation
+  suffix: CrookLv, Decor, UEG
+  description: An official proclamation of a central government.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#d6dcef"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#c79a1f"
+      visible: false
+  - type: Paper
+    content: leaflet-solgov-proclamation
+    stampedBy:
+    - stampedName: stamp-faction-solgov
+      stampedColor: "#c79a1f"
+
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletSolgovSonnensoldner
+  name: recruitment leaflet
+  suffix: CrookLv, Decor, UEG
+  description: A call to join a mercenary company in government service.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#d6dcef"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#c79a1f"
+      visible: false
+  - type: Paper
+    content: leaflet-solgov-sonnensoldner
+    stampedBy:
+    - stampedName: stamp-faction-solgov
+      stampedColor: "#c79a1f"
+
+# CrookLv, Decor, Hunters' Order
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletSrmCreed
+  name: guild creed
+  suffix: CrookLv, Decor, Hunters' Order
+  description: The creed of a monster hunting guild.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#ece6d6"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#7a2a1a"
+      visible: false
+  - type: Paper
+    content: leaflet-srm-creed
+    stampedBy:
+    - stampedName: stamp-faction-srm
+      stampedColor: "#7a2a1a"
+
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletSrmBounty
+  name: bounty board notice
+  suffix: CrookLv, Decor, Hunters' Order
+  description: A list of monster bounties posted by a hunters' lodge.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#ece6d6"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#7a2a1a"
+      visible: false
+  - type: Paper
+    content: leaflet-srm-bounty
+    stampedBy:
+    - stampedName: stamp-faction-srm
+      stampedColor: "#7a2a1a"
+
+# CrookLv, Decor, SUNS
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletSunsAdmission
+  name: admission leaflet
+  suffix: CrookLv, Decor, SUNS
+  description: An admission leaflet of a science academy.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#e2d6ef"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#5a2a8c"
+      visible: false
+  - type: Paper
+    content: leaflet-suns-admission
+    stampedBy:
+    - stampedName: stamp-faction-suns
+      stampedColor: "#5a2a8c"
+
+- type: entity
+  parent: BaseFactionLeaflet
+  id: FactionLeafletSunsCampus
+  name: campus rules
+  suffix: CrookLv, Decor, SUNS
+  description: Campus rules posted by the peacekeepers.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#e2d6ef"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      color: "#5a2a8c"
+      visible: false
+  - type: Paper
+    content: leaflet-suns-campus
+    stampedBy:
+    - stampedName: stamp-faction-suns
+      stampedColor: "#5a2a8c"

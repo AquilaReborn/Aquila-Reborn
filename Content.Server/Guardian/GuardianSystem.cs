@@ -4,7 +4,7 @@ using Content.Server.Body.Systems;
 using Content.Server.Popups;
 using Content.Shared._Goobstation.Wizard.Guardian;
 using Content.Shared.Actions;
-using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Guardian;
@@ -23,14 +23,6 @@ using Robust.Shared.Containers;
 using Robust.Shared.Player;
 using Robust.Shared.Maths; // Goobstation
 using Robust.Shared.Utility;
-using Content.Server.NPC; // Aquila
-using Content.Server.NPC.HTN; // Aquila
-using Content.Server.NPC.Systems; // Aquila
-using Content.Shared.Pointing; // Aquila
-using System.Numerics; // Aquila
-using Robust.Shared.Map; // Aquila
-using Content.Shared.Aquila.Guardian; // Aquila
-using Content.Server.NPC.Components; // Aquila
 
 namespace Content.Server.Guardian
 {
@@ -49,7 +41,6 @@ namespace Content.Server.Guardian
         [Dependency] private readonly SharedContainerSystem _container = default!;
         [Dependency] private readonly SharedTransformSystem _transform = default!;
         [Dependency] private readonly NpcFactionSystem _faction = default!; // Goobstation
-        [Dependency] private readonly NPCSystem _npc = default!; // Aquila
 
         public override void Initialize()
         {
@@ -75,11 +66,8 @@ namespace Content.Server.Guardian
             SubscribeLocalEvent<GuardianComponent, AttackAttemptEvent>(OnGuardianAttackAttempt);
 
             SubscribeLocalEvent<GuardianHostComponent, MechPilotRelayedEvent<GettingAttackedAttemptEvent>>(OnPilotAttackAttempt);
-
-            // Aquila Start
-            SubscribeNetworkEvent<GuardianSetOrderEvent>(OnSetOrder);
-            SubscribeLocalEvent<GuardianHostComponent, AfterPointedAtEvent>(OnHostPointedAt);
-            // Aquila End
+            InitializeAquila(); // Aquila Change
+            SubscribeLocalEvent<GuardianHostComponent, Content.Shared.Polymorph.PolymorphedEvent>(OnHostPolymorphed); // Goob
         }
 
         private void OnGuardianShutdown(EntityUid uid, GuardianComponent component, ComponentShutdown args)
@@ -97,6 +85,7 @@ namespace Content.Server.Guardian
             hostComponent.HostedGuardian = null;
             QueueDel(hostComponent.ActionEntity);
             hostComponent.ActionEntity = null;
+            RemoveOrdersAction(hostComponent); // Aquila Change
         }
 
         private void OnPerformAction(EntityUid uid, GuardianHostComponent component, GuardianToggleActionEvent args)
@@ -145,9 +134,7 @@ namespace Content.Server.Guardian
         {
             component.GuardianContainer = _container.EnsureContainer<ContainerSlot>(uid, "GuardianContainer");
             _actionSystem.AddAction(uid, ref component.ActionEntity, component.Action);
-            // Aquila Start
-            _actionSystem.AddAction(uid, ref component.ActionOrdersEntity, component.ActionOrders);
-            // Aquila End
+            AddOrdersAction(uid, component); // Aquila Change
         }
 
         private void OnHostShutdown(EntityUid uid, GuardianHostComponent component, ComponentShutdown args)
@@ -162,10 +149,7 @@ namespace Content.Server.Guardian
             QueueDel(guardian);
             QueueDel(component.ActionEntity);
             component.ActionEntity = null;
-            // Aquila Start
-            QueueDel(component.ActionOrdersEntity);
-            component.ActionOrdersEntity = null;
-            // Aquila End
+            RemoveOrdersAction(component); // Aquila Change
         }
 
         private void OnGuardianAttackAttempt(EntityUid uid, GuardianComponent component, AttackAttemptEvent args)
@@ -272,10 +256,7 @@ namespace Content.Server.Guardian
             if (TryComp<GuardianComponent>(guardian, out var guardianComp))
             {
                 guardianComp.Host = args.Args.Target.Value;
-                // Aquila Start
-                _npc.SetBlackboard(guardian, NPCBlackboard.FollowTarget, new EntityCoordinates(args.Args.Target.Value, Vector2.Zero));
-                UpdateGuardianNpc(guardian, guardianComp);
-                // Aquila End
+                StartGuardianOrders(guardian, args.Args.Target.Value, guardianComp); // Aquila Change
                 _audio.PlayPvs(guardianComp.InjectSound, args.Args.Target.Value);
                 _popupSystem.PopupEntity(Loc.GetString("guardian-created"), args.Args.Target.Value, args.Args.Target.Value);
                 // Exhaust the activator
@@ -310,7 +291,7 @@ namespace Content.Server.Guardian
             {
                 if (guardianComp != null)
                     _audio.PlayPvs(guardianComp.DeathSound, uid);
-                RemComp<GuardianHostComponent>(uid);
+                HandleHostDeath(uid, component); // Aquila Change
             }
         }
 
@@ -322,8 +303,8 @@ namespace Content.Server.Guardian
             if (args.DamageDelta == null || component.Host == null || component.DamageShare == 0)
                 return;
 
-            _damageSystem.TryChangeDamage(
-                component.Host,
+            _damageSystem.ChangeDamage(
+                component.Host.Value,
                 args.DamageDelta * component.DamageShare,
                 origin: args.Origin,
                 ignoreResistances: true,
@@ -381,8 +362,9 @@ namespace Content.Server.Guardian
             if (TerminatingOrDeleted(guardianUid) || TerminatingOrDeleted(hostUid))
                 return;
 
-            if (!Resolve(hostUid, ref hostComponent, ref hostXform) ||
-                !Resolve(guardianUid, ref guardianComponent, ref guardianXform))
+            // Goob - Fix (host may lack component)
+            if (!Resolve(hostUid, ref hostComponent, ref hostXform, false) ||
+                !Resolve(guardianUid, ref guardianComponent, ref guardianXform, false))
             {
                 return;
             }
@@ -390,26 +372,9 @@ namespace Content.Server.Guardian
             if (!guardianComponent.GuardianLoose)
                 return;
 
-            // Aquila Start
-            if (guardianComponent.IsBeginRepositioned)
-                return;
-            // Aquila End
-
             // Goobstation - now moves you closer instead of retracting
             if (!_transform.InRange(guardianXform.Coordinates, hostXform.Coordinates, guardianComponent.DistanceAllowed))
-            {
-                if (hostXform.MapID != guardianXform.MapID)
-                {
-                    RepositionGuardian(guardianUid, guardianComponent, guardianXform, hostXform.Coordinates); // Aquila Change
-                }
-                else
-                {
-                    // host's position in our parent's coordinates
-                    var hostPos = hostXform.Coordinates.WithEntityId(guardianXform.ParentUid, EntityManager).Position;
-                    var diff = guardianXform.LocalPosition - hostPos;
-                    PullGuardianToHost(guardianUid, guardianComponent, guardianXform, hostPos, diff); // Aquila Change
-                }
-            }
+                PullGuardianToHost(guardianUid, guardianComponent, hostXform, guardianXform);
         }
 
         private void ReleaseGuardian(EntityUid host, GuardianHostComponent hostComponent, EntityUid guardian, GuardianComponent guardianComponent)
@@ -439,6 +404,6 @@ namespace Content.Server.Guardian
             DebugTools.Assert(hostComponent.GuardianContainer.Contains(guardian));
             _popupSystem.PopupEntity(Loc.GetString("guardian-entity-recall"), host);
             guardianComponent.GuardianLoose = false;
-        }    
+        }
     }
 }

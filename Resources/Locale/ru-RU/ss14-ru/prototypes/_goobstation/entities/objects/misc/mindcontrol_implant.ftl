@@ -1,4 +1,5 @@
-ent-MindcontrolImplanter = имплантер
+# Aquila Change
+ent-MindcontrolImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
     .suffix = Контроль разума
 ent-MindcontrolImplant = имплант "Контроль разума"

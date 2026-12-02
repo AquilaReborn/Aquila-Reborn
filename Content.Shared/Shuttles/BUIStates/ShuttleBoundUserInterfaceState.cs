@@ -5,7 +5,7 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.Shuttles.BUIStates;
 
 [Serializable, NetSerializable]
-public sealed class ShuttleBoundUserInterfaceState : BoundUserInterfaceState
+public sealed partial class ShuttleBoundUserInterfaceState : BoundUserInterfaceState // Aquila Change
 {
     public NavInterfaceState NavState;
     public ShuttleMapInterfaceState MapState;

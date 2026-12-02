@@ -16,6 +16,9 @@ trait-muted-desc = Вы не можете говорить
 trait-paracusia-name = Паракузия
 trait-unrevivable-name = Невозрождаемость
 trait-unrevivable-desc = Вас невозможно оживить при помощи дефибриллятора.
+# Aquila Change
+trait-uncloneable-name = Неклонируемость
+trait-uncloneable-desc = Вас невозможно клонировать.
 trait-paracusia-desc = Вы слышите звуки, которых на самом деле нет
 trait-pirate-accent-name = Пиратский акцент
 trait-pirate-accent-desc = Вы не можете перестать говорить как пират!

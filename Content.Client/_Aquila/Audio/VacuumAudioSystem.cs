@@ -15,18 +15,17 @@ namespace Content.Client._Aquila.Audio;
 
 public sealed class VacuumAudioSystem : EntitySystem
 {
-    private static readonly ProtoId<VacuumAudioPrototype> SettingsId = "Default";
-    private const float MinOcclusionDistance = 0.1f;
-
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
+
+    private static readonly ProtoId<VacuumAudioPrototype> SettingsId = "Default";
+    private const float MinOcclusionDistance = 0.1f;
 
     public override void Initialize()
     {
@@ -94,7 +93,7 @@ public sealed class VacuumAudioSystem : EntitySystem
         if (coordinates.MapId == MapId.Nullspace)
             return false;
 
-        if (!_mapManager.TryFindGridAt(coordinates, out var gridUid, out var grid))
+        if (!_map.TryFindGridAt(coordinates, out var gridUid, out var grid))
             return true;
 
         var indices = _map.TileIndicesFor(gridUid, grid, coordinates);

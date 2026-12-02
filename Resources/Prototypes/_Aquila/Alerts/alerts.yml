@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Aquila - Boxing
+
+- type: alert
+  id: BoxingGuard
+  icons:
+  - sprite: /Textures/Clothing/Hands/Gloves/Boxing/boxingred.rsi
+    state: icon
+  name: alerts-boxing-guard-name
+  description: alerts-boxing-guard-desc
