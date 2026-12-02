@@ -76,10 +76,10 @@ public sealed class MappingSystem : EntitySystem
 
             _currentlyAutosaving[uid] = (CalculateNextTime(), name);
             var saveDir = new ResPath(_cfg.GetCVar(CCVars.AutosaveDirectory)) / name;
-            _resMan.UserData.CreateDir(saveDir.ToRootedPath());
+            _resMan.UserData.CreateDir(saveDir.ToRootedPath()); # Aquila fix
 
-            var path = saveDir / $"{DateTime.Now:yyyy-M-dd_HH.mm.ss}-AUTO.yml";
-            Log.Info($"Autosaving map {name} ({uid}) to {path}. Next save in {ReadableTimeLeft(uid)} seconds.");
+            var path = saveDir / $"{DateTime.Now:yyyy-M-dd_HH.mm.ss}-AUTO.yml"; # Aquila fix
+            Log.Info($"Autosaving map {name} ({uid}) to {path}. Next save in {ReadableTimeLeft(uid)} seconds."); 
 
 
             if (HasComp<MapComponent>(uid))
