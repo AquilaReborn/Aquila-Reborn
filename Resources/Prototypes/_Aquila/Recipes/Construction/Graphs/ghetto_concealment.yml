@@ -7,11 +7,19 @@
     - to: result
       steps:
       - component: Implanter
+        name: construction-graph-component-implanter
+        icon:
+          sprite: Objects/Specific/Medical/implanter.rsi
+          state: implanter0
       - material: Steel
         amount: 2
       - material: Cable
         amount: 2
       - component: Circuitboard
+        name: construction-graph-component-circuitboard
+        icon:
+          sprite: Objects/Misc/module.rsi
+          state: generic
 
   - node: result
     entity: GhettoConcealmentImplanter

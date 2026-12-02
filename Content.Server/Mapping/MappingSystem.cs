@@ -75,12 +75,13 @@ public sealed class MappingSystem : EntitySystem
             }
 
             _currentlyAutosaving[uid] = (CalculateNextTime(), name);
+            // Aquila Change start
             var saveDir = new ResPath(_cfg.GetCVar(CCVars.AutosaveDirectory)) / name;
-            _resMan.UserData.CreateDir(saveDir.ToRootedPath()); // Aquila fix
+            _resMan.UserData.CreateDir(saveDir.ToRootedPath());
 
-            var path = saveDir / $"{DateTime.Now:yyyy-M-dd_HH.mm.ss}-AUTO.yml"; // Aquila fix
-            Log.Info($"Autosaving map {name} ({uid}) to {path}. Next save in {ReadableTimeLeft(uid)} seconds."); 
-
+            var path = saveDir / $"{DateTime.Now:yyyy-M-dd_HH.mm.ss}-AUTO.yml";
+            // Aquila Change end
+            Log.Info($"Autosaving map {name} ({uid}) to {path}. Next save in {ReadableTimeLeft(uid)} seconds.");
 
             if (HasComp<MapComponent>(uid))
                 _loader.TrySaveMap(uid, path);
