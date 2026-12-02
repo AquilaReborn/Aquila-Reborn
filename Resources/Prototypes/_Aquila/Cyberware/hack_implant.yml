@@ -31,9 +31,9 @@
   - type: CyberHackImplant
     damage:
       types:
-        Shock: 6
-        Heat: 4
-    strain: 8
+        Shock: 10
+        Heat: 6
+    strain: 15
     startSound:
       path: /Audio/Machines/Nuke/angry_beep.ogg
       params:

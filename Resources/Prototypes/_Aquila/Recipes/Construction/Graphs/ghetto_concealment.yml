@@ -1,0 +1,29 @@
+- type: constructionGraph
+  id: GhettoConcealmentGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: result
+      steps:
+      - component: Implanter
+      - material: Steel
+        amount: 2
+      - material: Cable
+        amount: 2
+      - component: Circuitboard
+
+  - node: result
+    entity: GhettoConcealmentImplanter
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: CableApcStack1
+        amount: 2
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing

@@ -127,6 +127,27 @@ public sealed class CyberwareScannerSystem : EntitySystem
         if (!_cyberLoad.TryGetLoad(target, out var load))
             return;
 
+        if (HasConcealmentImplants(target))
+        {
+            var cleanState = new CyberwareScannerUiState(
+                Identity.Name(target, EntityManager, args.User),
+                false,
+                0,
+                0f,
+                load.CriticalLevel,
+                load.WarningLevel,
+                load.Threshold,
+                LevelNone,
+                false,
+                new List<string>(),
+                null,
+                null);
+
+            _ui.SetUiState(ent.Owner, CyberwareScannerUiKey.Key, cleanState);
+            _ui.OpenUi(ent.Owner, CyberwareScannerUiKey.Key, args.User);
+            return;
+        }
+
         var names = new List<string>();
         var identified = GetIdentified(ent, target, args.Deep);
         CollectImplants(ent, target, args.Deep, ref identified, names);
@@ -160,6 +181,20 @@ public sealed class CyberwareScannerSystem : EntitySystem
 
         _ui.SetUiState(ent.Owner, CyberwareScannerUiKey.Key, state);
         _ui.OpenUi(ent.Owner, CyberwareScannerUiKey.Key, args.User);
+    }
+
+    private bool HasConcealmentImplants(EntityUid target)
+    {
+        if (!_container.TryGetContainer(target, ImplanterComponent.ImplantSlotId, out var implants))
+            return false;
+
+        foreach (var implant in implants.ContainedEntities)
+        {
+            if (HasComp<ImplantConcealmentComponent>(implant))
+                return true;
+        }
+
+        return false;
     }
 
     private ImplantsIdentifiedComponent? GetIdentified(Entity<CyberwareScannerComponent> scanner, EntityUid target, bool deep)
