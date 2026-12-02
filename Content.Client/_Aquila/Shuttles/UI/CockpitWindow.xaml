@@ -22,8 +22,8 @@
         </PanelContainer>
         <BoxContainer Orientation="Horizontal" VerticalExpand="True">
             <PanelContainer Name="LeftPanel"
-                            MinWidth="270"
-                            MaxWidth="270"
+                            MinWidth="300"
+                            MaxWidth="300"
                             Margin="6 0 0 6">
                 <ScrollContainer VerticalExpand="True"
                                  HorizontalExpand="True"
@@ -32,7 +32,7 @@
                         <Label Name="NavSectionLabel"
                                StyleClasses="LabelSubText"
                                Text="{Loc 'shuttle-console-nav-section'}" />
-                        <GridContainer Columns="2" HorizontalExpand="True">
+                        <GridContainer Columns="2" HorizontalExpand="True" HSeparationOverride="8">
                             <Label Text="{Loc 'shuttle-console-position'}" />
                             <Label Name="GridPosition"
                                    StyleClasses="ConsoleText"
@@ -67,7 +67,8 @@
                         <Button Name="FTLMapButton"
                                 ToggleMode="True"
                                 Text="{Loc 'shuttle-console-ftl-map'}"
-                                HorizontalExpand="True" />
+                                HorizontalExpand="True"
+                                StyleClasses="CockpitButton" />
                         <ScrollContainer MinHeight="100"
                                          MaxHeight="180"
                                          HorizontalExpand="True"
@@ -102,10 +103,12 @@
                         <BoxContainer Orientation="Horizontal" Margin="0 4 0 0">
                             <Button Name="DockButton"
                                     Text="{Loc 'shuttle-console-dock'}"
-                                    HorizontalExpand="True" />
+                                    HorizontalExpand="True"
+                                    StyleClasses="CockpitButton" />
                             <Button Name="UndockButton"
                                     Text="{Loc 'shuttle-console-undock'}"
-                                    HorizontalExpand="True" />
+                                    HorizontalExpand="True"
+                                    StyleClasses="CockpitButton" />
                         </BoxContainer>
                     </BoxContainer>
                 </ScrollContainer>
@@ -129,8 +132,8 @@
                 </BoxContainer>
             </PanelContainer>
             <PanelContainer Name="RightPanel"
-                            MinWidth="270"
-                            MaxWidth="270"
+                            MinWidth="300"
+                            MaxWidth="300"
                             Margin="0 0 6 6">
                 <ScrollContainer VerticalExpand="True"
                                  HorizontalExpand="True"
@@ -141,7 +144,8 @@
                                Text="{Loc 'shuttle-console-engines-section'}" />
                         <Button Name="EngineToggle"
                                 ToggleMode="True"
-                                HorizontalExpand="True" />
+                                HorizontalExpand="True"
+                                StyleClasses="CockpitButton" />
                         <Label Name="EngineStatusLabel" />
                         <Label Name="SystemsSectionLabel"
                                StyleClasses="LabelSubText"
@@ -149,36 +153,39 @@
                                Margin="0 8 0 0" />
                         <Button Name="IFFToggle"
                                 ToggleMode="True"
-                                Text="{Loc 'shuttle-console-iff-toggle'}" />
+                                Text="{Loc 'shuttle-console-iff-toggle'}"
+                                StyleClasses="CockpitButton" />
                         <Button Name="IFFShuttleToggle"
                                 ToggleMode="True"
-                                Text="{Loc 'shuttle-console-iffshuttles-toggle'}" />
+                                Text="{Loc 'shuttle-console-iffshuttles-toggle'}"
+                                StyleClasses="CockpitButton" />
                         <Button Name="DockToggle"
                                 ToggleMode="True"
-                                Text="{Loc 'shuttle-console-dock-toggle'}" />
+                                Text="{Loc 'shuttle-console-dock-toggle'}"
+                                StyleClasses="CockpitButton" />
                         <Label Name="DampenerSectionLabel"
                                StyleClasses="LabelSubText"
                                Text="{Loc 'shuttle-console-dampener-section'}"
                                Margin="0 8 0 0" />
-                        <BoxContainer Orientation="Horizontal">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
                             <Button Name="DampenerOff"
                                     Text="{Loc 'shuttle-console-inertia-dampener-off'}"
                                     ToggleMode="True"
                                     TextAlign="Center"
                                     HorizontalExpand="True"
-                                    StyleClasses="OpenRight" />
+                                    StyleClasses="CockpitButton" />
                             <Button Name="DampenerOn"
                                     Text="{Loc 'shuttle-console-inertia-dampener-dampen'}"
                                     ToggleMode="True"
                                     TextAlign="Center"
                                     HorizontalExpand="True"
-                                    StyleClasses="OpenBoth" />
+                                    StyleClasses="CockpitButton" />
                             <Button Name="AnchorOn"
                                     Text="{Loc 'shuttle-console-inertia-dampener-anchor'}"
                                     ToggleMode="True"
                                     TextAlign="Center"
                                     HorizontalExpand="True"
-                                    StyleClasses="OpenLeft" />
+                                    StyleClasses="CockpitButton" />
                         </BoxContainer>
                         <Label Name="PortsSectionLabel"
                                StyleClasses="LabelSubText"
@@ -186,16 +193,20 @@
                                Margin="0 8 0 0" />
                         <Button Name="DeviceButton1"
                                 TextAlign="Center"
-                                Margin="0 2 0 2" />
+                                Margin="0 2 0 2"
+                                StyleClasses="CockpitButton" />
                         <Button Name="DeviceButton2"
                                 TextAlign="Center"
-                                Margin="0 2 0 2" />
+                                Margin="0 2 0 2"
+                                StyleClasses="CockpitButton" />
                         <Button Name="DeviceButton3"
                                 TextAlign="Center"
-                                Margin="0 2 0 2" />
+                                Margin="0 2 0 2"
+                                StyleClasses="CockpitButton" />
                         <Button Name="DeviceButton4"
                                 TextAlign="Center"
-                                Margin="0 2 0 2" />
+                                Margin="0 2 0 2"
+                                StyleClasses="CockpitButton" />
                     </BoxContainer>
                 </ScrollContainer>
             </PanelContainer>

@@ -309,6 +309,18 @@
     shoes: ClothingShoesColorWhite
 # taburet29
 
+# sheme
+- type: loadout
+  id: PersonalLoadoutShemeBlackDivisionUniform
+  replace: true
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 228f4ddb-0c8e-47e0-9c8b-7ac17f57e885
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBlackDivision
+# sheme
+
 # Ckey
 # something
 # Ckey

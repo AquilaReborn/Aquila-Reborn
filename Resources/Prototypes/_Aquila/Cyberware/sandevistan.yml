@@ -5,7 +5,7 @@
   description: A licensed civilian version of the Sandevistan. It speeds the user up a little less, leaves no afterimages and does not slow down their perception of time. A safety cutoff shuts it down before the body starts to break.
   components:
   - type: Cyberware
-    load: 10
+    load: 20
   - type: IdentificationRequired
   - type: Cybernetics
   - type: Sprite
@@ -19,7 +19,7 @@
   - type: Organ
     onAdd:
     - type: SandevistanUser
-      movementSpeedModifier: 1.2
+      movementSpeedModifier: 1.3
       attackSpeedModifier: 1
       doAfterModifier: 1.25
       afterimages: false

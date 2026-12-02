@@ -1,5 +1,7 @@
 using System.Numerics;
 using Content.Server._Aquila.Shuttles.AutoDocking.Components;
+using Content.Server._Aquila.Shuttles.Autopilot.Events;
+using Content.Server._Aquila.Shuttles.Autopilot.Systems;
 using Content.Server._Aquila.Shuttles.Events;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Shuttles;
@@ -12,9 +14,6 @@ using Content.Shared.Shuttles.Events;
 using Content.Shared.Shuttles.Systems;
 using Content.Shared._Aquila.CCVars;
 using Robust.Shared.Configuration;
-using Robust.Shared.Map;
-using Robust.Shared.Physics.Components;
-using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Aquila.Shuttles.AutoDocking;
@@ -26,7 +25,7 @@ public sealed class ShuttleAutoDockingSystem : EntitySystem
 {
     [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly DockingSystem _docking = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private readonly ShuttleAutopilotSystem _autopilot = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly ShuttleConsoleSystem _console = default!;
@@ -62,6 +61,8 @@ public sealed class ShuttleAutoDockingSystem : EntitySystem
         });
 
         SubscribeLocalEvent<ShuttleCollisionEvent>(OnShuttleCollision);
+        SubscribeLocalEvent<ShuttleAutopilotArrivedEvent>(OnShuttleAutopilotArrived);
+        SubscribeLocalEvent<ShuttleAutopilotStoppedEvent>(OnShuttleAutopilotStopped);
     }
 
     private void OnAutoDockRequest(EntityUid uid, ShuttleConsoleComponent component, ShuttleConsoleAutoDockMessage args)
@@ -180,7 +181,7 @@ public sealed class ShuttleAutoDockingSystem : EntitySystem
         var ownPosition = _xform.GetWorldPosition(ownXform);
         var targetPosition = _xform.GetWorldPosition(targetXform);
         var distance = (targetPosition - ownPosition).Length();
-        var maxStartDistance = _config.GetCVar(AquilaCVars.ShuttleAutoDockMaxDistance);
+        var maxStartDistance = _config.GetCVar(AquilaCVars.ShuttleAutopilotMaxDistance);
 
         if (distance > maxStartDistance)
         {
@@ -213,6 +214,18 @@ public sealed class ShuttleAutoDockingSystem : EntitySystem
         }
 
         var targetGridXform = Transform(targetGrid);
+
+        if (!_autopilot.TryStart(shuttle.Value,
+                _xform.ToMapCoordinates(config.Coordinates),
+                _xform.GetWorldRotation(targetGridXform) + config.Angle,
+                TimeSpan.FromSeconds(_config.GetCVar(AquilaCVars.ShuttleAutopilotTimeoutSeconds)),
+                tolerance: 0.05f,
+                angleTolerance: 0.01f))
+        {
+            NotifyPilot(uid, FailActive);
+            return;
+        }
+
         var autoDock = EnsureComp<ShuttleAutoDockingComponent>(uid);
         autoDock.Shuttle = shuttle.Value;
         autoDock.EffectiveConsole = effectiveConsole;
@@ -220,10 +233,6 @@ public sealed class ShuttleAutoDockingSystem : EntitySystem
         autoDock.TargetDock = targetDock.Value;
         autoDock.TargetGrid = targetGrid;
         autoDock.Pilot = TryGetPilot(uid, out var pilot) ? pilot : null;
-        autoDock.TargetPosition = _xform.ToMapCoordinates(config.Coordinates);
-        autoDock.TargetRotation = _xform.GetWorldRotation(targetGridXform) + config.Angle;
-        var timeout = _config.GetCVar(AquilaCVars.ShuttleAutoDockTimeoutSeconds);
-        autoDock.ExpiresAt = _timing.CurTime + TimeSpan.FromSeconds(timeout);
 
         if (autoDock.Pilot is { } startingPilot)
             _popup.PopupEntity(Loc.GetString(Start), startingPilot, startingPilot);
@@ -258,8 +267,6 @@ public sealed class ShuttleAutoDockingSystem : EntitySystem
                 toStop.Add((console, null));
                 continue;
             }
-
-            ApplyMovement(autoDock);
         }
 
         foreach (var (console, message) in toStop)
@@ -295,7 +302,7 @@ public sealed class ShuttleAutoDockingSystem : EntitySystem
             !Exists(autoDock.OwnDock) ||
             !Exists(autoDock.TargetDock) ||
             !Exists(autoDock.TargetGrid) ||
-            autoDock.ExpiresAt < _timing.CurTime)
+            (!_autopilot.IsActive(autoDock.Shuttle) && _timing.CurTime > autoDock.RetryUntil))
         {
             return false;
         }
@@ -328,53 +335,47 @@ public sealed class ShuttleAutoDockingSystem : EntitySystem
         return true;
     }
 
-    private void ApplyMovement(ShuttleAutoDockingComponent autoDock)
-    {
-        if (!TryComp<PhysicsComponent>(autoDock.Shuttle, out var body))
-            return;
-
-        var shuttleXform = Transform(autoDock.Shuttle);
-        var (worldPosition, worldRotation) = _xform.GetWorldPositionRotation(shuttleXform);
-        var positionError = autoDock.TargetPosition.Position - worldPosition;
-        var distance = positionError.Length();
-        var tolerance = _config.GetCVar(AquilaCVars.ShuttleAutoDockTolerance);
-
-        if (distance > tolerance)
-        {
-            var maxSpeed = _config.GetCVar(AquilaCVars.ShuttleAutoDockMaxSpeed);
-            var distanceGain = _config.GetCVar(AquilaCVars.ShuttleAutoDockDistanceGain);
-            var minimumSpeed = _config.GetCVar(AquilaCVars.ShuttleAutoDockMinimumSpeed);
-            var speed = Math.Clamp(distance * distanceGain, minimumSpeed, maxSpeed);
-            var velocity = positionError / distance * speed;
-            _physics.SetLinearVelocity(autoDock.Shuttle, velocity, body: body);
-        }
-        else
-        {
-            _physics.SetLinearVelocity(autoDock.Shuttle, Vector2.Zero, body: body);
-        }
-
-        var rotationError = Angle.ShortestDistance(worldRotation, autoDock.TargetRotation);
-        var maxAngularSpeed = _config.GetCVar(AquilaCVars.ShuttleAutoDockMaxAngularSpeed);
-        var angularGain = _config.GetCVar(AquilaCVars.ShuttleAutoDockAngularGain);
-        var angularVelocity = Math.Clamp((float) rotationError.Theta * angularGain, -maxAngularSpeed, maxAngularSpeed);
-        _physics.SetAngularVelocity(autoDock.Shuttle, angularVelocity, body: body);
-    }
-
     private void Stop(EntityUid console, ShuttleAutoDockingComponent autoDock, LocId? message)
     {
-        if (TryComp<PhysicsComponent>(autoDock.Shuttle, out var body))
-        {
-            _physics.SetLinearVelocity(autoDock.Shuttle, Vector2.Zero, body: body);
-            _physics.SetAngularVelocity(autoDock.Shuttle, 0f, body: body);
-        }
-
         var pilot = autoDock.Pilot;
+        var shuttle = autoDock.Shuttle;
         RemComp<ShuttleAutoDockingComponent>(console);
+        _autopilot.Stop(shuttle);
 
         if (message != null && pilot is { } pilotUid && HasComp<PilotComponent>(pilotUid))
             _popup.PopupEntity(Loc.GetString(message.Value), pilotUid, pilotUid);
 
         _console.RefreshShuttleConsoles();
+    }
+
+    private void OnShuttleAutopilotArrived(ref ShuttleAutopilotArrivedEvent args)
+    {
+        var query = EntityQueryEnumerator<ShuttleAutoDockingComponent>();
+        while (query.MoveNext(out var console, out var autoDock))
+        {
+            if (autoDock.Shuttle != args.Shuttle)
+                continue;
+
+            if (TryDock(autoDock))
+                Stop(console, autoDock, null);
+            else
+                autoDock.RetryUntil = _timing.CurTime + TimeSpan.FromSeconds(2);
+
+            return;
+        }
+    }
+
+    private void OnShuttleAutopilotStopped(ref ShuttleAutopilotStoppedEvent args)
+    {
+        var query = EntityQueryEnumerator<ShuttleAutoDockingComponent>();
+        while (query.MoveNext(out var console, out var autoDock))
+        {
+            if (autoDock.Shuttle != args.Shuttle)
+                continue;
+
+            Stop(console, autoDock, Fail);
+            return;
+        }
     }
 
     private void OnShuttleCollision(ShuttleCollisionEvent args)

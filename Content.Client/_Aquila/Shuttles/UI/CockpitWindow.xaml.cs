@@ -255,6 +255,7 @@ public sealed partial class CockpitWindow : FancyWindow, IComputerWindow<Shuttle
                 Margin = new Thickness(0f, 3f),
             };
 
+            button.Label.VAlign = Label.VAlignMode.Center;
             button.OnPressed += _ => RequestBeaconFTL?.Invoke(beacon.Entity, Angle.Zero);
             Destinations.AddChild(button);
         }
@@ -445,6 +446,7 @@ public sealed partial class CockpitWindow : FancyWindow, IComputerWindow<Shuttle
             Margin = new Thickness(0f, 3f),
         };
 
+        button.Label.VAlign = Label.VAlignMode.Center;
         return button;
     }
 

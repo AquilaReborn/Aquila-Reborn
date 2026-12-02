@@ -1,5 +1,3 @@
-using Robust.Shared.Map;
-
 namespace Content.Server._Aquila.Shuttles.AutoDocking.Components;
 
 /// <summary>
@@ -33,15 +31,7 @@ public sealed partial class ShuttleAutoDockingComponent : Component
     /// </summary>
     public EntityUid? Pilot;
     /// <summary>
-    /// Точка, в которую должен встать шаттл, в мировых координатах.
+    /// Время, до которого автоподводка продолжает пробовать стыковку после прибытия автопилота.
     /// </summary>
-    public MapCoordinates TargetPosition;
-    /// <summary>
-    /// Итоговый угол шаттла в мировых координатах.
-    /// </summary>
-    public Angle TargetRotation;
-    /// <summary>
-    /// Время, после которого подводка прекращается, если не завершилась.
-    /// </summary>
-    public TimeSpan ExpiresAt;
+    public TimeSpan RetryUntil;
 }
