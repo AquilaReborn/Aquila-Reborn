@@ -9,7 +9,7 @@
   components:
   - type: HereticRitualRune
   - type: Sprite
-    drawdepth: WallMountedItems
+    drawdepth: FloorEffects # Aquila Change
     sprite: _Aquila/Heretic/ritual_rune.rsi # Aquila Change
     layers:
     - state: overlay # Required so that you don't miss the rune when clicking on it
@@ -57,7 +57,7 @@
     mode: SnapgridCenter
   components:
   - type: Sprite
-    drawdepth: WallMountedItems
+    drawdepth: FloorEffects # Aquila Change
     sprite: _Aquila/Heretic/ritual_rune.rsi # Aquila Change
     state: icon_drawanim
 
@@ -83,6 +83,6 @@
   - type: TimedDespawn
     lifetime: 1
   - type: Sprite
-    drawdepth: WallMountedItems
+    drawdepth: FloorEffects # Aquila Change
     sprite: _Aquila/Heretic/ritual_rune.rsi # Aquila Change
     state: icon_ritualanim
