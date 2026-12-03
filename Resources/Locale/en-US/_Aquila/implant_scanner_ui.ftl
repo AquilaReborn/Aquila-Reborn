@@ -1,0 +1,10 @@
+implant-scanner-ui-title = Implant scanner
+implant-scanner-ui-scan-quick = Quick scan
+implant-scanner-ui-scan-deep = Deep scan
+implant-scanner-ui-idle = Idle
+implant-scanner-ui-scanning-quick = Quick scan...
+implant-scanner-ui-scanning-deep = Deep scan...
+implant-scanner-ui-target = Target: {$target}
+implant-scanner-ui-no-target = No target selected
+implant-scanner-ui-results = Results
+implant-scanner-ui-no-results = No results yet.

@@ -45,7 +45,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
 
     private void OnMediaPlayed(EntityUid uid, StationRadioReceiverComponent comp, StationRadioMediaPlayedEvent args)
     {
-        var audio = _audio.PlayPredicted(args.MediaPlayed, uid, uid, comp.DefaultParams);
+        var audio = _audio.PlayPredicted(args.MediaPlayed, uid, uid, comp.DefaultParams.WithLoop(true)); // Aquila Change
         if (audio != null && _power.IsPowered(uid) && comp.Active)
             comp.SoundEntity = audio.Value.Entity;
         else if (audio != null && !_power.IsPowered(uid) || !comp.Active && audio != null)

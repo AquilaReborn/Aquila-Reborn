@@ -1,4 +1,3 @@
-using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared._Aquila.Heretic.Moon.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
@@ -29,7 +28,7 @@ public sealed partial class MoonAmuletComponent : Component
     /// Сколько раз этот амулет может обратить жертву за всё время.
     /// </summary>
     [DataField]
-    public int MaxConversions = 2;
+    public int MaxConversions = 4;
 
     /// <summary>
     /// Сколько раз этот амулет уже обратил жертву.
@@ -42,41 +41,6 @@ public sealed partial class MoonAmuletComponent : Component
     /// </summary>
     [DataField]
     public EntProtoId LunaticAmulet = DefaultLunaticAmulet;
-
-    /// <summary>
-    /// Сколько урона мозгу получает жертва при использовании.
-    /// Устаревшее поле, сохранено только для загрузки старых карт.
-    /// </summary>
-    [DataField]
-    public FixedPoint2 Damage = 20;
-
-    /// <summary>
-    /// Дополнительный урон мозгу, если жертва уже безумна.
-    /// Устаревшее поле, сохранено только для загрузки старых карт.
-    /// </summary>
-    [DataField]
-    public FixedPoint2 InsaneDamage = 25;
-
-    /// <summary>
-    /// Порог урона мозгу, после которого жертва впадает в буйство.
-    /// Устаревшее поле, сохранено только для загрузки старых карт.
-    /// </summary>
-    [DataField]
-    public float InsaneThreshold = 50f;
-
-    /// <summary>
-    /// Длительность галлюцинаций у жертвы.
-    /// Устаревшее поле, сохранено только для загрузки старых карт.
-    /// </summary>
-    [DataField]
-    public TimeSpan HallucinationDuration = TimeSpan.FromSeconds(10);
-
-    /// <summary>
-    /// Длительность оглушения безумной жертвы.
-    /// Устаревшее поле, сохранено только для загрузки старых карт.
-    /// </summary>
-    [DataField]
-    public TimeSpan StunDuration = TimeSpan.FromSeconds(2);
 
     /// <summary>
     /// Интервал между применениями амулета.
@@ -97,36 +61,8 @@ public sealed partial class MoonAmuletComponent : Component
     public TimeSpan NextUse;
 
     /// <summary>
-    /// Носитель амулета, пока он надет. Нужен для снятия эффектов при удалении амулета.
-    /// Устаревшее поле, сохранено только для загрузки старых карт.
-    /// </summary>
-    [DataField]
-    public EntityUid? Wearer;
-
-    /// <summary>
     /// Прототип визуального эффекта на жертве.
     /// </summary>
     [DataField]
     public EntProtoId Effect = "EffectMoonAmuletPulse";
-
-    /// <summary>
-    /// Во сколько раз ускоряется восстановление мозга носителя, пока амулет надет.
-    /// Устаревшее поле, сохранено только для загрузки старых карт.
-    /// </summary>
-    [DataField]
-    public float BrainHealMultiplier = 2f;
-
-    /// <summary>
-    /// Во сколько раз урон мозгу, проводящийся через лунный клинок, превышает урон клинка.
-    /// Устаревшее поле, сохранено только для загрузки старых карт.
-    /// </summary>
-    [DataField]
-    public float ChannelBrainMultiplier = 1f;
-
-    /// <summary>
-    /// Длительность галлюцинаций, которые клинок накладывает через амулет.
-    /// Устаревшее поле, сохранено только для загрузки старых карт.
-    /// </summary>
-    [DataField]
-    public TimeSpan ChannelInsanityDuration = TimeSpan.FromSeconds(5);
 }

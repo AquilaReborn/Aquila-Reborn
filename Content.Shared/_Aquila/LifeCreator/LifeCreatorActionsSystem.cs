@@ -30,7 +30,7 @@ public sealed class LifeCreatorActionsSystem : EntitySystem
         _actions.AddAction(uid, ref component.HealTargetActionEntity, HealTargetActionId);
     }
 
-    private void OnShutdown(EntityUid uid, LifeCreatorComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, LifeCreatorComponent component, ref ComponentShutdown args)
     {
         _actions.RemoveAction(uid, component.BarrierActionEntity);
         _actions.RemoveAction(uid, component.VivifyActionEntity);

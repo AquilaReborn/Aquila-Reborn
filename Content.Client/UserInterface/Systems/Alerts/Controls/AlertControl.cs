@@ -61,13 +61,21 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
             Alert = alert;
 
             HorizontalAlignment = HAlignment.Left;
+            // Aquila Change start
+            MinSize = new Vector2(64, 64);
+            SetSize = new Vector2(64, 64);
+            // Aquila Change end
             _severity = severity;
             _icon = new SpriteView
             {
                 Scale = new Vector2(2, 2),
                 MaxSize = new Vector2(64, 64),
                 Stretch = SpriteView.StretchMode.None,
-                HorizontalAlignment = HAlignment.Left
+                // Aquila Change start
+                HorizontalAlignment = HAlignment.Center,
+                VerticalAlignment = VAlignment.Center,
+                SetSize = new Vector2(64, 64)
+                // Aquila Change end
             };
 
             SetupIcon();

@@ -123,9 +123,9 @@ public abstract partial class SharedTurnstileSystem : EntitySystem
         var rotateAngle = rot.ToWorldVec().ToAngle();
 
         var diff = Math.Abs(approachAngle - rotateAngle);
-        diff %= MathF.PI * 2f; // Aquila Change
+        diff %= Math.Tau;
         if (diff > Math.PI)
-            diff = MathF.PI * 2f - diff; // Aquila Change
+            diff = Math.Tau - diff;
 
         return diff < Math.PI / 4;
     }

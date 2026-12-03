@@ -30,6 +30,7 @@ namespace Content.Server.Entry
             "ItemSlotRenderer", // WWDP EDIT
             "DirectionalArrowIndicator", // Aquila Change
             "SuitBreathing", // CorvaxGoob
+            "CopySpriteAppearance", // CorvaxGoob
         };
     }
 }

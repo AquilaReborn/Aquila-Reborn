@@ -1,0 +1,32 @@
+<ui:FancyWindow xmlns="https://spacestation14.io"
+                xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
+                Title="{Loc 'implant-scanner-ui-title'}"
+                MinSize="380 360"
+                SetSize="420 500">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True"
+                  Margin="8" SeparationOverride="6">
+        <PanelContainer StyleClasses="PanelDark">
+            <BoxContainer Orientation="Vertical" Margin="10 8" SeparationOverride="2">
+                <Label Name="TargetLabel" StyleClasses="LabelHeading" ClipText="True" />
+                <Label Name="StatusLabel" StyleClasses="LabelSubText" ClipText="True" />
+            </BoxContainer>
+        </PanelContainer>
+
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <Button Name="QuickScanButton" Text="{Loc 'implant-scanner-ui-scan-quick'}"
+                    HorizontalExpand="True" SetHeight="32" />
+            <Button Name="DeepScanButton" Text="{Loc 'implant-scanner-ui-scan-deep'}"
+                    HorizontalExpand="True" SetHeight="32" />
+        </BoxContainer>
+
+        <Label Text="{Loc 'implant-scanner-ui-results'}" StyleClasses="LabelKeyText"
+               Margin="2 4 0 0" />
+
+        <PanelContainer StyleClasses="PanelDark" HorizontalExpand="True" VerticalExpand="True">
+            <ScrollContainer VerticalExpand="True" HScrollEnabled="False"
+                             ReserveScrollbarSpace="True" Margin="6">
+                <BoxContainer Name="ResultsContainer" Orientation="Vertical" SeparationOverride="4" />
+            </ScrollContainer>
+        </PanelContainer>
+    </BoxContainer>
+</ui:FancyWindow>

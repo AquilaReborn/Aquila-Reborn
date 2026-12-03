@@ -3,7 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.Alert;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Body;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -509,7 +509,7 @@ public sealed partial class MobThresholdSystem : EntitySystem
         UpdateAllEffects((target, thresholds, mobState, damageable), mobState.CurrentState);
     }
 
-    private void MobThresholdShutdown(EntityUid target, MobThresholdsComponent component, ComponentShutdown args)
+    private void MobThresholdShutdown(EntityUid target, MobThresholdsComponent component, ref ComponentShutdown args)
     {
         ClearPreCriticalAquila(target); // Aquila Change
         if (component.TriggersAlerts)

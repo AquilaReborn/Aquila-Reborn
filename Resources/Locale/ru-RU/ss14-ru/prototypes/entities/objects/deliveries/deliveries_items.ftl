@@ -22,3 +22,6 @@ ent-MailEvilLizardSpam = НЕ ОТКРЫВАЙ ЭТО ПИСЬМО
     .desc = Ты проклят!
 ent-MailParentsNeedMoneySpam = Помоги маме и папе!
     .desc = Родители нуждаются в финансовой поддержке.
+
+ent-MailSpamLetter = спам-письмо
+    .desc = Даже в космосе нет спасения от нежелательной почты.

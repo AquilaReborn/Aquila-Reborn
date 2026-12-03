@@ -74,12 +74,12 @@ public sealed partial class CockpitWindow
                 .Prop(StylePropertyModulateSelf, Color.White),
             Element<PanelContainer>().Class("WindowHeadingBackground")
                 .Prop(PanelContainer.StylePropertyPanel, panel),
-            Element<PanelContainer>().Class(StyleNano.ClassLowDivider)
+            Element<PanelContainer>().Class(StyleClass.LowDivider)
                 .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(BorderColor)),
             Element<Label>().Font(pixelFont),
             Element<Label>().Class("FancyWindowTitle").Font(titleFont),
-            Element<Label>().Class(StyleNano.StyleClassConsoleHeading).Font(titleFont),
-            Element<Label>().Class(StyleNano.StyleClassConsoleText).Font(pixelFont),
+            Element<Label>().Class(StyleClass.LabelMonospaceHeading).Font(titleFont),
+            Element<Label>().Class(StyleClass.LabelMonospaceText).Font(pixelFont),
             Element<Label>().Class(StyleClass.LabelSubText).Font(pixelFont),
             Element<Label>().Prop(Label.StylePropertyFontColor, TextColor),
             Element<Label>().Class("FancyWindowTitle").Prop(Label.StylePropertyFontColor, TextColor),

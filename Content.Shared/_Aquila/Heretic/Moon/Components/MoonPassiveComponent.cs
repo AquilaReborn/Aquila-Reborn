@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Aquila.Heretic.Moon.Systems;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 

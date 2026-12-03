@@ -17,7 +17,7 @@ using Content.Shared.Hands.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Points;
 
 namespace Content.Server.Aquila.Clone;
@@ -59,7 +59,7 @@ public sealed class CloneSummonSystem : EntitySystem
         _actions.AddAction(uid, ref comp.ActionEntity, comp.Action);
     }
 
-    private void OnSummonerActionShutdown(EntityUid uid, CloneSummonerActionComponent comp, ComponentShutdown args)
+    private void OnSummonerActionShutdown(EntityUid uid, CloneSummonerActionComponent comp, ref ComponentShutdown args)
     {
         _actions.RemoveAction(uid, comp.ActionEntity);
     }
@@ -336,7 +336,7 @@ public sealed class CloneSummonSystem : EntitySystem
         RemComp<CloneSummonerComponent>(summoner);
     }
 
-    private void OnCloneComponentShutdown(EntityUid uid, CloneSummonComponent comp, ComponentShutdown args)
+    private void OnCloneComponentShutdown(EntityUid uid, CloneSummonComponent comp, ref ComponentShutdown args)
     {
         if (comp.Despawning)
             return;

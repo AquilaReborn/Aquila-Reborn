@@ -74,7 +74,7 @@ public sealed class SwitchingParasiteSystem : EntitySystem
         RemComp<GhostTakeoverAvailableComponent>(uid);
     }
 
-    private void OnParasiteShutdown(EntityUid uid, SwitchingParasiteComponent comp, ComponentShutdown args)
+    private void OnParasiteShutdown(EntityUid uid, SwitchingParasiteComponent comp, ref ComponentShutdown args)
     {
         if (comp.SwitchActionEntity is { } action) _actions.RemoveAction((action, null));
         if (!TryComp<SwitchingComponent>(uid, out var sw)) return;

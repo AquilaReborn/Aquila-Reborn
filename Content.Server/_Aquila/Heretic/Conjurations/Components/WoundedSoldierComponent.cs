@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Server._Aquila.Heretic.Conjurations.Systems;
 
 namespace Content.Server._Aquila.Heretic.Conjurations.Components;

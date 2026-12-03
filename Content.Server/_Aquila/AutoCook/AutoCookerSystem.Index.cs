@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Server.Nutrition.Components;
 using Content.Shared._Aquila.AutoCook;
 using Content.Shared.Body.Prototypes;

@@ -1,5 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Aquila.PreCritical;
 using Content.Shared.Alert;
 using Content.Shared.Damage.Components;

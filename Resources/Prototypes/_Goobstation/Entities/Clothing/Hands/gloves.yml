@@ -345,7 +345,7 @@
       collection: Punch
     animation: WeaponArcFist
     mustBeEquippedToUse: true
-    canWideSwing: false
+    # canWideSwing: false // Aquila change
   - type: Tag
     tags:
     - WhitelistChameleon

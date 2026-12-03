@@ -1,0 +1,22 @@
+- type: implantConcealment
+  id: StandardImplantConcealment
+  concealed:
+  - StorageImplant
+  - FreedomImplant
+  - UplinkImplant
+  - EmpImplant
+  - ScramImplant
+  - DnaScramblerImplant
+  - ChameleonControllerImplant
+  - VoiceMaskImplant
+  - MicroBombImplant
+  - MacroBombImplant
+  - DeathAcidifierImplant
+  - FakeMindShieldImplant
+  - MindcontrolImplant
+  - SmokeImplant
+  - KravMagaImplant
+  - BinaryImplant
+  - CyberHackImplant
+  - OrganHeartSandevistan
+  - OrganHeartStatvekaSandevistan

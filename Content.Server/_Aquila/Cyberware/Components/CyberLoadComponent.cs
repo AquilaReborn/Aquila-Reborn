@@ -17,6 +17,21 @@ public sealed partial class CyberLoadComponent : Component
     private static readonly ProtoId<DamageTypePrototype> ShockDamage = "Shock";
 
     /// <summary>
+    /// С какого риска организм начинает подавать первые тревожные сигналы.
+    /// </summary>
+    public const float DefaultWarningLevel = 60f;
+
+    /// <summary>
+    /// Риск, с которого сканер показывает высокий уровень нагрузки.
+    /// </summary>
+    public const float DefaultThreshold = 100f;
+
+    /// <summary>
+    /// Риск, при котором состояние считается критическим.
+    /// </summary>
+    public const float DefaultCriticalLevel = 150f;
+
+    /// <summary>
     /// Постоянная нагрузка, сумма нагрузок всех установленных имплантов.
     /// </summary>
     [DataField]
@@ -74,20 +89,20 @@ public sealed partial class CyberLoadComponent : Component
     /// С какого риска организм начинает подавать первые тревожные сигналы.
     /// </summary>
     [DataField]
-    public float WarningLevel = 60f;
+    public float WarningLevel = DefaultWarningLevel;
 
     /// <summary>
     /// Риск, с которого курс лечения киберпсихоза перестаёт идти, а сканер показывает высокий уровень нагрузки.
     /// Сами стадии начинаются со своего <c>minRisk</c> в прототипе стадии.
     /// </summary>
     [DataField]
-    public float Threshold = 100f;
+    public float Threshold = DefaultThreshold;
 
     /// <summary>
     /// Риск, при котором состояние считается критическим.
     /// </summary>
     [DataField]
-    public float CriticalLevel = 150f;
+    public float CriticalLevel = DefaultCriticalLevel;
 
     /// <summary>
     /// Когда в следующий раз снижать напряжение.

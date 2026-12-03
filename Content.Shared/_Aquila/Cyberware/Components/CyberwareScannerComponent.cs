@@ -1,3 +1,4 @@
+using Content.Shared._Aquila.Cyberware.Prototypes;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Aquila.Cyberware.Components;
@@ -28,15 +29,8 @@ public sealed partial class CyberwareScannerComponent : Component
     public TimeSpan DeepScanCooldown = TimeSpan.FromMinutes(1);
 
     /// <summary>
-    /// Импланты, которые быстрый скан не опознаёт.
-    /// Наследники этих прототипов тоже считаются неопознаваемыми.
+    /// Набор имплантов, которые быстрый скан не опознаёт.
     /// </summary>
     [DataField]
-    public List<EntProtoId> Concealed = new();
-
-    /// <summary>
-    /// Считаются ли клинки богомола скрытыми. Скрытые клинки опознаёт только глубокий скан.
-    /// </summary>
-    [DataField]
-    public bool ConcealMantisBlades = true;
+    public ProtoId<ImplantConcealmentPrototype> Concealment = "StandardImplantConcealment";
 }

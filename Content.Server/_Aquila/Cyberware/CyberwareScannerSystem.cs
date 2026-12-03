@@ -30,7 +30,7 @@ public sealed class CyberwareScannerSystem : EntitySystem
     private static readonly LocId CyberwareScannerDeepStarted = "cyberware-scanner-deep-started";
     private static readonly LocId MantisBladeName = "cyberware-scanner-mantis-blade";
 
-    private static readonly LocId LevelNone = "cyberware-scanner-level-none";
+    public static readonly LocId LevelNone = "cyberware-scanner-level-none";
     private static readonly LocId LevelLow = "cyberware-scanner-level-low";
     private static readonly LocId LevelElevated = "cyberware-scanner-level-elevated";
     private static readonly LocId LevelHigh = "cyberware-scanner-level-high";
@@ -124,13 +124,61 @@ public sealed class CyberwareScannerSystem : EntitySystem
 
         args.Handled = true;
 
+        _proto.TryIndex(ent.Comp.Concealment, out var concealment);
+
+        var state = BuildScanState(
+            target,
+            args.User,
+            args.Deep,
+            concealment?.Concealed,
+            concealment?.ConcealMantisBlades ?? false,
+            ent.Comp.DeepScanCooldown);
+
+        _ui.SetUiState(ent.Owner, CyberwareScannerUiKey.Key, state);
+        _ui.OpenUi(ent.Owner, CyberwareScannerUiKey.Key, args.User);
+    }
+
+    /// <summary>
+    /// Собирает результат сканирования цели для окна сканера.
+    /// Имплант-скрыватель заставляет сканер показать чистое тело, как будто имплантов нет.
+    /// </summary>
+    /// <param name="target">Кого сканируют.</param>
+    /// <param name="user">Кто сканирует.</param>
+    /// <param name="deep">Было ли сканирование глубоким.</param>
+    /// <param name="concealed">Импланты, которые быстрый скан не опознаёт; null означает, что скрытых нет.</param>
+    /// <param name="concealMantisBlades">Считаются ли клинки богомола скрытыми.</param>
+    /// <param name="deepScanCooldown">Через сколько цель снова можно глубоко сканировать; null не назначает кулдаун.</param>
+    public CyberwareScannerUiState BuildScanState(
+        EntityUid target,
+        EntityUid user,
+        bool deep,
+        List<EntProtoId>? concealed = null,
+        bool concealMantisBlades = false,
+        TimeSpan? deepScanCooldown = null)
+    {
+        var targetName = Identity.Name(target, EntityManager, user);
+
         if (!_cyberLoad.TryGetLoad(target, out var load))
-            return;
+        {
+            return new CyberwareScannerUiState(
+                targetName,
+                deep,
+                0,
+                0f,
+                CyberLoadComponent.DefaultCriticalLevel,
+                CyberLoadComponent.DefaultWarningLevel,
+                CyberLoadComponent.DefaultThreshold,
+                LevelNone,
+                false,
+                new List<string>(),
+                null,
+                null);
+        }
 
         if (HasConcealmentImplants(target))
         {
-            var cleanState = new CyberwareScannerUiState(
-                Identity.Name(target, EntityManager, args.User),
+            return new CyberwareScannerUiState(
+                targetName,
                 false,
                 0,
                 0f,
@@ -142,17 +190,13 @@ public sealed class CyberwareScannerSystem : EntitySystem
                 new List<string>(),
                 null,
                 null);
-
-            _ui.SetUiState(ent.Owner, CyberwareScannerUiKey.Key, cleanState);
-            _ui.OpenUi(ent.Owner, CyberwareScannerUiKey.Key, args.User);
-            return;
         }
 
         var names = new List<string>();
-        var identified = GetIdentified(ent, target, args.Deep);
-        CollectImplants(ent, target, args.Deep, ref identified, names);
-        CollectHiddenOrgans(ent, target, args.Deep, ref identified, names);
-        CollectArmBlades(ent, target, args.Deep, ref identified, names);
+        var identified = GetIdentified(target, deep, deepScanCooldown);
+        CollectImplants(target, deep, concealed, ref identified, names);
+        CollectHiddenOrgans(target, deep, concealed, ref identified, names);
+        CollectArmBlades(target, deep, concealMantisBlades, ref identified, names);
 
         LocId? stageName = null;
         float? cureProgress = null;
@@ -165,9 +209,9 @@ public sealed class CyberwareScannerSystem : EntitySystem
                 cureProgress = Math.Clamp((float) (psychosis.CureProgress / psychosis.CureTime), 0f, 1f);
         }
 
-        var state = new CyberwareScannerUiState(
-            Identity.Name(target, EntityManager, args.User),
-            args.Deep,
+        return new CyberwareScannerUiState(
+            targetName,
+            deep,
             load.ImplantCount,
             _cyberLoad.GetRisk((target, load)),
             load.CriticalLevel,
@@ -178,9 +222,6 @@ public sealed class CyberwareScannerSystem : EntitySystem
             names,
             stageName,
             cureProgress);
-
-        _ui.SetUiState(ent.Owner, CyberwareScannerUiKey.Key, state);
-        _ui.OpenUi(ent.Owner, CyberwareScannerUiKey.Key, args.User);
     }
 
     private bool HasConcealmentImplants(EntityUid target)
@@ -197,17 +238,19 @@ public sealed class CyberwareScannerSystem : EntitySystem
         return false;
     }
 
-    private ImplantsIdentifiedComponent? GetIdentified(Entity<CyberwareScannerComponent> scanner, EntityUid target, bool deep)
+    private ImplantsIdentifiedComponent? GetIdentified(EntityUid target, bool deep, TimeSpan? deepScanCooldown)
     {
         if (!deep)
             return CompOrNull<ImplantsIdentifiedComponent>(target);
 
         var identified = EnsureComp<ImplantsIdentifiedComponent>(target);
-        identified.NextDeepScan = _timing.CurTime + scanner.Comp.DeepScanCooldown;
+        if (deepScanCooldown is { } cooldown)
+            identified.NextDeepScan = _timing.CurTime + cooldown;
+
         return identified;
     }
 
-    private void CollectImplants(Entity<CyberwareScannerComponent> scanner, EntityUid target, bool deep, ref ImplantsIdentifiedComponent? identified, List<string> names)
+    private void CollectImplants(EntityUid target, bool deep, List<EntProtoId>? concealed, ref ImplantsIdentifiedComponent? identified, List<string> names)
     {
         if (!_container.TryGetContainer(target, ImplanterComponent.ImplantSlotId, out var implants))
             return;
@@ -217,29 +260,29 @@ public sealed class CyberwareScannerSystem : EntitySystem
             if (!HasComp<SubdermalImplantComponent>(implant))
                 continue;
 
-            if (!IdentifyImplant(target, implant, IsConcealed(scanner.Comp, implant), deep, ref identified))
+            if (!IdentifyImplant(target, implant, IsConcealed(concealed, implant), deep, ref identified))
                 continue;
 
             names.Add(Name(implant));
         }
     }
 
-    private void CollectHiddenOrgans(Entity<CyberwareScannerComponent> scanner, EntityUid target, bool deep, ref ImplantsIdentifiedComponent? identified, List<string> names)
+    private void CollectHiddenOrgans(EntityUid target, bool deep, List<EntProtoId>? concealed, ref ImplantsIdentifiedComponent? identified, List<string> names)
     {
         foreach (var (organ, _, _) in _body.GetBodyOrganEntityComps<IdentificationRequiredComponent>(target))
         {
-            if (!IdentifyImplant(target, organ, IsConcealed(scanner.Comp, organ), deep, ref identified))
+            if (!IdentifyImplant(target, organ, IsConcealed(concealed, organ), deep, ref identified))
                 continue;
 
             names.Add(Name(organ));
         }
     }
 
-    private void CollectArmBlades(Entity<CyberwareScannerComponent> scanner, EntityUid target, bool deep, ref ImplantsIdentifiedComponent? identified, List<string> names)
+    private void CollectArmBlades(EntityUid target, bool deep, bool concealMantisBlades, ref ImplantsIdentifiedComponent? identified, List<string> names)
     {
         foreach (var (arm, _, _) in _body.GetBodyChildrenOfTypeWithComponent<MantisBladeArmComponent>(target, BodyPartType.Arm))
         {
-            if (!IdentifyImplant(target, arm, scanner.Comp.ConcealMantisBlades, deep, ref identified))
+            if (!IdentifyImplant(target, arm, concealMantisBlades, deep, ref identified))
                 continue;
 
             names.Add(Loc.GetString(MantisBladeName, ("arm", Name(arm))));
@@ -260,14 +303,14 @@ public sealed class CyberwareScannerSystem : EntitySystem
         return true;
     }
 
-    private bool IsConcealed(CyberwareScannerComponent scanner, EntityUid implant)
+    private bool IsConcealed(List<EntProtoId>? concealed, EntityUid implant)
     {
-        if (MetaData(implant).EntityPrototype is not { } proto)
+        if (concealed == null || MetaData(implant).EntityPrototype is not { } proto)
             return false;
 
         foreach (var (parent, _) in _proto.EnumerateAllParents<EntityPrototype>(proto.ID, true))
         {
-            if (scanner.Concealed.Contains(parent))
+            if (concealed.Contains(parent))
                 return true;
         }
 

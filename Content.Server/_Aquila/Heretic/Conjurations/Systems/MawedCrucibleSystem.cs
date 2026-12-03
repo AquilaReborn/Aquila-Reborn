@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Server._Aquila.Heretic.Conjurations.Components;
 using Content.Server.Heretic.Components;
 using Content.Shared._Aquila.Heretic.Conjurations;

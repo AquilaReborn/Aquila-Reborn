@@ -62,6 +62,7 @@
     modifiers:
       coefficients:
         Holy: 1.25
+  - type: ThermalVision
   - type: MoonAmulet
 
 - type: entity
@@ -81,6 +82,7 @@
     modifiers:
       coefficients:
         Holy: 1.25
+  - type: ThermalVision
   - type: Unremoveable
 
 - type: entity

@@ -117,7 +117,7 @@ public abstract partial class SharedStunSystem : EntitySystem
     private void OnStunShutdown(Entity<StunnedComponent> ent, ref ComponentShutdown args)
     {
         // This exists so the client can end their funny animation if they're playing one.
-        Blocker.UpdateCanMove(ent.Owner); // Aquila Change
+        Blocker.UpdateCanMove(ent);
         Appearance.RemoveData(ent, StunVisuals.SeeingStars);
     }
 

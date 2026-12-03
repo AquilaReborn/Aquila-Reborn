@@ -203,7 +203,7 @@ public sealed class TimeStopSystem : EntitySystem
         _actions.AddAction(uid, ref component.ActionEntity, component.ActionId);
     }
 
-    private void OnShutdown(EntityUid uid, TimeStopComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, TimeStopComponent component, ref ComponentShutdown args)
     {
         _actions.RemoveAction(uid, component.ActionEntity);
     }

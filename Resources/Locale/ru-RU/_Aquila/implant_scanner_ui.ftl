@@ -1,0 +1,10 @@
+implant-scanner-ui-title = Сканер имплантов
+implant-scanner-ui-scan-quick = Быстрый скан
+implant-scanner-ui-scan-deep = Глубокий скан
+implant-scanner-ui-idle = Ожидание
+implant-scanner-ui-scanning-quick = Быстрый скан...
+implant-scanner-ui-scanning-deep = Глубокий скан...
+implant-scanner-ui-target = Цель: {$target}
+implant-scanner-ui-no-target = Цель не выбрана
+implant-scanner-ui-results = Результаты
+implant-scanner-ui-no-results = Результатов пока нет.

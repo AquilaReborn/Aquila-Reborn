@@ -35,7 +35,7 @@ public sealed class WOUParasiteModeSystem : EntitySystem
         ApplyMode(uid, comp, playEffects: false);
     }
 
-    private void OnModeShutdown(EntityUid uid, WOUParasiteModeComponent comp, ComponentShutdown args)
+    private void OnModeShutdown(EntityUid uid, WOUParasiteModeComponent comp, ref ComponentShutdown args)
     {
         if (comp.BeeSphereActionEntity is { } beeAct) _actions.RemoveAction(uid, beeAct);
         if (comp.DoubleReflectActionEntity is { } drAct) _actions.RemoveAction(uid, drAct);

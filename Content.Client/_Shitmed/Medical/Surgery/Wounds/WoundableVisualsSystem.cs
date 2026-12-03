@@ -7,7 +7,7 @@ using Content.Shared._Shitmed.Medical.Surgery.Wounds;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Robust.Client.GameObjects;
 using Robust.Shared.Random;
@@ -18,7 +18,7 @@ namespace Content.Client._Shitmed.Medical.Surgery.Wounds;
 /// <summary>
 /// Handles visual representation of wounds and damage on body parts
 /// </summary>
-public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsComponent>
+public sealed partial class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsComponent> // Aquila Change
 {
     #region Dependencies
     [Dependency] private readonly SharedBodySystem _body = default!;
@@ -41,6 +41,7 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
         SubscribeLocalEvent<WoundableVisualsComponent, BodyPartRemovedEvent>(OnWoundableRemoved);
         SubscribeLocalEvent<WoundableVisualsComponent, BodyPartAddedEvent>(OnWoundableConnected);
         SubscribeLocalEvent<WoundableVisualsComponent, WoundableIntegrityChangedEvent>(OnWoundableIntegrityChanged);
+        SubscribeLocalEvent<BleedInflicterComponent, AfterAutoHandleStateEvent>(OnBleedAfterAutoHandleState); // Aquila Change
     }
 
     private void InitializeEntity(Entity<WoundableVisualsComponent> ent, ref ComponentInit args)
