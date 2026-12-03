@@ -147,6 +147,9 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
                     if (!TryComp<BleedInflicterComponent>(wound, out var bleeds))
                         continue;
 
+                    if (!bleeds.IsBleeding) // Aquila Change
+                        continue;
+
                     total += bleeds.BleedingAmount;
                     totalPartBleeds += bleeds.BleedingAmount; // Goobstation
                 }

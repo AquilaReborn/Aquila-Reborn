@@ -301,7 +301,7 @@ public sealed partial class WoundableVisualsSystem : VisualizerSystem<WoundableV
 
             foreach (var wound in group.GroupList.Select(GetEntity))
             {
-                if (TryComp<BleedInflicterComponent>(wound, out var bleeds))
+                if (TryComp<BleedInflicterComponent>(wound, out var bleeds) && bleeds.IsBleeding) // Aquila Change
                     total += bleeds.BleedingAmount;
             }
         }
