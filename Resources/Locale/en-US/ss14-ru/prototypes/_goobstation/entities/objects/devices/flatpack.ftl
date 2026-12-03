@@ -44,3 +44,6 @@ ent-DiseaseDiagnoserFlatPack = disease diagnoser flat pack
     .desc = A flatpack used for constructing a disease diagnoser.
 ent-VaccinatorFlatPack = vaccinator machine flat pack
     .desc = A flatpack used for constructing a vaccinator.
+
+ent-ShredderFlatpack = shredder flat pack
+    .desc = A flatpack used for constructing a shredder.

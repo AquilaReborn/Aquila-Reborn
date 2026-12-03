@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Aquila Change start: Butt organ removed from the build
+# CorvaxGoob delete butt
 # - type: entity
 #   id: Butt
 #   parent: BaseHumanOrgan
@@ -14,4 +14,3 @@
 #   - type: Organ
 #     slotId: butt
 #   - type: Butt
-# Aquila Change end

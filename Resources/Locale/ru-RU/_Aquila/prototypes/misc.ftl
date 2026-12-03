@@ -21,14 +21,6 @@ ent-ActionEatCorpse = Съесть труп
 
 ent-ActionCosmicFragmentation = Нулевая фрагментация
     .desc = Перенести ваше злокачественное усиление в цифровую систему, например консоль загрузки законов ИИ или киборга, повредив её. Это израсходует усиление.
-ent-ActionCosmicColossusSunder = Энтропийный раскол
-    .desc = Переместиться в выбранную точку и вызвать каскад взрывов злокачественной энергии.
-ent-ActionCosmicColossusIngress = Колоссальный проход
-    .desc = Использовать колоссальную силу, чтобы вскрыть дверь.
-ent-ActionCosmicColossusHibernate = Оболочка сна
-    .desc = Погрузить тело в сон на время, чтобы восстановить целостность. Нужна устойчивая поверхность.
-ent-ActionCosmicColossusEffigy = Призвать изваяние
-    .desc = Вытянуть изваяние энтропии в реальное пространство.
 ent-MindRoleCosmicColossus = Роль колосса
     .desc = { ent-BaseMindRoleAntag.desc }
 ent-ColossusSurviveObjective = УСТОЯТЬ

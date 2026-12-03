@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Aquila.AutoCook;
 using Content.Shared.Atmos;
 using Content.Shared.Chemistry.Components;

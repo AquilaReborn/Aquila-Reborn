@@ -22,7 +22,7 @@
             Asphyxiation: -1
             Bloodloss: -1
         conditions:
-        - !type:ReagentCondition # Aquila Change
+        - !type:ReagentCondition
           reagent: MinersSalve
           max: 21
         - !type:PressureThresholdCondition
@@ -54,7 +54,7 @@
             Poison: -1
             Radiation: -0.5
         conditions:
-        - !type:ReagentCondition # Aquila Change
+        - !type:ReagentCondition
           reagent: Luxurium
           max: 21
         - !type:PressureThresholdCondition

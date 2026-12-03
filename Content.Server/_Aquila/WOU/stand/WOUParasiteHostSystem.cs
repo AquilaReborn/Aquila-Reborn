@@ -37,7 +37,7 @@ public sealed class WOUParasiteHostSystem : EntitySystem
         _actions.AddAction(uid, ref comp.SlipSphereActionEntity, comp.SlipSphereAction);
     }
 
-    private void OnWOUHostShutdown(EntityUid uid, WOUParasiteHostComponent comp, ComponentShutdown args)
+    private void OnWOUHostShutdown(EntityUid uid, WOUParasiteHostComponent comp, ref ComponentShutdown args)
     {
         if (comp.BeeSphereActionEntity is { } a2) _actions.RemoveAction(uid, a2);
         if (comp.DoubleReflectActionEntity is { } a3) _actions.RemoveAction(uid, a3);

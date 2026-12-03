@@ -18,3 +18,6 @@ ent-AnomalyLocatorWideEmpty = { ent-AnomalyLocatorWide }
     .desc = { ent-AnomalyLocatorWide.desc }
 ent-WeaponGauntletGorilla = G.O.R.I.L.L.A. gauntlet
     .desc = A robust piece of research equipment. When powered with an anomaly core, a single blow can launch anomalous objects through the air.
+
+ent-AnomalyScannerAdmin = admin anomaly scanner
+    .desc = A hand-held scanner built to collect information on various anomalous objects. This one seems to have a few extra features.

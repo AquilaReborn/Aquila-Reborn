@@ -16,10 +16,10 @@ public sealed partial class ProximityAppearanceSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
 
     /// <summary>
-    /// Радиус в тайлах, в котором появление сущности рядом с игроком считается заметным, примерно экран.
+    /// Радиус в тайлах, в котором появление сущности рядом с игроком считается заметным: сдвиг реальности должен быть уже рядом, а не за краем экрана.
     /// Это зона самого рейзера, а не свойство эффекта, поэтому она задаётся здесь, а не в компоненте.
     /// </summary>
-    private const float AppearanceRadius = 15f;
+    private const float AppearanceRadius = 9f;
 
     /// <summary>
     /// Через сколько сущность снова проверяет, кто находится рядом: появление ловится входом в радиус,

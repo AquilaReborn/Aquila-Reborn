@@ -6,3 +6,5 @@ ent-FoodEgg = egg
     .desc = { ent-FoodEggBase.desc }
 ent-FoodEggBoiled = boiled egg
     .desc = A delicious hardboiled egg.
+
+ent-FoodEggAnnoyingDuck = annoying duck egg

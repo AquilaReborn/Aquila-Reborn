@@ -51,3 +51,10 @@ ent-ClothingHandsGlovesEnviroglovesGladiator = гладиаторские эко
     .desc = Скрывают эти вызывающе костлявые руки.
 ent-ClothingHandsGlovesEnviroglovesReporter = экоперчатки репортёра
     .desc = Скрывают эти вызывающе костлявые руки.
+
+ent-ClothingHandsGlovesEnviroglovesColorYellow = изолированные экоперчатки
+    .desc = Защищают носителя от удара током. Скрывают эти вызывающе костлявые руки.
+ent-ClothingHandsGlovesEnviroglovesSurgical = блюспейс-хирургические экоперчатки
+    .desc = Эти экспериментальные перчатки используют блюспейс-технологии и позволяют владельцу проводить операции прямо через одежду. Скрывают эти вызывающе костлявые руки.
+ent-ClothingHandsGlovesEnviroglovesKravMaga = экоперчатки Крав-мага
+    .desc = Эти перчатки обучают владельца приёмам Крав-мага с помощью наночипов, пока он их носит. Скрывают эти вызывающе костлявые руки.

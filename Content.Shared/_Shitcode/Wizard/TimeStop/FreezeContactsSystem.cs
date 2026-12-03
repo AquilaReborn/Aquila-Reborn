@@ -25,7 +25,7 @@ using Robust.Shared.Spawners;
 
 namespace Content.Shared._Goobstation.Wizard.TimeStop;
 
-public sealed partial class FreezeContactsSystem : EntitySystem // Aquila Change
+public sealed class FreezeContactsSystem : EntitySystem
 {
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
@@ -49,7 +49,7 @@ public sealed partial class FreezeContactsSystem : EntitySystem // Aquila Change
         SubscribeLocalEvent<FrozenComponent, ThrowAttemptEvent>(OnAttempt);
         SubscribeLocalEvent<FrozenComponent, InteractionAttemptEvent>(OnInteractAttempt);
         SubscribeLocalEvent<FrozenComponent, ComponentStartup>(MoveUpdate);
-        SubscribeLocalEvent<FrozenComponent, ComponentShutdown>(MoveUpdateShutdown); // Aquila Change
+        SubscribeLocalEvent<FrozenComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<FrozenComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<FrozenComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<FrozenComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
@@ -114,6 +114,11 @@ public sealed partial class FreezeContactsSystem : EntitySystem // Aquila Change
     private void MoveUpdate(EntityUid uid, FrozenComponent component, EntityEventArgs args)
     {
         _blocker.UpdateCanMove(uid);
+    }
+
+    private void OnShutdown(Entity<FrozenComponent> ent, ref ComponentShutdown args)
+    {
+        _blocker.UpdateCanMove(ent);
     }
 
     private void OnInteractAttempt(Entity<FrozenComponent> ent, ref InteractionAttemptEvent args)
