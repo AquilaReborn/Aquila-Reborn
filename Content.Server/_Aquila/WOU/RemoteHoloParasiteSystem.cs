@@ -51,7 +51,7 @@ public sealed class RemoteHoloParasiteSystem : EntitySystem
         _actions.AddAction(uid, ref comp.SwapActionEntity, comp.SwapAction);
     }
 
-    private void OnHostShutdown(EntityUid uid, RemoteHoloParasiteHostComponent comp, ComponentShutdown args)
+    private void OnHostShutdown(EntityUid uid, RemoteHoloParasiteHostComponent comp, ref ComponentShutdown args)
     {
         if (comp.SwapActionEntity is { } action)
             _actions.RemoveAction((action, null));

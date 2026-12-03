@@ -7,7 +7,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Popups;
 using Content.Server.Popups;
 using Content.Server.DoAfter;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
 
 namespace Content.Server.Aquila.LifeCreator;

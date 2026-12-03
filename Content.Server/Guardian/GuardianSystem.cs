@@ -70,7 +70,7 @@ namespace Content.Server.Guardian
             SubscribeLocalEvent<GuardianHostComponent, Content.Shared.Polymorph.PolymorphedEvent>(OnHostPolymorphed); // Goob
         }
 
-        private void OnGuardianShutdown(EntityUid uid, GuardianComponent component, ComponentShutdown args)
+        private void OnGuardianShutdown(EntityUid uid, GuardianComponent component, ref ComponentShutdown args)
         {
             if (!TerminatingOrDeleted(uid)) // Goobstation
                 RemCompDeferred<GuardianSharedComponent>(uid);
@@ -137,7 +137,7 @@ namespace Content.Server.Guardian
             AddOrdersAction(uid, component); // Aquila Change
         }
 
-        private void OnHostShutdown(EntityUid uid, GuardianHostComponent component, ComponentShutdown args)
+        private void OnHostShutdown(EntityUid uid, GuardianHostComponent component, ref ComponentShutdown args)
         {
             if (component.HostedGuardian is not {} guardian)
                 return;

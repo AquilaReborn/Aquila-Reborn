@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Aquila.CCVars;
 using Content.Shared.Hands;
 using Content.Shared.Hands.EntitySystems;

@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Server.Destructible;
 using Content.Shared._Aquila.ArmorPlate;
 using Content.Shared.Armor;

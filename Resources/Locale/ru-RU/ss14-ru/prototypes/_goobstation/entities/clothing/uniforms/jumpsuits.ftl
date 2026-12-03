@@ -73,3 +73,6 @@ ent-ClothingUniformJumpsuitVeteranSecurity = дышащий комбинезон
     .desc = Дышащая версия стандартного комбинезона Службы Безопасности, обычно выдаётся в те смены, когда не хватает атмосов.
 ent-ClothingUniformJumpsuitHawaiGreen = зелёная гавайская рубашка
     .desc = Зелёный цвет Центрального Командования™.
+
+ent-ClothingUniformJumpsuitHawaiFire = огненная гавайская рубашка
+    .desc = Сувенир из Флавор-тауна.

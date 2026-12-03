@@ -85,7 +85,7 @@ public sealed partial class ErasureTimeSystem : EntitySystem
         _actions.AddAction(uid, ref component.ActionEntity, component.ActionId);
     }
 
-    private void OnShutdown(EntityUid uid, ErasureTimeComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, ErasureTimeComponent component, ref ComponentShutdown args)
     {
         _actions.RemoveAction(uid, component.ActionEntity);
     }

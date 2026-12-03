@@ -2,6 +2,4 @@ guide-entry-cosmiccult = Космический Культ
 guide-entry-cosmiccult-monument = Монумент
 guide-entry-cosmiccult-influences = Влияния
 guide-entry-cosmiccult-deconversion = Очищение
-
-guide-entry-cosmiccolossus = Энтропийный колосс
-# Aquila Change
+guide-entry-cosmiccolossus = Энтропический Колосс

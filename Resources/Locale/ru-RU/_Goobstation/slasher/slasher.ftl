@@ -72,3 +72,6 @@ slasher-fear-music-muted = Вы заглушаете свою тему. Ваши
 slasher-fear-music-unmuted = Ваша тема снова звучит.
 alerts-slasher-fear-victim-name = Страх
 alerts-slasher-fear-victim-desc = Ужас, что терзает ваш разум, пока маньяк охотится на вас. Чем он выше, тем сильнее он замедляет и ранит вас. Скройтесь из виду, чтобы он угас.
+
+alerts-slasher-soul-bonus-name = Бонус душ
+alerts-slasher-soul-bonus-desc = Бонусы, которые вы получаете за сбор душ. Верхний ряд - дополнительный урон, нижний - дополнительная защита.

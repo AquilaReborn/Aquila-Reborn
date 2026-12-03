@@ -22,3 +22,6 @@ ent-MailEvilLizardSpam = DO NOT OPEN THIS MAIL
     .desc = You have been cursed!
 ent-MailParentsNeedMoneySpam = Help mom and dad!
     .desc = Parents in need of financial support.
+
+ent-MailSpamLetter = spam letter
+    .desc = Even space isn't safe from junk mail.

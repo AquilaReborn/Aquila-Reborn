@@ -51,3 +51,10 @@ ent-ClothingHandsGlovesEnviroglovesGladiator = gladiator envirogloves
     .desc = Covers up those scandalous boney hands.
 ent-ClothingHandsGlovesEnviroglovesReporter = reporter envirogloves
     .desc = Covers up those scandalous boney hands.
+
+ent-ClothingHandsGlovesEnviroglovesColorYellow = insulated envirogloves
+    .desc = These gloves will protect the wearer from electric shocks. Covers up those scandalous boney hands.
+ent-ClothingHandsGlovesEnviroglovesSurgical = bluespace surgical envirogloves
+    .desc = These experimental gloves utilize bluespace technology to allow their user to perform surgery through clothing. Covers up those scandalous boney hands.
+ent-ClothingHandsGlovesEnviroglovesKravMaga = Krav Maga envirogloves
+    .desc = These gloves can teach you to perform Krav Maga using nanochips for as long as you're wearing them. Covers up those scandalous boney hands.
