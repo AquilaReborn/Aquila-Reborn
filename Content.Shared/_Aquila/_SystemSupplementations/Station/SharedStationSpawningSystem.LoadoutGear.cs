@@ -16,7 +16,7 @@ public abstract partial class SharedStationSpawningSystem
             if (!Exists(item) || EntityManager.IsQueuedForDeletion(item))
                 continue;
 
-            if (_xformSystem.ContainsEntity(owner, item))
+            if (_xformSystem.ContainsEntity(owner, (item, Transform(item))))
                 continue;
 
             QueueDel(item);

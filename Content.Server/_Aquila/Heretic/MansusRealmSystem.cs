@@ -654,7 +654,7 @@ public sealed class MansusRealmSystem : EntitySystem
                 && TryComp<GhostComponent>(visiting, out var ghost))
             {
                 _transform.SetCoordinates(visiting, bodyCoords ?? _gameTicker.GetObserverSpawnPoint());
-                _ghost.SetCanReturnToBody((visiting, ghost), false);
+                _ghost.SetCanReturnToBody((visiting, ghost), true);
             }
 
             return;
@@ -673,7 +673,7 @@ public sealed class MansusRealmSystem : EntitySystem
             || !TryComp<GhostComponent>(spawned, out var spawnedGhost))
             return;
 
-        _ghost.SetCanReturnToBody((spawned, spawnedGhost), false);
+        _ghost.SetCanReturnToBody((spawned, spawnedGhost), true);
     }
 
     private void ReportToHeretic(MansusRealmComponent realm, bool survived, EntityUid victim)
