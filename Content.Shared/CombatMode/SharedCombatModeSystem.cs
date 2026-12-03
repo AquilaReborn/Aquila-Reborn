@@ -55,7 +55,8 @@ public abstract class SharedCombatModeSystem : EntitySystem
     {
         _actionsSystem.RemoveAction(uid, component.CombatToggleActionEntity);
 
-        SetMouseRotatorComponents(uid, false);
+        if (args.LifeStage < EntityLifeStage.Terminating) // Aquila Change
+            SetMouseRotatorComponents(uid, false); // Aquila Change
     }
 
     private void OnActionPerform(EntityUid uid, CombatModeComponent component, ToggleCombatActionEvent args)

@@ -23,7 +23,7 @@ using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components; // Shitm
 
 namespace Content.Server.Chat;
 
-public sealed class SuicideSystem : EntitySystem
+public sealed partial class SuicideSystem : EntitySystem // Aquila Change
 {
     [Dependency] private readonly EntityLookupSystem _entityLookupSystem = default!;
     [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
@@ -162,6 +162,9 @@ public sealed class SuicideSystem : EntitySystem
     {
         if (args.Handled
             || HasComp<XenomorphPreventSuicideComponent>(victim)) // Goob station - Xenomorphs
+            return;
+
+        if (TrySuicideByEnvironmentAquila(victim, ref args)) // Aquila Change
             return;
 
         var othersMessage = Loc.GetString("suicide-command-default-text-others", ("name", Identity.Entity(victim, EntityManager)));

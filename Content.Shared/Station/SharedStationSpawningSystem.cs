@@ -139,6 +139,7 @@ public abstract partial class SharedStationSpawningSystem : EntitySystem // Aqui
             return;
 
         var xform = _xformQuery.GetComponent(entity);
+        var spawnedLoadoutItems = new List<EntityUid>(); // Aquila Change
 
         if (InventorySystem.TryGetSlots(entity, out var slotDefinitions))
         {
@@ -148,6 +149,7 @@ public abstract partial class SharedStationSpawningSystem : EntitySystem // Aqui
                 if (!string.IsNullOrEmpty(equipmentStr))
                 {
                     var equipmentEntity = Spawn(equipmentStr, xform.Coordinates);
+                    spawnedLoadoutItems.Add(equipmentEntity); // Aquila Change
                     if (slot.Whitelist != null && !_whitelist.IsWhitelistPass(slot.Whitelist, equipmentEntity)) // Goob Change - Plasmamen
                     {
                         QueueDel(equipmentEntity);
@@ -165,6 +167,7 @@ public abstract partial class SharedStationSpawningSystem : EntitySystem // Aqui
             foreach (var prototype in inhand)
             {
                 var inhandEntity = Spawn(prototype, coords);
+                spawnedLoadoutItems.Add(inhandEntity); // Aquila Change
 
                 if (_handsSystem.TryGetEmptyHand((entity, handsComponent), out var emptyHand))
                 {
@@ -191,12 +194,15 @@ public abstract partial class SharedStationSpawningSystem : EntitySystem // Aqui
                     foreach (var entProto in entProtos)
                     {
                         var spawnedEntity = Spawn(entProto, coords);
+                        spawnedLoadoutItems.Add(spawnedEntity); // Aquila Change
 
                         _storage.Insert(slotEnt.Value, spawnedEntity, out _, storageComp: storage, playSound: false);
                     }
                 }
             }
         }
+
+        DeleteDetachedGear(entity, spawnedLoadoutItems); // Aquila Change
 
         if (raiseEvent)
         {

@@ -73,11 +73,63 @@ public sealed partial class ChatSystem
 
     private string SanitizeAquila(EntityUid source, string message, out string? emoteStr, bool capitalize, bool punctuate, bool capitalizeTheWordI)
     {
-        if (_aquilaRawSegments is not { Count: > 0 })
-            return SanitizeInGameICMessage(source, message, out emoteStr, capitalize, punctuate, capitalizeTheWordI);
+        message = SanitizeAquilaTrailingEmote(message, out emoteStr);
 
-        emoteStr = null;
+        if (_aquilaRawSegments is not { Count: > 0 })
+        {
+            var sanitized = SanitizeInGameICMessage(source, message, out var shorthandEmote, capitalize, punctuate, capitalizeTheWordI);
+            emoteStr ??= shorthandEmote;
+            return sanitized;
+        }
+
         return SanitizeAquilaSegmented(source, message, capitalize, punctuate, capitalizeTheWordI);
+    }
+
+    private string SanitizeAquilaTrailingEmote(string message, out string? emoteStr)
+    {
+        emoteStr = null;
+
+        var end = message.Length;
+        while (end > 0 && char.IsWhiteSpace(message[end - 1]))
+            end--;
+
+        var start = end;
+        while (start > 0 && (message[start - 1] == ')' || message[start - 1] == '('))
+            start--;
+
+        if (start == end)
+            return message;
+
+        var before = start;
+        while (before > 0 && char.IsWhiteSpace(message[before - 1]))
+            before--;
+
+        if (before > 0 && message[before - 1] is ':' or ';' or '=')
+            return message;
+
+        emoteStr = message[end - 1] == ')' ? Loc.GetString("chatsan-smiles") : Loc.GetString("chatsan-sad");
+
+        var trimmed = message[..start].TrimEnd();
+        var raw = _aquilaRawSegments;
+
+        if (raw != null)
+        {
+            for (var i = raw.Count - 1; i >= 0; i--)
+            {
+                var segment = raw[i];
+
+                if (segment.Start >= trimmed.Length)
+                {
+                    raw.RemoveAt(i);
+                    continue;
+                }
+
+                if (segment.Start >= 0 && segment.Start + segment.Length > trimmed.Length)
+                    segment.Length = trimmed.Length - segment.Start;
+            }
+        }
+
+        return trimmed;
     }
 
     private bool TrySendAquilaSegmentedMessage(

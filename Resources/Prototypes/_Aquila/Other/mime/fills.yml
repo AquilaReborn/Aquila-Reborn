@@ -5,14 +5,6 @@
   suffix: Filled
   description:
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingMaskBreath
-      - id: EmergencyOxygenTankFilled
-      - id: SpaceMedipen
-      - id: EmergencyMedipen
-      - id: Flare
-      - id: FoodTinMRE
   - type: Storage
     maxItemSize: Small
     grid:

@@ -114,6 +114,7 @@ namespace Content.IntegrationTests.Tests
             // order this list alphabetically, mark dev maps
             // if upstreaming take ours here and edit manually.
             //"Amber", kill
+            "AquilaLoop",    // Aquila Change
             "Atlas",
             "Bagel",
             "Barratry",
@@ -144,11 +145,14 @@ namespace Content.IntegrationTests.Tests
             "Origin",
             "OriginHighPop",  // Not in pool
             "Packed",
+            "PackedAquila",  // Aquila Change
+            "Prep",          // Aquila Change
             "Reach",
             "Saltern",
             "Serpentcrest",
 			"Shoukou",
             "Snowball",
+            "SoTEmptyArena", // Aquila Change - event map
             "TestTeg",        // Dev map
             "Train",           // Not in pool
             // Goob end
@@ -184,6 +188,7 @@ namespace Content.IntegrationTests.Tests
         {
             // order this list alphabetically, mark dev maps
               //"Amber", kill
+              "AquilaLoop",    // Aquila Change
               "Atlas",
               "Bagel",
              //  "Barratry", kill memory concerns
@@ -216,6 +221,8 @@ namespace Content.IntegrationTests.Tests
               "TestTeg",        //Dev map
             //"Train",          //Not in pool
               "Packed",
+              "PackedAquila",  // Aquila Change
+            //  "Prep",          // Aquila Change: pool map, but no BlueshieldOfficer spawn point
               "Reach",
               "Saltern",
               "Serpentcrest",

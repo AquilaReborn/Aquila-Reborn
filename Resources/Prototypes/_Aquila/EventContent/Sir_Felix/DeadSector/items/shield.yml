@@ -57,4 +57,4 @@
                   min: 2
                   max: 2
     - type: StaticPrice
-      price: 50
+      price: 75

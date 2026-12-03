@@ -312,6 +312,8 @@
                 SheetSteel1:
                   min: 3
                   max: 5
+    - type: StaticPrice
+      price: 75
     - type: Pullable
     - type: Appearance
     - type: GenericVisualizer

@@ -16,7 +16,7 @@
     sprite: Objects/Consumable/Food/Baked/pizza.rsi
     state: margherita
   product: CrateFoodPizzaLarge
-  cost: 1800
+  cost: 2300 # Aquila Change
   category: cargoproduct-category-name-food
   group: market
 

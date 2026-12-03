@@ -567,6 +567,7 @@
   components:
   - type: GameRule # CorvaxGoob-GameRulesTweak
     minPlayers: 30
+    cancelPresetOnTooFewPlayers: false # Aquila Change
   - type: RampingStationEventScheduler
     scheduledGameRules: !type:NestedSelector
       tableId: BasicGameRulesTable

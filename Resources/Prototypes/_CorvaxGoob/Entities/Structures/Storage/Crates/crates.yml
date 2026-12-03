@@ -116,6 +116,11 @@
   - type: Fixtures
     fixtures:
       fix1:
+        # Aquila Change start
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        # Aquila Change end
         mask:
         - ItemMask
   - type: Destructible

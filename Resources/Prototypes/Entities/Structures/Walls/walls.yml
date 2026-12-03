@@ -2153,4 +2153,6 @@
   - type: IconSmooth
     key: walls
     base: brass
+  - type: StaticPrice
+    price: 90
 # Aquila Change end

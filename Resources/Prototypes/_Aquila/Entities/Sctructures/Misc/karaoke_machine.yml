@@ -43,7 +43,7 @@
   - type: Transform
     anchored: true
   - type: Machine
-    board: JukeboxCircuitBoard
+    board: KaraokeMachineCircuitBoard
   - type: Appearance
   - type: ApcPowerReceiver
     powerLoad: 100

@@ -21,6 +21,9 @@ public abstract class ToggleableSmiteSystem<T> : EntitySystem where T : Componen
 
     private void OnShutdown(Entity<T> ent, ref ComponentShutdown args)
     {
+        if (args.LifeStage >= EntityLifeStage.Terminating) // Aquila Change
+            return; // Aquila Change
+
         Set(ent.Owner);
     }
 

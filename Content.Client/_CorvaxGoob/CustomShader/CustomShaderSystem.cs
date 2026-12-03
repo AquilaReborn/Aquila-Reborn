@@ -13,6 +13,9 @@ public sealed class CustomShaderSystem : EntitySystem
 {
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly ILogManager _logManager = default!;
+    [Dependency] private readonly SpriteSystem _sprite = default!; // Aquila Change
+
+    private const string PostShaderId = "CustomShader"; // Aquila Change
 
     private ISawmill _sawmill = default!;
 
@@ -20,7 +23,7 @@ public sealed class CustomShaderSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CustomShaderComponent, ComponentInit>(OnComponentInit);
+        SubscribeLocalEvent<CustomShaderComponent, ComponentStartup>(OnComponentStartup); // Aquila Change
         SubscribeLocalEvent<CustomShaderComponent, ComponentShutdown>(OnComponentShutdown);
 
         SubscribeLocalEvent<CustomShaderComponent, AfterAutoHandleStateEvent>(OnHandleState);
@@ -36,21 +39,23 @@ public sealed class CustomShaderSystem : EntitySystem
         ApplyShader(entity, entity.Comp.Shader);
     }
 
-    private void OnComponentInit(Entity<CustomShaderComponent> entity, ref ComponentInit ev)
+    // Aquila Change start
+    private void OnComponentStartup(Entity<CustomShaderComponent> entity, ref ComponentStartup ev)
     {
         if (entity.Comp.Shader is null)
             return;
 
         ApplyShader(entity, entity.Comp.Shader);
     }
+    // Aquila Change end
 
+    // Aquila Change start
     private void OnComponentShutdown(Entity<CustomShaderComponent> entity, ref ComponentShutdown ev)
     {
-        if (entity.Comp.Shader is null)
-            return;
-
-        ClearShader(entity);
+        if (!TerminatingOrDeleted(entity.Owner))
+            RemoveShader(entity);
     }
+    // Aquila Change end
 
     private void ApplyShader(EntityUid entity, string shaderId)
     {
@@ -60,13 +65,23 @@ public sealed class CustomShaderSystem : EntitySystem
             return;
         }
 
-        if (TryComp<SpriteComponent>(entity, out var sprite))
-            sprite.PostShader = shaderPrototype.InstanceUnique();
+        // Aquila Change start
+        if (!TryComp<SpriteComponent>(entity, out var sprite)
+            || sprite.LifeStage < ComponentLifeStage.Initialized)
+        {
+            return;
+        }
+
+        _sprite.SetPostShader((entity, sprite),
+            new SpriteComponent.PostShaderArgs(PostShaderId, shaderPrototype.InstanceUnique()));
+        // Aquila Change end
     }
 
-    private void ClearShader(EntityUid entity)
+    // Aquila Change start
+    private void RemoveShader(EntityUid entity)
     {
         if (TryComp<SpriteComponent>(entity, out var sprite))
-            sprite.PostShader = null;
+            _sprite.RemovePostShader((entity, sprite), PostShaderId);
     }
+    // Aquila Change end
 }

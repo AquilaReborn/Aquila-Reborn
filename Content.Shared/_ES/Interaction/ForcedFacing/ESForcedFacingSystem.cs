@@ -105,6 +105,9 @@ public sealed class ESForcedFacingSystem : EntitySystem
 
     public void RefreshNoRotateOnMove(EntityUid uid)
     {
+        if (_timing.ApplyingState || TerminatingOrDeleted(uid)) // Aquila Change
+            return; // Aquila Change
+
         var ev = new ESRefreshNoRotateOnMoveEvent();
         RaiseLocalEvent(uid, ref ev);
 
@@ -116,6 +119,9 @@ public sealed class ESForcedFacingSystem : EntitySystem
 
     public void RefreshNoRotateOnInteract(EntityUid uid)
     {
+        if (_timing.ApplyingState || TerminatingOrDeleted(uid)) // Aquila Change
+            return; // Aquila Change
+
         var ev = new ESRefreshNoRotateOnInteractEvent();
         RaiseLocalEvent(uid, ref ev);
 
