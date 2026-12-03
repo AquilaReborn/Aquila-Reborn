@@ -283,8 +283,9 @@ public sealed partial class CarryingSystem : EntitySystem // Aquila Change
 
     private void Carry(EntityUid carrier, EntityUid carried)
     {
-        if (TryComp<PullableComponent>(carried, out var pullable))
-            _pulling.TryStopPull(carried, pullable);
+        // if (TryComp<PullableComponent>(carried, out var pullable))
+        //     _pulling.TryStopPull(carried, pullable);
+        _pulling.StopAllPulls(carried); // Aquila Change
 
         var carrierXform = Transform(carrier);
         var xform = Transform(carried);
