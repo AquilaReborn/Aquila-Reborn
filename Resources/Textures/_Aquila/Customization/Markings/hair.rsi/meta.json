@@ -78,6 +78,10 @@
     {
         "name": "gloomy_longest",
         "directions": 4
+    },
+    {
+        "name": "talia",
+        "directions": 4
     }
   ]
 }
