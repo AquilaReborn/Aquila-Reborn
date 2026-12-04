@@ -142,7 +142,7 @@
     - combatdynamic
   name: guide-title
   description: guide-description
-  showInVote: true
+  showInVote: false # Aquila Change
   minPlayers: 25
   rules:
     - CombatDynamic
@@ -155,7 +155,7 @@
     - chaoticdynamic
   name: tempest-title
   description: tempest-description
-  showInVote: true
+  showInVote: false # Aquila Change
   minPlayers: 40
   roundCooldown: 3
   rules:
@@ -169,7 +169,7 @@
     - classicdynamic
   name: watcher-title
   description: watcher-description
-  showInVote: true
+  showInVote: false # Aquila Change
   rules:
     - ClassicDynamic
     - IonStormScheduler
