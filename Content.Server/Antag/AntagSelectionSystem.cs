@@ -217,10 +217,13 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
                 continue;
 
             // Goobstation
-            if (!RobustRandom.Prob(def.Value.PlayerRatio == 0
-                    ? LateJoinRandomChance
-                    : Math.Clamp(1f / def.Value.PlayerRatio, 0f, 1f)))
-                continue;
+            // Aquila Change start
+            // Late joiners fill any antag slots that were not filled at round start.
+            //if (!RobustRandom.Prob(def.Value.PlayerRatio == 0
+            //        ? LateJoinRandomChance
+            //        : Math.Clamp(1f / def.Value.PlayerRatio, 0f, 1f)))
+            //    continue;
+            // Aquila Change end
 
             if (TryMakeAntag((uid, antag), session, def.Value))
                 break;
