@@ -43,7 +43,7 @@ public sealed partial class CrucibleBrewComponent : Component
     {
         DamageDict =
         {
-            { "Toxin", 2 },
+            { "Toxin", 40 },
         },
     };
 

@@ -45,7 +45,10 @@ public sealed class CrucibleBrewSystem : EntitySystem
         if (ent.Comp.RequireHeretic && !_heretic.IsHereticOrGhoul(user))
         {
             _popup.PopupEntity(Loc.GetString(RejectMessage), ent.Owner, user);
-            _damageable.TryChangeDamage(user, ent.Comp.RejectDamage, origin: ent.Owner);
+            _damageable.TryChangeDamage(user, ent.Comp.RejectDamage,
+                ignoreResistances: true,
+                canMiss: false,
+                origin: ent.Owner);
             QueueDel(ent);
             return;
         }
