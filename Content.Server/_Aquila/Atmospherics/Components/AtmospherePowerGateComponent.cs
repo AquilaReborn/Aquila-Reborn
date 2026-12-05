@@ -1,0 +1,75 @@
+using Content.Server._Aquila.Atmospherics.Systems;
+using Content.Shared.Atmos;
+
+namespace Content.Server._Aquila.Atmospherics.Components;
+
+/// <summary>
+/// Отключает питание машины, пока давление или содержание выбранного газа в атмосфере вокруг неё
+/// не входят в допустимые границы. Нижняя и верхняя границы задаются отдельно для давления и для газа.
+/// Пример: индустриальный станок, которому для работы нужно высокое давление, сам обесточивается,
+/// когда атмосфера помещения выходит за пределы рабочего диапазона, и оживает, когда условия возвращаются.
+/// </summary>
+[RegisterComponent]
+[Access(typeof(AtmospherePowerGateSystem))]
+public sealed partial class AtmospherePowerGateComponent : Component
+{
+    /// <summary>
+    /// Нижняя граница давления в кПа, при которой машина ещё работает.
+    /// </summary>
+    [DataField]
+    public float MinPressure = 0f;
+
+    /// <summary>
+    /// Верхняя граница давления в кПа, при которой машина ещё работает.
+    /// </summary>
+    [DataField]
+    public float MaxPressure = 1000f;
+
+    /// <summary>
+    /// Газ, содержание которого в атмосфере проверяется.
+    /// </summary>
+    [DataField]
+    public Gas Gas = Gas.Oxygen;
+
+    /// <summary>
+    /// Нижняя граница содержания выбранного газа в молях.
+    /// </summary>
+    [DataField]
+    public float MinGasMoles = 0f;
+
+    /// <summary>
+    /// Верхняя граница содержания выбранного газа в молях.
+    /// </summary>
+    [DataField]
+    public float MaxGasMoles = 1000f;
+
+    /// <summary>
+    /// Как часто проверяются условия атмосферы.
+    /// </summary>
+    [DataField]
+    public TimeSpan UpdateInterval = TimeSpan.FromSeconds(1);
+
+    /// <summary>
+    /// Сообщение игроку, когда питание отключено из-за атмосферы.
+    /// </summary>
+    [DataField]
+    public LocId DisabledMessage = "atmosphere-power-gate-disabled";
+
+    /// <summary>
+    /// Сообщение игроку, когда условия восстановились и питание вернулось.
+    /// </summary>
+    [DataField]
+    public LocId EnabledMessage = "atmosphere-power-gate-enabled";
+
+    /// <summary>
+    /// Момент времени, когда условия атмосферы проверяются в следующий раз.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan NextCheck;
+
+    /// <summary>
+    /// true, если питание отключил именно этот компонент, а не кто-то вручную.
+    /// </summary>
+    [ViewVariables]
+    public bool DisabledByEnvironment;
+}
