@@ -99,6 +99,7 @@ public sealed partial class WoundSystem
         var ev1 = new WoundRemovedEvent(wound, oldParentWoundable, oldWoundableRoot);
         RaiseLocalEvent(oldHoldingWoundable, ref ev1);
 
+        UpdateWoundableAppearance(oldHoldingWoundable); // Aquila Change
         wound.HoldingWoundable = EntityUid.Invalid;
 
         PredictedQueueDel(woundEntity);
