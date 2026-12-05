@@ -204,14 +204,17 @@ namespace Content.Server.Communications
                 return true;
 
             // Recalling shuttle checks
-            var recallThreshold = _cfg.GetCVar(CCVars.EmergencyRecallTurningPoint);
-
-            // shouldn't really be happening if we got here
-            if (_roundEndSystem.ShuttleTimeLeft is not { } left
-                || _roundEndSystem.ExpectedShuttleLength is not { } expected)
-                return false;
-
-            return !(left.TotalSeconds / expected.TotalSeconds < recallThreshold);
+            // Aquila Change start
+            // var recallThreshold = _cfg.GetCVar(CCVars.EmergencyRecallTurningPoint);
+            //
+            // // shouldn't really be happening if we got here
+            // if (_roundEndSystem.ShuttleTimeLeft is not { } left
+            //     || _roundEndSystem.ExpectedShuttleLength is not { } expected)
+            //     return false;
+            //
+            // return !(left.TotalSeconds / expected.TotalSeconds < recallThreshold);
+            // Aquila Change end
+            return true; // Aquila Change
         }
 
         private void OnSelectAlertLevelMessage(EntityUid uid, CommunicationsConsoleComponent comp, CommunicationsConsoleSelectAlertLevelMessage message)
@@ -357,18 +360,20 @@ namespace Content.Server.Communications
             var (uid, comp) = ent;
             args.Repeatable = true;
 
-            if (_emag.CompareFlag(args.Type, EmagType.Access))
-            {
-                var amberStation = _stationSystem.GetOwningStation(uid);
-                if (amberStation != null
-                    && TryComp<AmberAlertComponent>(amberStation, out var amber)
-                    && !amber.Unlocked)
-                {
-                    amber.Unlocked = true;
-                    _popupSystem.PopupEntity(Loc.GetString("alert-level-amber-unlocked"), uid, args.UserUid, PopupType.Medium);
-                    args.Handled = true;
-                }
-            }
+            // Aquila Change start
+            // if (_emag.CompareFlag(args.Type, EmagType.Access))
+            // {
+            //     var amberStation = _stationSystem.GetOwningStation(uid);
+            //     if (amberStation != null
+            //         && TryComp<AmberAlertComponent>(amberStation, out var amber)
+            //         && !amber.Unlocked)
+            //     {
+            //         amber.Unlocked = true;
+            //         _popupSystem.PopupEntity(Loc.GetString("alert-level-amber-unlocked"), uid, args.UserUid, PopupType.Medium);
+            //         args.Handled = true;
+            //     }
+            // }
+            // Aquila Change end
 
             if (!_emag.CompareFlag(args.Type, EmagType.Interaction))
                 return;

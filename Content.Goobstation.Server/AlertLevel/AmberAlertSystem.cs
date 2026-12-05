@@ -1,16 +1,16 @@
-using System.Linq;
+// using System.Linq; // Aquila Change
 using Content.Goobstation.Shared.AlertLevel;
 using Content.Goobstation.Shared.Shadowling;
 using Content.Goobstation.Shared.Slasher;
-using Content.Server.Access.Systems;
-using Content.Server.Communications;
+// using Content.Server.Access.Systems; // Aquila Change
+// using Content.Server.Communications; // Aquila Change
 using Content.Server.GameTicking.Rules;
 using Content.Server.NukeOps;
 using Content.Server.Popups;
 using Content.Server.Power.Components;
 using Content.Server.Radio.EntitySystems;
-using Content.Server.Station.Systems;
-using Content.Shared.Access.Systems;
+// using Content.Server.Station.Systems; // Aquila Change
+// using Content.Shared.Access.Systems; // Aquila Change
 using Content.Shared._White.Xenomorphs;
 using Content.Server.AlertLevel;
 using Content.Shared.Emp;
@@ -18,11 +18,11 @@ using Content.Shared.Heretic.Prototypes;
 using Content.Shared.NukeOps;
 using Content.Shared.Popups;
 using Content.Shared.Radio.Components;
-using Content.Shared.Verbs;
+// using Content.Shared.Verbs; // Aquila Change
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Timing;
+// using Robust.Shared.Timing; // Aquila Change
 
 namespace Content.Goobstation.Server.AlertLevel;
 
@@ -31,14 +31,14 @@ namespace Content.Goobstation.Server.AlertLevel;
 /// </summary>
 public sealed partial class AmberAlertSystem : EntitySystem
 {
-    [Dependency] private AccessReaderSystem _accessReader = default!;
-    [Dependency] private IdCardSystem _idCard = default!;
+    // [Dependency] private AccessReaderSystem _accessReader = default!; // Aquila Change
+    // [Dependency] private IdCardSystem _idCard = default!; // Aquila Change
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
-    [Dependency] private StationSystem _station = default!;
-    [Dependency] private IGameTiming _timing = default!;
+    // [Dependency] private StationSystem _station = default!; // Aquila Change
+    // [Dependency] private IGameTiming _timing = default!; // Aquila Change
 
     public override void Initialize()
     {
@@ -50,7 +50,7 @@ public sealed partial class AmberAlertSystem : EntitySystem
         SubscribeLocalEvent<SlasherAscendedEvent>(OnSlasherAscend);
         SubscribeLocalEvent<XenomorphsAnnouncedEvent>(OnXenomorphsAnnounced);
         SubscribeLocalEvent<AlertLevelSelectAttemptEvent>(OnAlertSelectAttempt);
-        SubscribeLocalEvent<CommunicationsConsoleComponent, GetVerbsEvent<Verb>>(OnGetVerbs); // CorvaxGoob : AltVert - Verb
+        // SubscribeLocalEvent<CommunicationsConsoleComponent, GetVerbsEvent<Verb>>(OnGetVerbs); // CorvaxGoob : AltVert - Verb // Aquila Change
     }
 
 
@@ -104,6 +104,8 @@ public sealed partial class AmberAlertSystem : EntitySystem
         }
     }
 
+    // Aquila Change start
+    /*
     private void OnGetVerbs(Entity<CommunicationsConsoleComponent> ent, ref GetVerbsEvent<Verb> args) // CorvaxGoob : AltVert - Verb
     {
         if (!args.CanAccess || !args.CanInteract)
@@ -200,6 +202,8 @@ public sealed partial class AmberAlertSystem : EntitySystem
 
         PlayUnlockSound(amber, console);
     }
+    */
+    // Aquila Change end
 
     private void PlayUnlockSound(AmberAlertComponent amber, EntityUid source)
     {
@@ -235,6 +239,8 @@ public sealed partial class AmberAlertSystem : EntitySystem
         return false;
     }
 
+    // Aquila Change start
+    /*
     private void ExpirePending(AmberAlertComponent amber)
     {
         if (amber.PendingExpiry != null && _timing.CurTime > amber.PendingExpiry)
@@ -243,4 +249,6 @@ public sealed partial class AmberAlertSystem : EntitySystem
             amber.PendingExpiry = null;
         }
     }
+    */
+    // Aquila Change end
 }
