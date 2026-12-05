@@ -32,6 +32,12 @@ public sealed partial class ImplantScannerConsoleComponent : Component
     public EntityUid? ScanTarget;
 
     /// <summary>
+    /// Игрок, запустивший текущее сканирование.
+    /// </summary>
+    [ViewVariables]
+    public EntityUid? ScanUser;
+
+    /// <summary>
     /// Когда в следующий раз нанести пациенту урон радиацией.
     /// </summary>
     public TimeSpan NextRadiationAt;

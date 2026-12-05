@@ -8,6 +8,7 @@ using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
+using Robust.Shared.Spawners; // Aquila Change
 
 namespace Content.Goobstation.Server.Tools;
 
@@ -45,6 +46,10 @@ public sealed partial class WeldingSparksSystem : EntitySystem
     {
         var effect = Spawn(ent.Comp.EffectProto, spawnLoc);
         ent.Comp.SpawnedEffects.Add(id, effect);
+
+        // Aquila Change start
+        EnsureComp<TimedDespawnComponent>(effect).Lifetime = (float) args.DoAfterLength.TotalSeconds + 1f;
+        // Aquila Change end
 
         if (args.Target is { } target)
         {

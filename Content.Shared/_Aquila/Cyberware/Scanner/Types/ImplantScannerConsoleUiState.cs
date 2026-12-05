@@ -44,6 +44,36 @@ public sealed class ImplantScannerConsoleUiState : BoundUserInterfaceState
     public readonly int CriticalLevel;
 
     /// <summary>
+    /// Риск, с которого нагрузка считается повышенной.
+    /// </summary>
+    public readonly float WarningLevel;
+
+    /// <summary>
+    /// Риск, с которого нагрузка считается высокой.
+    /// </summary>
+    public readonly float Threshold;
+
+    /// <summary>
+    /// Сколько имплантов дают нагрузку.
+    /// </summary>
+    public readonly int ImplantCount;
+
+    /// <summary>
+    /// Привыкает ли организм к недавно установленным имплантам.
+    /// </summary>
+    public readonly bool Adapting;
+
+    /// <summary>
+    /// Название стадии киберпсихоза, если он есть.
+    /// </summary>
+    public readonly LocId? PsychosisStage;
+
+    /// <summary>
+    /// Доля пройденного курса лечения от 0 до 1, если лечение начато.
+    /// </summary>
+    public readonly float? CureProgress;
+
+    /// <summary>
     /// Есть ли готовый результат сканирования, который можно показать.
     /// </summary>
     public readonly bool HasResult;
@@ -59,6 +89,12 @@ public sealed class ImplantScannerConsoleUiState : BoundUserInterfaceState
         LocId level,
         int risk,
         int criticalLevel,
+        float warningLevel,
+        float threshold,
+        int implantCount,
+        bool adapting,
+        LocId? psychosisStage,
+        float? cureProgress,
         bool hasResult)
     {
         Scanning = scanning;
@@ -68,6 +104,12 @@ public sealed class ImplantScannerConsoleUiState : BoundUserInterfaceState
         Level = level;
         Risk = risk;
         CriticalLevel = criticalLevel;
+        WarningLevel = warningLevel;
+        Threshold = threshold;
+        ImplantCount = implantCount;
+        Adapting = adapting;
+        PsychosisStage = psychosisStage;
+        CureProgress = cureProgress;
         HasResult = hasResult;
     }
 }
