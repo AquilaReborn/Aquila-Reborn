@@ -327,7 +327,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
             for (var i = 0; i < selection.Definitions.Count; i++)
             {
                 var def = selection.Definitions[i];
-                def.Min = def.Max = _antagSelection.GetTargetAntagCount((ruleUid, selection), players, def);
+                def.Min = _antagSelection.GetTargetAntagCount((ruleUid, selection), players, def); // Aquila Change
                 selection.Definitions[i] = def;
             }
         }

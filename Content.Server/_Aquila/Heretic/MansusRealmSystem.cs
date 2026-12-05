@@ -2,22 +2,24 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.Body.Systems;
 using Content.Server.Chat.Managers;
-using Content.Server.Cloning;
 using Content.Server.GameTicking;
 using Content.Server.Ghost;
 using Content.Server.Pinpointer;
 using Content.Server.Station.Systems;
 using Content.Shared._Aquila.Heretic;
-using Content.Shared._EinsteinEngines.HeightAdjust;
+using Content.Shared.Administration.Systems;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Bed.Sleep;
+using Content.Shared.Body.Components;
+using Content.Shared.Buckle;
 using Content.Shared.Chat;
-using Content.Shared.Cloning;
 using Content.Shared.Ghost;
+using Content.Shared.Gibbing.Components;
 using Content.Shared.Gravity;
 using Content.Shared.Humanoid;
-using Content.Shared.Inventory;
 using Content.Shared.Light.Components;
 using Content.Shared.Maps;
 using Content.Shared.Mind;
@@ -27,7 +29,6 @@ using Content.Shared.Parallax;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.StatusEffectNew;
-using Content.Shared.Store.Components;
 using Robust.Server.GameStates;
 using Robust.Server.Player;
 using Robust.Shared.Audio.Systems;
@@ -51,18 +52,17 @@ public sealed class MansusRealmSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly CloningSystem _cloning = default!;
+    [Dependency] private readonly BodySystem _body = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly GameTicker _gameTicker = default!;
     [Dependency] private readonly GhostSystem _ghost = default!;
-    [Dependency] private readonly HeightAdjustSystem _heightAdjust = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
     [Dependency] private readonly MetaDataSystem _meta = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly NavMapSystem _navMap = default!;
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] private readonly RejuvenateSystem _rejuvenate = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
@@ -73,7 +73,6 @@ public sealed class MansusRealmSystem : EntitySystem
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly TileSystem _tileSystem = default!;
 
-    private static readonly ProtoId<CloningSettingsPrototype> BaseCloneSettings = "BaseClone";
     private static readonly EntProtoId ForcedSleep = "StatusEffectForcedSleeping";
     private static readonly LocId VictimSentMessage = "mansus-trial-victim-sent";
     private static readonly LocId ReportPassedMessage = "mansus-trial-report-passed";
@@ -115,8 +114,7 @@ public sealed class MansusRealmSystem : EntitySystem
             || mind.UserId is not { } userId
             || !_player.TryGetSessionById(userId, out var victimSession)
             || victimSession.Status != SessionStatus.InGame
-            || !TryComp<HumanoidAppearanceComponent>(victim, out var humanoid)
-            || !_proto.TryIndex(humanoid.Species, out var species))
+            || !HasComp<HumanoidAppearanceComponent>(victim))
             return false;
 
         if (mind.VisitingEntity != null)
@@ -175,35 +173,17 @@ public sealed class MansusRealmSystem : EntitySystem
             realm.Runes.Add(rune);
         }
 
-        var copy = SpawnAttachedTo(species.Prototype, new EntityCoordinates(grid, Vector2.Zero));
-        _humanoid.CloneAppearance(victim, copy, humanoid);
-        _cloning.CloneComponents(victim, copy, BaseCloneSettings);
-        RemComp<StoreComponent>(copy);
-
-        _heightAdjust.SetScale(copy, new Vector2(humanoid.Width, humanoid.Height));
-        _meta.SetEntityName(copy, Name(victim));
-        foreach (var slot in realm.CarriedSlots)
-        {
-            if (_inventory.TryUnequip(victim, slot, out var worn, silent: true, force: true))
-            {
-                if (!_inventory.TryEquip(copy, worn.Value, slot, silent: true, force: true))
-                    SpawnEquippedCopy(copy, worn.Value, slot);
-
-                continue;
-            }
-
-            if (_inventory.TryGetSlotEntity(victim, slot, out var item))
-                SpawnEquippedCopy(copy, item.Value, slot);
-        }
-
-        var victimComp = EnsureComp<MansusVictimComponent>(copy);
+        var victimComp = EnsureComp<MansusVictimComponent>(victim);
         victimComp.ArrivalTime = now;
-        Dirty(copy, victimComp);
+        Dirty(victim, victimComp);
         EnsureComp<MansusTouchedComponent>(mindId);
         var ritualCoords = Transform(victim).Coordinates;
-        _mind.TransferTo(mindId, copy, mind: mind);
+        _buckle.TryUnbuckle(victim, null, null, false);
+        _transform.SetCoordinates(victim, new EntityCoordinates(grid, Vector2.Zero));
+        _transform.AttachToGridOrMap(victim);
+        WakeVictim(victim);
 
-        realm.Victim = copy;
+        realm.Victim = victim;
         realm.Mind = mindId;
         realm.Grid = grid;
         realm.ReturnStation = returnStation;
@@ -212,10 +192,12 @@ public sealed class MansusRealmSystem : EntitySystem
         realm.StartTime = now;
         realm.NextHand = now + realm.GracePeriod;
 
-        if (_player.TryGetSessionByEntity(copy, out var session))
+        if (_player.TryGetSessionByEntity(victim, out var session))
             realm.MusicStream = _audio.PlayGlobal(realm.Music, session)?.Entity;
 
-        _popup.PopupEntity(Loc.GetString(RealmArrival), copy, copy, PopupType.LargeCaution);
+        _popup.PopupEntity(Loc.GetString(RealmArrival), victim, victim, PopupType.LargeCaution);
+
+        SpawnGibEffect(victim, ritualCoords);
 
         var sentMessage = Loc.GetString(VictimSentMessage);
         _chat.ChatMessageToOne(ChatChannel.Server, sentMessage, sentMessage, default, false, victimSession.Channel, canCoalesce: false);
@@ -238,14 +220,35 @@ public sealed class MansusRealmSystem : EntitySystem
         return false;
     }
 
-    private void SpawnEquippedCopy(EntityUid target, EntityUid item, string slot)
+    private void WakeVictim(EntityUid victim)
     {
-        if (Prototype(item) is not { } proto)
-            return;
+        _rejuvenate.PerformRejuvenate(victim);
+        if (_mobState.IsDead(victim))
+            _mobState.ChangeMobState(victim, MobState.Alive);
 
-        var copy = SpawnAttachedTo(proto.ID, Transform(target).Coordinates);
-        if (!_inventory.TryEquip(target, copy, slot, silent: true, force: true))
-            QueueDel(copy);
+        _status.TryRemoveStatusEffect(victim, SleepingSystem.StatusEffectForcedSleeping);
+        RemComp<SleepingComponent>(victim);
+    }
+
+    private void SpawnGibEffect(EntityUid victim, EntityCoordinates coords)
+    {
+        if (TryComp<BodyComponent>(victim, out var body))
+        {
+            foreach (var part in _body.GetBodyChildren(victim, body))
+            {
+                foreach (var (organId, _) in _body.GetPartOrgans(part.Id, part.Component))
+                {
+                    if (Prototype(organId) is not { } proto)
+                        continue;
+
+                    var organ = SpawnAtPosition(proto.ID, coords);
+                    _physics.ApplyLinearImpulse(organ, _random.NextAngle().ToVec() * _random.NextFloat(1f, 3f));
+                }
+            }
+        }
+
+        if (_body.TryGetRootPart(victim, out var root) && TryComp<GibbableComponent>(root.Value.Owner, out var gibbable))
+            _audio.PlayPvs(gibbable.GibSound, coords);
     }
 
     public override void Update(float frameTime)

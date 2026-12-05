@@ -8,12 +8,12 @@ namespace Content.Server.Heretic.Ritual;
 
 public partial class RitualSacrificeBehavior
 {
-    private static void SendSacrificeTargetToMansus(RitualData args, HereticComponent heretic, EntityUid uid)
+    private static bool SendSacrificeTargetToMansus(RitualData args, HereticComponent heretic, EntityUid uid)
     {
         if (!heretic.SacrificeTargets.Any(x => x.Entity == args.EntityManager.GetNetEntity(uid)))
-            return;
+            return false;
 
         var station = args.EntityManager.System<StationSystem>().GetOwningStation(args.Platform);
-        args.EntityManager.System<MansusRealmSystem>().TrySendToMansus(uid, station, args.Performer);
+        return args.EntityManager.System<MansusRealmSystem>().TrySendToMansus(uid, station, args.Performer);
     }
 }

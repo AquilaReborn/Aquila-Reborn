@@ -137,12 +137,13 @@ namespace Content.Server.Heretic.Ritual;
                     ? isCommand || isSec || isHeretic ? 3f : 2f
                     : 0f;
 
-            SendSacrificeTargetToMansus(args, heretic, uid); // Aquila Change
+            var sentToMansus = SendSacrificeTargetToMansus(args, heretic, uid); // Aquila Change
 
             try
             {
                 // YES!!! GIB!!!
-                _body.GibBody(uid);
+                if (!sentToMansus) // Aquila Change
+                    _body.GibBody(uid);
             }
             catch (Exception e)
             {

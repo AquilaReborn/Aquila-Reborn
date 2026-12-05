@@ -33,12 +33,6 @@ public sealed partial class MansusRealmComponent : Component
     public Color AmbientLight = Color.FromHex("#9b86c4");
 
     /// <summary>
-    /// Слоты инвентаря, предметы из которых копируются жертве в мир испытания.
-    /// </summary>
-    [DataField]
-    public List<string> CarriedSlots = new() { "jumpsuit", "shoes" };
-
-    /// <summary>
     /// Прототипы рук, из которых случайно выбирается рука для спавна.
     /// </summary>
     [DataField]
@@ -219,13 +213,13 @@ public sealed partial class MansusRealmComponent : Component
     public SoundSpecifier ReturnSound = new SoundPathSpecifier("/Audio/_Goobstation/Heretic/voidblink.ogg");
 
     /// <summary>
-    /// Копия тела жертвы в мире испытания.
+    /// Тело жертвы в мире испытания.
     /// </summary>
     [ViewVariables]
     public EntityUid Victim;
 
     /// <summary>
-    /// Разум жертвы, перенесённый в копию тела.
+    /// Разум жертвы.
     /// </summary>
     [ViewVariables]
     public EntityUid Mind;
