@@ -603,17 +603,7 @@ public sealed class ImplantScannerSystem : EntitySystem
                 console.Comp.Scanning,
                 console.Comp.Deep,
                 targetName,
-                new List<string>(),
-                CyberwareScannerSystem.LevelNone,
-                0,
-                0,
-                0f,
-                0f,
-                0,
-                false,
-                null,
-                null,
-                false));
+                null));
 
             return;
         }
@@ -622,17 +612,7 @@ public sealed class ImplantScannerSystem : EntitySystem
             false,
             result.Deep,
             targetName,
-            result.Implants,
-            result.Level,
-            (int) result.Risk,
-            (int) result.CriticalLevel,
-            result.WarningLevel,
-            result.Threshold,
-            result.ImplantCount,
-            result.Adapting,
-            result.PsychosisStage,
-            result.CureProgress,
-            true));
+            result));
     }
 
     private string GetTargetName(ImplantScannerConsoleComponent console)
