@@ -42,7 +42,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Fax;
 
-public sealed class FaxSystem : EntitySystem
+public sealed partial class FaxSystem : EntitySystem // Aquila Change
 {
     [Dependency] private readonly IChatManager _chat = default!;
     [Dependency] private readonly IAdminManager _adminManager = default!;
@@ -721,6 +721,9 @@ public sealed class FaxSystem : EntitySystem
 
         if (printout != null) // Goobstation
             component.PrintingQueue.Enqueue(printout);
+
+        if (printout != null && Prototype(uid)?.ID == CentcomFax.Id) // Aquila Change
+            DuplicatePrintoutToAdminGhosts(printout, component.PrintPaperId);
     }
 
     private void SpawnPaperFromQueue(EntityUid uid, FaxMachineComponent? component = null)
@@ -730,34 +733,37 @@ public sealed class FaxSystem : EntitySystem
 
         var printout = component.PrintingQueue.Dequeue();
 
-        var entityToSpawn = string.IsNullOrEmpty(printout.PrototypeId.Id) ? component.PrintPaperId.ToString() : printout.PrototypeId.Id;
-        var coordinates = _transform.GetMapCoordinates(uid); // Goobstation
-        var printed = Spawn(entityToSpawn, coordinates);
-
-        if (TryComp<PaperComponent>(printed, out var paper))
-        {
-            _paperSystem.SetContent((printed, paper), printout.Content);
-
-            // Apply stamps
-            if (printout.StampState != null)
-            {
-                foreach (var stamp in printout.StampedBy)
-                {
-                    _paperSystem.TryStamp((printed, paper), stamp, printout.StampState);
-                }
-            }
-
-            paper.EditingDisabled = printout.Locked;
-        }
-        else if (printout.EntityUid.HasValue && TryComp<PhotoCardComponent>(printout.EntityUid, out var photo)) // CorvaxGoob-PhotoCamera
-            EnsureComp<PhotoCardComponent>(printed).ImageData = photo.ImageData;
-
-        _metaData.SetEntityName(printed, printout.Name);
-
-        if (printout.Label is { } label)
-        {
-            _labelSystem.Label(printed, label);
-        }
+        // Aquila Change start
+        // var entityToSpawn = string.IsNullOrEmpty(printout.PrototypeId.Id) ? component.PrintPaperId.ToString() : printout.PrototypeId.Id;
+        // var coordinates = _transform.GetMapCoordinates(uid); // Goobstation
+        // var printed = Spawn(entityToSpawn, coordinates);
+        //
+        // if (TryComp<PaperComponent>(printed, out var paper))
+        // {
+        //     _paperSystem.SetContent((printed, paper), printout.Content);
+        //
+        //     // Apply stamps
+        //     if (printout.StampState != null)
+        //     {
+        //         foreach (var stamp in printout.StampedBy)
+        //         {
+        //             _paperSystem.TryStamp((printed, paper), stamp, printout.StampState);
+        //         }
+        //     }
+        //
+        //     paper.EditingDisabled = printout.Locked;
+        // }
+        // else if (printout.EntityUid.HasValue && TryComp<PhotoCardComponent>(printout.EntityUid, out var photo)) // CorvaxGoob-PhotoCamera
+        //     EnsureComp<PhotoCardComponent>(printed).ImageData = photo.ImageData;
+        //
+        // _metaData.SetEntityName(printed, printout.Name);
+        //
+        // if (printout.Label is { } label)
+        // {
+        //     _labelSystem.Label(printed, label);
+        // }
+        // Aquila Change end
+        var printed = SpawnPrintout(printout, _transform.GetMapCoordinates(uid), component.PrintPaperId); // Aquila Change
 
         if (component.StorePrintouts)
             TryStorePrintout(uid, component, printed);

@@ -9,7 +9,6 @@ using Content.Server.Station.Systems;
 using Content.Shared._Aquila.Economy.BUI;
 using Content.Shared._Aquila.Economy.DataDefinitions;
 using Content.Shared._Aquila.Economy.Systems;
-using Content.Shared.Access.Systems;
 using Content.Shared.Administration;
 using Content.Shared.Database;
 using Content.Shared.Popups;
@@ -28,7 +27,6 @@ public sealed class BankAdminSystem : EntitySystem
     [Dependency] private readonly BankAccountSystem _bank = default!;
     [Dependency] private readonly BankCartridgeSystem _bankCartridge = default!;
     [Dependency] private readonly EconomyZoneSystem _economyZone = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCard = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly StationSystem _station = default!;
 
@@ -50,19 +48,6 @@ public sealed class BankAdminSystem : EntitySystem
         var xform = Transform(args.Target);
         AddZoneVerb(args, actor.PlayerSession, xform.GridUid, "bank-admin-verb-zone-grid-off", "bank-admin-verb-zone-grid-on");
         AddZoneVerb(args, actor.PlayerSession, xform.MapUid, "bank-admin-verb-zone-map-off", "bank-admin-verb-zone-map-on");
-
-        if (!TryGetTargetAccount(args.Target, out var account))
-            return;
-
-        var session = actor.PlayerSession;
-        var number = account.Value.Comp.Number;
-        args.Verbs.Add(new Verb
-        {
-            Text = Loc.GetString("bank-admin-verb-panel"),
-            Category = VerbCategory.Admin,
-            Impact = LogImpact.Low,
-            Act = () => OpenPanel(session, number),
-        });
     }
 
     private void AddZoneVerb(GetVerbsEvent<Verb> args, ICommonSession admin, EntityUid? zone, LocId disableText, LocId enableText)
@@ -273,20 +258,5 @@ public sealed class BankAdminSystem : EntitySystem
     private string GetParty(Entity<BankAccountComponent> account)
     {
         return Loc.GetString(account.Comp.CentralCommandParty);
-    }
-
-    private bool TryGetTargetAccount(EntityUid target, [NotNullWhen(true)] out Entity<BankAccountComponent>? account)
-    {
-        account = null;
-        if (TryComp<BankAccountComponent>(target, out var comp))
-        {
-            account = (target, comp);
-            return true;
-        }
-
-        if (HasComp<BankCardComponent>(target))
-            return _bank.TryGetAccount(target, out account);
-
-        return _idCard.TryFindIdCard(target, out var idCard) && _bank.TryGetAccount(idCard.Owner, out account);
     }
 }

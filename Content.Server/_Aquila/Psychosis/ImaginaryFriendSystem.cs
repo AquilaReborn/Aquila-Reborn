@@ -4,10 +4,12 @@ using Content.Server.Chat.Systems;
 using Content.Server.Ghost;
 using Content.Shared.Emoting;
 using Content.Shared.Eye;
+using Content.Shared.Interaction.Events;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Popups;
 using Content.Shared.Speech;
+using Content.Shared.Verbs;
 using Robust.Server.GameObjects;
 using Robust.Server.GameStates;
 using Robust.Shared.Player;
@@ -47,6 +49,10 @@ public sealed class ImaginaryFriendSystem : EntitySystem
         SubscribeLocalEvent<ImaginaryFriendComponent, ComponentShutdown>(OnFriendShutdown);
         SubscribeLocalEvent<ImaginaryFriendComponent, GetVisMaskEvent>(OnFriendGetVisMask);
         SubscribeLocalEvent<ImaginaryFriendComponent, ExpandPvsEvent>(OnFriendExpandPvs);
+        SubscribeLocalEvent<ImaginaryFriendComponent, InteractionAttemptEvent>(OnFriendInteractionAttempt);
+        SubscribeLocalEvent<ImaginaryFriendComponent, UseAttemptEvent>(OnFriendUseAttempt);
+        SubscribeLocalEvent<GetVerbsEvent<Verb>>(OnGetVerbs);
+        SubscribeLocalEvent<GetVerbsEvent<AlternativeVerb>>(OnGetAlternativeVerbs);
         SubscribeLocalEvent<ImaginaryFriendOwnerComponent, ComponentShutdown>(OnOwnerShutdown);
         SubscribeLocalEvent<ImaginaryFriendOwnerComponent, ExpandPvsEvent>(OnOwnerExpandPvs);
     }
@@ -230,6 +236,28 @@ public sealed class ImaginaryFriendSystem : EntitySystem
     {
         if (ent.Comp.Suppressed)
             args.Cancel();
+    }
+
+    private void OnFriendInteractionAttempt(Entity<ImaginaryFriendComponent> ent, ref InteractionAttemptEvent args)
+    {
+        args.Cancelled = true;
+    }
+
+    private void OnFriendUseAttempt(Entity<ImaginaryFriendComponent> ent, ref UseAttemptEvent args)
+    {
+        args.Cancel();
+    }
+
+    private void OnGetVerbs(GetVerbsEvent<Verb> args)
+    {
+        if (HasComp<ImaginaryFriendComponent>(args.User))
+            args.Verbs.Clear();
+    }
+
+    private void OnGetAlternativeVerbs(GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (HasComp<ImaginaryFriendComponent>(args.User))
+            args.Verbs.Clear();
     }
 
     private void OnFriendMindAdded(Entity<ImaginaryFriendComponent> ent, ref MindAddedMessage args)
