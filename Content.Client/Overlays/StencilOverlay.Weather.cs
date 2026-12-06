@@ -63,12 +63,13 @@ public sealed partial class StencilOverlay
         worldHandle.SetTransform(Matrix3x2.Identity);
         worldHandle.UseShader(_protoManager.Index(StencilMask).Instance());
         worldHandle.DrawTextureRect(res.Blep!.Texture, worldBounds);
-        var curTime = _timing.RealTime;
-        var sprite = _sprite.GetFrame(weatherProto.Sprite, curTime);
+        // var curTime = _timing.RealTime; // Aquila Change
+        // var sprite = _sprite.GetFrame(weatherProto.Sprite, curTime); // Aquila Change
 
         // Draw the rain
         worldHandle.UseShader(_protoManager.Index(StencilDraw).Instance());
-        _parallax.DrawParallax(worldHandle, worldAABB, sprite, curTime, position, Vector2.Zero, modulate: (weatherProto.Color ?? Color.White).WithAlpha(alpha));
+        // _parallax.DrawParallax(worldHandle, worldAABB, sprite, curTime, position, Vector2.Zero, modulate: (weatherProto.Color ?? Color.White).WithAlpha(alpha)); // Aquila Change
+        DrawWeatherParallax(worldHandle, weatherProto, worldAABB, position, alpha); // Aquila Change
 
         worldHandle.SetTransform(Matrix3x2.Identity);
         worldHandle.UseShader(null);

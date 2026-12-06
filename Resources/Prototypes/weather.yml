@@ -2,9 +2,14 @@
 
 - type: weather
   id: Ashfall
-  sprite:
-    sprite: /Textures/Effects/weather.rsi
-    state: ashfall
+  # Aquila Change start
+  # sprite:
+  #   sprite: /Textures/Effects/weather.rsi
+  #   state: ashfall
+  sprite: /Textures/_Aquila/Effects/Weather/ash_cloud.png
+  # Aquila Change end
+  scrollSpeed: -1.25, -0.625 # Aquila Change
+  foregroundSprite: /Textures/_Aquila/Effects/Weather/ash_flakes.png # Aquila Change
   sound:
     path: /Audio/Effects/Weather/snowstorm_weak.ogg
     params:
@@ -19,9 +24,13 @@
 
 - type: weather
   id: AshfallLight
-  sprite:
-    sprite: /Textures/Effects/weather.rsi
-    state: ashfall_light
+  # Aquila Change start
+  # sprite:
+  #   sprite: /Textures/Effects/weather.rsi
+  #   state: ashfall_light
+  sprite: /Textures/_Aquila/Effects/Weather/ash_drift_light.png
+  # Aquila Change end
+  scrollSpeed: -0.3125, -0.625 # Aquila Change
   sound:
     path: /Audio/Effects/Weather/snowstorm_weak.ogg
     params:
@@ -30,9 +39,14 @@
 
 - type: weather
   id: AshfallHeavy
-  sprite:
-    sprite: /Textures/Effects/weather.rsi
-    state: ashfall_heavy
+  # Aquila Change start
+  # sprite:
+  #   sprite: /Textures/Effects/weather.rsi
+  #   state: ashfall_heavy
+  sprite: /Textures/_Aquila/Effects/Weather/ash_cloud_heavy.png
+  # Aquila Change end
+  scrollSpeed: -1.25, -0.625 # Aquila Change
+  foregroundSprite: /Textures/_Aquila/Effects/Weather/ash_flakes.png # Aquila Change
   sound:
     path: /Audio/Effects/Weather/snowstorm.ogg
     params:
