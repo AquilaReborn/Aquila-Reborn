@@ -252,6 +252,7 @@ public sealed class ImplantScannerSystem : EntitySystem
             RequireCanInteract = false,
             NeedHand = false,
             MultiplyDelay = false,
+            FaceTarget = false,
         };
 
         if (!_doAfter.TryStartDoAfter(doAfter, out var id, doAfterComp))
