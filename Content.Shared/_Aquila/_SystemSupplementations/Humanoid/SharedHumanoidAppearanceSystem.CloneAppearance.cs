@@ -14,7 +14,7 @@ public abstract partial class SharedHumanoidAppearanceSystem
         ApplyAppearance(target, appearance);
     }
 
-    private void ApplyAppearance(EntityUid target, HumanoidAppearanceComponent appearance)
+    private void ApplyAppearance(EntityUid target, HumanoidAppearanceComponent appearance, bool copyCustomBaseLayers = true)
     {
         if (!TryComp<HumanoidAppearanceComponent>(target, out var targetHumanoid))
             return;
@@ -26,7 +26,10 @@ public abstract partial class SharedHumanoidAppearanceSystem
         targetHumanoid.Height = appearance.Height;
         targetHumanoid.Width = appearance.Width;
         SetSex(target, appearance.Sex, false, targetHumanoid);
-        targetHumanoid.CustomBaseLayers = new(appearance.CustomBaseLayers);
+
+        if (copyCustomBaseLayers)
+            targetHumanoid.CustomBaseLayers = new(appearance.CustomBaseLayers);
+
         targetHumanoid.MarkingSet = new(appearance.MarkingSet);
         targetHumanoid.Gender = appearance.Gender;
 

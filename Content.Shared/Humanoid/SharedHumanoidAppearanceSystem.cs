@@ -203,7 +203,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         // Dirty(target, targetHumanoid);
         // RaiseMarkingsChanged(target); // Goob
         // Aquila Change end
-        ApplyAppearance(target, sourceHumanoid); // Aquila Change
+        ApplyAppearance(target, sourceHumanoid, false); // Aquila Change
     }
 
     /// <summary>
