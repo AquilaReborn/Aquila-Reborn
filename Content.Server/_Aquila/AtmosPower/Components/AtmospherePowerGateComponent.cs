@@ -1,7 +1,7 @@
-using Content.Server._Aquila.Atmospherics.Systems;
+using Content.Server._Aquila.AtmosPower.Systems;
 using Content.Shared.Atmos;
 
-namespace Content.Server._Aquila.Atmospherics.Components;
+namespace Content.Server._Aquila.AtmosPower.Components;
 
 /// <summary>
 /// Отключает питание машины, пока давление или содержание выбранного газа в атмосфере вокруг неё

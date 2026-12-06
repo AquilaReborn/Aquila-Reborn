@@ -1,10 +1,10 @@
-using Content.Server._Aquila.Atmospherics.Components;
+using Content.Server._Aquila.AtmosPower.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Power.Components;
 using Content.Shared.Popups;
 using Robust.Shared.Timing;
 
-namespace Content.Server._Aquila.Atmospherics.Systems;
+namespace Content.Server._Aquila.AtmosPower.Systems;
 
 /// <summary>
 /// Периодически проверяет атмосферу вокруг машины и отключает или возвращает ей питание,

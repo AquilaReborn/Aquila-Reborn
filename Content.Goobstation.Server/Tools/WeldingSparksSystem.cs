@@ -44,7 +44,7 @@ public sealed partial class WeldingSparksSystem : EntitySystem
 
     private void SpawnEffect(Entity<WeldingSparksComponent> ent, ref UseToolEvent args, DoAfterId id, EntityCoordinates spawnLoc)
     {
-        var effect = Spawn(ent.Comp.EffectProto, spawnLoc);
+        var effect = SpawnAtPosition(ent.Comp.EffectProto.Id, spawnLoc); // Aquila Change
         ent.Comp.SpawnedEffects.Add(id, effect);
 
         // Aquila Change start
