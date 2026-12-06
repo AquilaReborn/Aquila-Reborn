@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Text;
 using Content.Goobstation.Common.Chat;
-using Content.Server._Aquila.Chat;
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared._Goobstation.Wizard.Chuuni;
 using Content.Shared.CCVar;
@@ -378,10 +377,6 @@ public sealed partial class ChatSystem
             if (typeLOS && !data.Observer && !data.InLOS)
                 continue;
 
-            var vacuumHearing = _vacuumChat.GetHearing(source, listener);
-            if (vacuumHearing == VacuumHearing.None)
-                continue;
-
             if (TrySendUnclearMessage(ChatChannel.Local, listener, source, entHideChat, session.Channel))
                 continue;
 
@@ -393,7 +388,7 @@ public sealed partial class ChatSystem
             var (body, plainMessage) = BuildAquilaSegmentedBody(segments, source, listener, language, false);
             var wrappedMessage = WrapPublicMessage(source, name, body, language, colorOverride);
 
-            _chatManager.ChatMessageToOne(ChatChannel.Local, plainMessage, _vacuumChat.WrapMessage(vacuumHearing, wrappedMessage), source, entHideChat, session.Channel);
+            _chatManager.ChatMessageToOne(ChatChannel.Local, plainMessage, wrappedMessage, source, entHideChat, session.Channel);
         }
 
         var replayWrap = WrapPublicMessage(source, name, message, language, colorOverride);
@@ -469,10 +464,6 @@ public sealed partial class ChatSystem
             if (session.AttachedEntity is not { Valid: true } listener)
                 continue;
 
-            var vacuumHearing = _vacuumChat.GetHearing(source, listener);
-            if (vacuumHearing == VacuumHearing.None)
-                continue;
-
             if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
                 continue;
 
@@ -514,7 +505,7 @@ public sealed partial class ChatSystem
             var (body, plainMessage) = BuildAquilaSegmentedBody(segments, source, listener, language, obfuscateReadability);
             var wrappedMessage = WrapWhisperMessage(source, wrapId, wrapName, body, language, colorOverride);
 
-            _chatManager.ChatMessageToOne(ChatChannel.Whisper, plainMessage, _vacuumChat.WrapMessage(vacuumHearing, wrappedMessage), source, false, session.Channel);
+            _chatManager.ChatMessageToOne(ChatChannel.Whisper, plainMessage, wrappedMessage, source, false, session.Channel);
         }
 
         var replayWrap = WrapWhisperMessage(source, "chat-manager-entity-whisper-wrap-message", name, message, language, colorOverride);
