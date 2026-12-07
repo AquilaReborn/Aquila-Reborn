@@ -4,6 +4,7 @@ using Content.Shared._Aquila.CCVars;
 using Content.Shared.Maps;
 using Robust.Client.Audio;
 using Robust.Client.Graphics;
+using Robust.Client.Player;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Audio.Effects;
@@ -22,10 +23,12 @@ public sealed class RoomReverbSystem : EntitySystem
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IEyeManager _eye = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private readonly VacuumAudioSystem _vacuum = default!;
 
     private static readonly ProtoId<RoomReverbPrototype> SettingsId = "Default";
     private static readonly Vector2i[] Directions = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
@@ -169,7 +172,8 @@ public sealed class RoomReverbSystem : EntitySystem
     private ReverbProperties AnalyzeEnvironment(RoomReverbPrototype settings, ReverbProperties dry)
     {
         var position = _eye.CurrentEye.Position;
-        if (position.MapId == MapId.Nullspace
+        if (_player.LocalEntity is { } player && _vacuum.IsInVacuum(player)
+            || position.MapId == MapId.Nullspace
             || !_map.TryFindGridAt(position, out var gridUid, out var grid))
             return dry;
 
