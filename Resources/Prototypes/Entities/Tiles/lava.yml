@@ -8,7 +8,7 @@
     - Wall
   components:
   - type: TileEmission
-    color: "#FF4500"
+    color: "#FF8C00" # Aquila Change
   - type: StepTrigger
     requiredTriggeredSpeed: 0
     intersectRatio: 0.1
