@@ -1,0 +1,50 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Made by de liva",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+    {
+        "name": "advanced_chip"
+    },
+    {
+        "name": "ai_limiter"
+    },
+    {
+        "name": "ai_server"
+    },
+    {
+        "name": "bluespace_chip"
+    },
+    {
+        "name": "bluespace_server"
+    },
+    {
+        "name": "contained_singularity"
+    },
+    {
+        "name": "containment_cube"
+    },
+    {
+        "name": "nuclear_pasta"
+    },
+    {
+        "name": "plasma_chip"
+    },
+    {
+        "name": "radiator"
+    },
+    {
+        "name": "reinforced_frame"
+    },
+    {
+        "name": "steel_frame"
+    },
+    {
+        "name": "plasmic_pasta"
+    }
+    ]
+}
