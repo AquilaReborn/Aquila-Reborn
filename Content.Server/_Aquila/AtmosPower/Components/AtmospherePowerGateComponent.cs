@@ -1,5 +1,6 @@
 using Content.Server._Aquila.AtmosPower.Systems;
 using Content.Shared.Atmos;
+using Robust.Shared.Audio;
 
 namespace Content.Server._Aquila.AtmosPower.Components;
 
@@ -13,6 +14,8 @@ namespace Content.Server._Aquila.AtmosPower.Components;
 [Access(typeof(AtmospherePowerGateSystem))]
 public sealed partial class AtmospherePowerGateComponent : Component
 {
+    private const float SwitchSoundVariation = 0.05f;
+
     /// <summary>
     /// Нижняя граница давления в кПа, при которой машина ещё работает.
     /// </summary>
@@ -60,6 +63,24 @@ public sealed partial class AtmospherePowerGateComponent : Component
     /// </summary>
     [DataField]
     public LocId EnabledMessage = "atmosphere-power-gate-enabled";
+
+    /// <summary>
+    /// Звук, который играет, когда питание возвращается.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier EnabledSound = new SoundPathSpecifier("/Audio/_CorvaxGoob/Machine/terminal_on.ogg")
+    {
+        Params = AudioParams.Default.WithVariation(SwitchSoundVariation)
+    };
+
+    /// <summary>
+    /// Звук, который играет, когда питание отключается.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier DisabledSound = new SoundPathSpecifier("/Audio/_CorvaxGoob/Machine/terminal_off.ogg")
+    {
+        Params = AudioParams.Default.WithVariation(SwitchSoundVariation)
+    };
 
     /// <summary>
     /// Момент времени, когда условия атмосферы проверяются в следующий раз.

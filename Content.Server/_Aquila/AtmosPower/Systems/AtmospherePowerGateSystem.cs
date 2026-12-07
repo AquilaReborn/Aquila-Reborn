@@ -2,6 +2,7 @@ using Content.Server._Aquila.AtmosPower.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Power.Components;
 using Content.Shared.Popups;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Aquila.AtmosPower.Systems;
@@ -13,6 +14,7 @@ namespace Content.Server._Aquila.AtmosPower.Systems;
 public sealed class AtmospherePowerGateSystem : EntitySystem
 {
     [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
 
@@ -45,6 +47,7 @@ public sealed class AtmospherePowerGateSystem : EntitySystem
             if (power.PowerDisabled)
                 power.PowerDisabled = false;
 
+            _audio.PlayPvs(gate.EnabledSound, uid);
             _popup.PopupEntity(Loc.GetString(gate.EnabledMessage), uid, PopupType.Medium);
             return;
         }
@@ -55,6 +58,7 @@ public sealed class AtmospherePowerGateSystem : EntitySystem
         gate.DisabledByEnvironment = true;
         power.PowerDisabled = true;
 
+        _audio.PlayPvs(gate.DisabledSound, uid);
         _popup.PopupEntity(Loc.GetString(gate.DisabledMessage), uid, PopupType.MediumCaution);
     }
 

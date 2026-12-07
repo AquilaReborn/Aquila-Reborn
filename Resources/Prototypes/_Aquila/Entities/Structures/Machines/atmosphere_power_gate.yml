@@ -1,0 +1,13 @@
+- type: entity
+  parent: BaseMachinePowered
+  id: AtmospherePowerGateTestMachine
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/gasrecycler.rsi
+    state: icon
+  - type: AtmospherePowerGate
+    minPressure: 20
+    maxPressure: 200
+    gas: Oxygen
+    minGasMoles: 10
+    maxGasMoles: 100
