@@ -10,6 +10,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Client._Aquila.Audio;
 
@@ -17,6 +18,7 @@ public sealed class VacuumAudioSystem : EntitySystem
 {
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
@@ -27,11 +29,31 @@ public sealed class VacuumAudioSystem : EntitySystem
     private static readonly ProtoId<VacuumAudioPrototype> SettingsId = "Default";
     private const float MinOcclusionDistance = 0.1f;
 
+    private bool _audioEnvironment;
+    private bool _playerInVacuum;
+    private VacuumAudioPrototype? _settings;
+    private TimeSpan _nextCheck;
+
     public override void Initialize()
     {
         base.Initialize();
 
         _audio.GetOcclusionOverride += GetOcclusion;
+        Subs.CVar(_cfg, AquilaCVars.AudioEnvironment, OnAudioEnvironmentChanged, true);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var now = _timing.CurTime;
+        if (now < _nextCheck)
+            return;
+
+        _proto.TryIndex(SettingsId, out _settings);
+        _nextCheck = now + TimeSpan.FromSeconds(_settings?.UpdateInterval ?? 0.25f);
+
+        _playerInVacuum = _player.LocalEntity is { } player && IsInVacuum(player);
     }
 
     public override void Shutdown()
@@ -49,6 +71,11 @@ public sealed class VacuumAudioSystem : EntitySystem
         return HasComp<InVacuumComponent>(uid) || IsSpace(_transform.GetMapCoordinates(uid));
     }
 
+    private void OnAudioEnvironmentChanged(bool enabled)
+    {
+        _audioEnvironment = enabled;
+    }
+
     private float GetOcclusion(MapCoordinates listener, Vector2 delta, float distance, EntityUid? ignoredEnt)
     {
         var occlusion = 0f;
@@ -60,10 +87,10 @@ public sealed class VacuumAudioSystem : EntitySystem
             occlusion = _physics.IntersectRayPenetration(listener.MapId, ray, rayLength, ignoredEnt);
         }
 
-        if (!_cfg.GetCVar(AquilaCVars.AudioEnvironment) || !_proto.TryIndex(SettingsId, out var settings))
+        if (!_audioEnvironment || _settings is not { } settings)
             return occlusion;
 
-        if (_player.LocalEntity is { } player && IsInVacuum(player))
+        if (_playerInVacuum)
             return occlusion + settings.ListenerOcclusion;
 
         if (IsSourceInVacuum(ignoredEnt) || distance > MinOcclusionDistance && IsSpace(new MapCoordinates(listener.Position + delta, listener.MapId)))

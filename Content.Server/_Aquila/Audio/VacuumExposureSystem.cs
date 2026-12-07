@@ -39,6 +39,9 @@ public sealed class VacuumExposureSystem : EntitySystem
 
             if (IsInVacuum(uid, settings))
             {
+                if (HasComp<InVacuumComponent>(uid))
+                    continue;
+
                 var inVacuum = EnsureComp<InVacuumComponent>(uid);
                 Dirty(uid, inVacuum);
             }
