@@ -14,7 +14,7 @@ namespace Content.Client.Explosion;
 ///     This system is responsible for showing the client-side explosion effects (light source & fire-overlay). The
 ///     fire overlay code is just a bastardized version of the atmos plasma fire overlay and uses the same texture.
 /// </summary>
-public sealed class ExplosionOverlaySystem : EntitySystem
+public sealed partial class ExplosionOverlaySystem : EntitySystem // Aquila Change
 {
     [Dependency] private readonly IPrototypeManager _protoMan = default!;
     [Dependency] private readonly IResourceCache _resCache = default!;
@@ -31,6 +31,8 @@ public sealed class ExplosionOverlaySystem : EntitySystem
         SubscribeLocalEvent<ExplosionVisualsComponent, ComponentRemove>(OnCompRemove);
         SubscribeLocalEvent<ExplosionVisualsComponent, ComponentHandleState>(OnExplosionHandleState);
         _overlayMan.AddOverlay(new ExplosionOverlay(_appearance));
+
+        InitializeAquila(); // Aquila Change
     }
 
     private void OnExplosionHandleState(EntityUid uid, ExplosionVisualsComponent component, ref ComponentHandleState args)
@@ -56,7 +58,7 @@ public sealed class ExplosionOverlaySystem : EntitySystem
     private void OnCompRemove(EntityUid uid, ExplosionVisualsComponent component, ComponentRemove args)
     {
         if (TryComp(uid, out ExplosionVisualsTexturesComponent? textures) && !Deleted(textures.LightEntity))
-            QueueDel(textures.LightEntity);
+            QueueDeleteLight(textures); // Aquila Change
     }
 
     private void OnExplosionInit(EntityUid uid, ExplosionVisualsComponent component, ComponentInit args)

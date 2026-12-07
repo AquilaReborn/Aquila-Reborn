@@ -26,6 +26,10 @@
           ShardGlassPlasma:
             min: 1
             max: 2
+      # Aquila Change start
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      # Aquila Change end
   - type: IconSmooth
     base: pwindow
   - type: Construction

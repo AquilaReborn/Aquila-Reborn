@@ -541,6 +541,7 @@
   - HeadofSecurityNeck
   - HeadofSecurityJumpsuit
   - SecurityBackpack
+  - SurvivalSecurity # Aquila Change
   - SecurityMelee # Goobstation
   - SecurityWeapons # Aquila Change
   - TrinketsSecurity # Omu Edit
@@ -549,7 +550,6 @@
   - HeadofSecurityShoes # Goobstation edit
   - SecurityGloves #goob
   - HeadofSecurityGloves
-  - SurvivalSecurity
   - Trinkets
   - HeadofSecurityJobTrinkets
   - Animals # Goobstation
@@ -566,6 +566,7 @@
   - WardenHead
   - WardenJumpsuit
   - WardenBackpack # CorvaxGoobChanges: SecurityBackpack > WardenBackpack
+  - SurvivalSecurity # Aquila Change
   - SecurityMelee # Goobstation
   - SecurityWeapons # Aquila Change
   - TrinketsSecurity # Omu Edit
@@ -574,7 +575,6 @@
   - WardenOuterClothing
   - SecurityShoes
   - SecurityGloves #goob
-  - SurvivalSecurity
   - Trinkets
   - WardenJobTrinkets
   - Animals # Goobstation

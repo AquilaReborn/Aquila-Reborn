@@ -24,6 +24,7 @@
     containers:
       cluster-payload: !type:Container
   - type: ProjectileGrenade
+    triggerKey: timer # Aquila Change
   - type: AnimationPlayer
   - type: GenericVisualizer
     visuals:
@@ -75,7 +76,7 @@
     initialBeepDelay: 0
     beepInterval: 2
     delay: 3.5
-    keyOut: trigger # Goobchange for shrapnel payloads.
+    # keyOut: trigger # Goobchange for shrapnel payloads. # Aquila Change
   - type: TimerTriggerVisuals
     primingSound:
       path: /Audio/Effects/countdown.ogg
@@ -103,7 +104,7 @@
     initialBeepDelay: 0
     beepInterval: 2
     delay: 3.5
-    keyOut: trigger # Goob modgrenade shrapnel
+    # keyOut: trigger # Goob modgrenade shrapnel # Aquila Change
   - type: EmitSoundOnTrigger
     keysIn:
     - timer
@@ -136,7 +137,7 @@
     initialBeepDelay: 0
     beepInterval: 2
     delay: 3.5
-    keyOut: trigger # Goob edit Shrapnel modgrenade
+    # keyOut: trigger # Goob edit Shrapnel modgrenade # Aquila Change
   - type: EmitSoundOnTrigger
     keysIn:
     - timer
