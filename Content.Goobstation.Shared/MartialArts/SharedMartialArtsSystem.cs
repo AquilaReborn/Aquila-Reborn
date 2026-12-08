@@ -132,7 +132,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        if (!_timing.IsFirstTimePredicted)
+        if (_netManager.IsClient || !_timing.IsFirstTimePredicted) // Aquila Change
             return;
 
         var query = EntityQueryEnumerator<CanPerformComboComponent>();
@@ -206,9 +206,6 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             }
         }
 
-        if (_netManager.IsClient)
-            return;
-
         var dragonQuery =
             EntityQueryEnumerator<DragonKungFuTimerComponent, StatusEffectsComponent, MobStateComponent, PhysicsComponent>();
         while (dragonQuery.MoveNext(out var uid, out var timer, out var status, out var mobState, out var physics))
@@ -267,6 +264,9 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
 
     private void OnComboAttackPerformed(Entity<MartialArtsKnowledgeComponent> ent, ref ComboAttackPerformedEvent args)
     {
+        if (_netManager.IsClient) // Aquila Change
+            return;
+
         if (ent.Comp.Blocked)
         {
             var ev = new CanDoCQCEvent();
@@ -348,7 +348,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
 
     private void OnMeleeHit(MeleeHitEvent args)
     {
-        if (args.Handled)
+        if (_netManager.IsClient || args.Handled) // Aquila Change
             return;
 
         var ent = args.User;
