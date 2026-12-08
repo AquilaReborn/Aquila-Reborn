@@ -78,4 +78,10 @@ public sealed partial class AquilaCVars
     /// </summary>
     public static readonly CVarDef<bool> ChangelingRequireAbsorbed =
         CVarDef.Create("aquila.changeling_require_absorbed", false, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    /// Включает потайловую ходьбу всем мобам на сервере.
+    /// </summary>
+    public static readonly CVarDef<bool> TileMovement =
+        CVarDef.Create("aquila.tile_movement", false, CVar.SERVERONLY);
 }
