@@ -2,13 +2,13 @@ using Content.Server._Aquila.Movement.Components;
 using Content.Shared._Aquila.CCVars;
 using Content.Shared._vg.TileMovement;
 using Content.Shared.Ghost;
+using Content.Shared.Mobs.Components;
 using Robust.Shared.Configuration;
-using Robust.Shared.Player;
 
 namespace Content.Server._Aquila.Movement;
 
 /// <summary>
-/// Включает и выключает потайловую ходьбу у всех игроков на сервере по CVar <see cref="AquilaCVars.TileMovement"/>.
+/// Включает и выключает потайловую ходьбу у всех мобов на сервере по CVar <see cref="AquilaCVars.TileMovement"/>.
 /// Компонент выдаётся только этой системой, поэтому при выключении снимается только с помеченных сущностей.
 /// </summary>
 public sealed class TileMovementCvarSystem : EntitySystem
@@ -20,15 +20,15 @@ public sealed class TileMovementCvarSystem : EntitySystem
         base.Initialize();
 
         Subs.CVar(_cfg, AquilaCVars.TileMovement, OnTileMovementChanged, true);
-        SubscribeLocalEvent<ActorComponent, ComponentStartup>(OnActorStartup);
+        SubscribeLocalEvent<MobStateComponent, ComponentStartup>(OnMobStateStartup);
     }
 
     private void OnTileMovementChanged(bool enabled)
     {
         if (enabled)
         {
-            var actors = EntityQueryEnumerator<ActorComponent>();
-            while (actors.MoveNext(out var uid, out _))
+            var mobs = AllEntityQuery<MobStateComponent>();
+            while (mobs.MoveNext(out var uid, out _))
                 EnableTileMovement(uid);
 
             return;
@@ -46,7 +46,7 @@ public sealed class TileMovementCvarSystem : EntitySystem
         }
     }
 
-    private void OnActorStartup(Entity<ActorComponent> ent, ref ComponentStartup args)
+    private void OnMobStateStartup(Entity<MobStateComponent> ent, ref ComponentStartup args)
     {
         if (!_cfg.GetCVar(AquilaCVars.TileMovement))
             return;
