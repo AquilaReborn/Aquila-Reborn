@@ -38,17 +38,9 @@ public sealed class VacuumExposureSystem : EntitySystem
             exposure.NextCheck = now + TimeSpan.FromSeconds(settings.UpdateInterval);
 
             if (IsInVacuum(uid, settings))
-            {
-                if (HasComp<InVacuumComponent>(uid))
-                    continue;
-
-                var inVacuum = EnsureComp<InVacuumComponent>(uid);
-                Dirty(uid, inVacuum);
-            }
+                EnsureComp<InVacuumComponent>(uid);
             else
-            {
                 RemComp<InVacuumComponent>(uid);
-            }
         }
     }
 

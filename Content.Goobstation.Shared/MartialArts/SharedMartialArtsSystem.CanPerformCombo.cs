@@ -57,6 +57,8 @@ public partial class SharedMartialArtsSystem
 
     private void OnAttackPerformed(EntityUid uid, CanPerformComboComponent component, ComboAttackPerformedEvent args)
     {
+        if (!IsServerAuthority()) return; // Aquila Change
+
         if (!HasComp<MobStateComponent>(args.Target))
             return;
 
@@ -118,6 +120,8 @@ public partial class SharedMartialArtsSystem
     }
     private void OnComboBeingPerformed(Entity<CanPerformComboComponent> ent, ref ComboBeingPerformedEvent args)
     {
+        if (!IsServerAuthority()) return; // Aquila Change
+
         ent.Comp.BeingPerformed = args.ProtoId;
     }
 }

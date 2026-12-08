@@ -26,6 +26,8 @@ public abstract partial class SharedMartialArtsSystem
 
     private void OnMeleeHitEvent(Entity<KravMagaComponent> ent, ref MeleeHitEvent args)
     {
+        if (!IsServerAuthority()) return; // Aquila Change
+
         if (args.HitEntities.Count <= 0)
             return;
 
@@ -49,7 +51,7 @@ public abstract partial class SharedMartialArtsSystem
         switch (ent.Comp.SelectedMove)
         {
             case KravMagaMoves.LegSweep:
-                if(_netManager.IsClient)
+                if (_netManager.IsClient)
                     return;
 
                 if (_standingState.IsDown(hitEntity))
