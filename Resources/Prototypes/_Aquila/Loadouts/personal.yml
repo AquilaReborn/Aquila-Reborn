@@ -211,6 +211,15 @@
   storage:
     back:
     - FoodWatermelon
+
+- type: loadout
+  id: PersonalLoadoutVergilAndDanteInquisitorCloak
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - fd44833f-5d75-462a-9883-8110a422f3ff
+  equipment:
+    neck: ClothingNeckCloakInquisitor
 # VergilAndDante
 
 # onionsenpai
