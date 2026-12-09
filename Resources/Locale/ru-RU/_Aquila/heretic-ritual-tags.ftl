@@ -43,6 +43,7 @@ heretic-ritual-tag-cigarette = сигарета
 heretic-ritual-tag-cigfilter = сигаретный фильтр
 heretic-ritual-tag-cigpack = пачка сигарет
 heretic-ritual-tag-cleaver = мясницкий секач
+heretic-ritual-tag-clothmade = ткань
 heretic-ritual-tag-clownemergencyoxygentank = весёлый аварийный кислородный баллон
 heretic-ritual-tag-clownmask = маска и парик клоуна
 heretic-ritual-tag-clownrecorder = клоунский диктофон

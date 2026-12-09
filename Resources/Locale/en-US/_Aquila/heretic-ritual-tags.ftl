@@ -43,6 +43,7 @@ heretic-ritual-tag-cigarette = cigarette
 heretic-ritual-tag-cigfilter = cigarette filter
 heretic-ritual-tag-cigpack = cigarette pack
 heretic-ritual-tag-cleaver = butcher's cleaver
+heretic-ritual-tag-clothmade = cloth
 heretic-ritual-tag-clownemergencyoxygentank = funny emergency oxygen tank
 heretic-ritual-tag-clownmask = clown wig and mask
 heretic-ritual-tag-clownrecorder = clown recorder

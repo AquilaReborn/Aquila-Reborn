@@ -72,6 +72,7 @@ public sealed partial class HereticRitualRuneRadialMenu : RadialMenu
 
             button.AddChild(texture);
             main.AddChild(button);
+            AddRitualDescriptionHint(button, ritualPrototype, main); // Aquila Change
         }
 
         AddHereticRitualMenuButtonOnClickAction(main);

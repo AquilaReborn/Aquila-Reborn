@@ -140,8 +140,7 @@ public partial class SharedMartialArtsSystem
                         !TryComp(bone, out BoneComponent? boneComp) || boneComp.BoneSeverity == BoneSeverity.Broken)
                         break;
 
-                    _trauma.ApplyDamageToBone(bone, boneComp.BoneIntegrity, boneComp);
-                    ComboPopup(ent, args.Target, "Neck Snap");
+                    TryApplyNeckSnap(ent, args.Target, (targetedBodyPart.Value.Id, woundable), boneComp); // Aquila Change
                     break;
                 }
 
