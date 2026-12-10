@@ -93,8 +93,10 @@ namespace Content.Shared._Aquila.EventContent.Sir_Felix.Attachments.Systems
     }
 }
 
-public sealed class AttachmentInsertedEvent : HandledEntityEventArgs
+public sealed class AttachmentInsertedEvent : EntityEventArgs, IHandleableEvent
 {
+    public bool Handled { get; set; }
+
     public readonly EntityUid Attachment;
     public readonly EntityUid Weapon;
     public AttachmentInsertedEvent(EntityUid attachment, EntityUid weapon)
@@ -104,8 +106,10 @@ public sealed class AttachmentInsertedEvent : HandledEntityEventArgs
     }
 }
 
-public sealed class AttachmentRemovedEvent : HandledEntityEventArgs
+public sealed class AttachmentRemovedEvent : EntityEventArgs, IHandleableEvent
 {
+    public bool Handled { get; set; }
+
     public readonly EntityUid Attachment;
     public readonly EntityUid Weapon;
 
@@ -117,8 +121,10 @@ public sealed class AttachmentRemovedEvent : HandledEntityEventArgs
 }
 
 
-public sealed class AttachmentGetVerbs : HandledEntityEventArgs
+public sealed class AttachmentGetVerbs : EntityEventArgs, IHandleableEvent
 {
+    public bool Handled { get; set; }
+
     public readonly EntityUid Weapon;
     public readonly GetVerbsEvent<ActivationVerb> GetVerbsEvent;
     public AttachmentGetVerbs(EntityUid weapon, GetVerbsEvent<ActivationVerb> getVerbsEvent)
@@ -128,8 +134,10 @@ public sealed class AttachmentGetVerbs : HandledEntityEventArgs
     }
 }
 
-public sealed class AttachmentGetItemActions : HandledEntityEventArgs
+public sealed class AttachmentGetItemActions : EntityEventArgs, IHandleableEvent
 {
+    public bool Handled { get; set; }
+
     public readonly EntityUid Weapon;
     public readonly GetItemActionsEvent GetItemActions;
     public AttachmentGetItemActions(EntityUid weapon, GetItemActionsEvent getItemActionsEvent)
