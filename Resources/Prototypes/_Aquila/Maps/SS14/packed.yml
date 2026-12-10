@@ -1,6 +1,6 @@
 - type: gameMap
-  id: PackedAquila
-  mapName: 'Packed'
+  id: AquilaPacked
+  mapName: 'Packed Station'
   mapPath: /Maps/_Aquila/Stations/AquilaPacked.yml
   minPlayers: 0
   stations:
@@ -8,7 +8,7 @@
       stationProto: StandardNanotrasenStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: '{0} Packed {1}'
+          mapNameTemplate: '{0} Packed Station {1}'
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
