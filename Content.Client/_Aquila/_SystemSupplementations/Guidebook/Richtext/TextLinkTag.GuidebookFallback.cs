@@ -5,13 +5,19 @@ namespace Content.Client.Guidebook.RichText;
 
 public sealed partial class TextLinkTag
 {
-    private static void OpenGuidebookFallback(string link)
+    [Dependency] private readonly IEntitySystemManager _entitySystems = default!;
+    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+
+    public TextLinkTag()
     {
-        var prototypes = IoCManager.Resolve<IPrototypeManager>();
-        if (!prototypes.HasIndex<GuideEntryPrototype>(link))
+        IoCManager.InjectDependencies(this);
+    }
+
+    private void OpenGuidebookFallback(string link)
+    {
+        if (!_prototypes.HasIndex<GuideEntryPrototype>(link))
             return;
 
-        var systems = IoCManager.Resolve<IEntitySystemManager>();
-        systems.GetEntitySystem<GuidebookSystem>().OpenHelp(new List<ProtoId<GuideEntryPrototype>> { link });
+        _entitySystems.GetEntitySystem<GuidebookSystem>().OpenHelp(new List<ProtoId<GuideEntryPrototype>> { link });
     }
 }

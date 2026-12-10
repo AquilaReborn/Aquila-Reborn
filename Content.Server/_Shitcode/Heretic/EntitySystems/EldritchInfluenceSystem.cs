@@ -22,7 +22,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class EldritchInfluenceSystem : EntitySystem
+public sealed partial class EldritchInfluenceSystem : EntitySystem // Aquila Change
 {
     [Dependency] private readonly SharedDoAfterSystem _doafter = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
@@ -41,6 +41,7 @@ public sealed class EldritchInfluenceSystem : EntitySystem
         SubscribeLocalEvent<EldritchInfluenceComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<EldritchInfluenceComponent, EldritchInfluenceDoAfterEvent>(OnDoAfter);
         SubscribeLocalEvent<EldritchInfluenceComponent, ExaminedEvent>(OnExamine);
+        InitializeAquila(); // Aquila Change
     }
 
     private void OnExamine(Entity<EldritchInfluenceComponent> ent, ref ExaminedEvent args)

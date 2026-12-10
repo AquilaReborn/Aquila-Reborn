@@ -19,5 +19,5 @@ public sealed partial class MoonLunaticComponent : Component
     /// Звук, с которым при снятии лунатизма рассыпается амулет.
     /// </summary>
     [DataField]
-    public SoundSpecifier CleanseSound = new SoundPathSpecifier("/Audio/Magic/forcewall.ogg");
+    public SoundSpecifier CleanseSound = new SoundPathSpecifier("/Audio/_Goobstation/Heretic/runebreak.ogg");
 }
