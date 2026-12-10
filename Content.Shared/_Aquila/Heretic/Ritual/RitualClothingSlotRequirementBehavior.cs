@@ -3,7 +3,7 @@ using Content.Shared.Heretic.Prototypes;
 using Content.Shared.Inventory;
 using Robust.Shared.Containers;
 
-namespace Content.Server.Heretic.Ritual;
+namespace Content.Shared.Heretic.Ritual;
 
 /// <summary>
 /// Требует заданное число лежащих рядом с платформой предметов одежды, занимающих указанные слоты.

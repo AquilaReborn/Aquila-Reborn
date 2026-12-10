@@ -17,7 +17,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Lavaland.Shuttles.Systems;
 
-public sealed class DockingShuttleSystem : SharedDockingShuttleSystem
+public sealed partial class DockingShuttleSystem : SharedDockingShuttleSystem // Aquila Change
 {
     [Dependency] private readonly DockingConsoleSystem _console = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;

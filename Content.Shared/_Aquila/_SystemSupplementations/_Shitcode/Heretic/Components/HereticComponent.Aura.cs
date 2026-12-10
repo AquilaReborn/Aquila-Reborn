@@ -12,7 +12,7 @@ public sealed partial class HereticComponent
     /// Threshold of total knowledge points after which the heretic gets a visible aura.
     /// </summary>
     [DataField]
-    public float PointsToAura = 5f;
+    public float PointsToAura = 7f;
 
     /// <summary>
     /// Whether the heretic has taken the feast of owls; after that the aura never appears again.

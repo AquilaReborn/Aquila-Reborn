@@ -1,0 +1,8 @@
+- type: lavalandGridRuin
+  id: LabourCamp
+  name: lavaland-ruin-labour-camp
+  path: /Maps/_Aquila/Lavaland/labour_camp.yml
+  priority: 2
+  minDistance: 120
+  spawnAttempts: 20
+  patchToPlanet: false

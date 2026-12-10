@@ -3,7 +3,7 @@ using Content.Shared.Stacks;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server.Heretic.Ritual;
+namespace Content.Shared.Heretic.Ritual;
 
 /// <summary>
 /// Требует заданное число предметов указанного типа стака, суммируя несколько стаков.

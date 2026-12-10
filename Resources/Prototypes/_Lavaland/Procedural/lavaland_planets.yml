@@ -33,6 +33,8 @@
     whitelist: # TODO fix shuttles FTLing on planets and remove this whitelist
       components:
       - MiningShuttle
+      tags: # Aquila Change
+      - SecurityShuttle # Aquila Change
   - type: WeatherScheduler # Regular ash storms
     stages:
     - duration: # 10-15 minutes of calm
