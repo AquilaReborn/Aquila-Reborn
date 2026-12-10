@@ -90,7 +90,7 @@ namespace Content.Server.Tabletop
             if (component.Session is not { } session)
                 return;
 
-            if (!_hands.TryGetActiveItem(uid, out var handEnt))
+            if (!_hands.TryGetActiveItem(args.User, out var handEnt)) // Aquila Change
                 return;
 
             if (!TryComp<ItemComponent>(handEnt, out var item))
@@ -99,7 +99,7 @@ namespace Content.Server.Tabletop
             if (component.HologramsSpawned > component.MaximumHologramsAllowed)
             {
                 _chat.SendAdminAlert($"{EntityManager.ToPrettyString(args.User):user} is attempting to put more holograms than allowed in a gameboard.");
-                _popupSystem.PopupEntity("Nuh uh.", uid, args.User);
+                _popupSystem.PopupEntity(Loc.GetString("tabletop-hologram-limit"), uid, args.User); // Aquila Change
                 return;
 
             }

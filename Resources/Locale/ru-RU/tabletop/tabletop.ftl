@@ -5,6 +5,8 @@ tabletop-verb-dump-pieces = Скинуть фигурки
 tabletop-default-board-name = Настольная игра
 tabletop-error-remove-non-hologram = Вы не можете убрать встроенную фигурку!
 tabletop-added-piece = Доска ярко сияет!
+# Aquila Change
+tabletop-hologram-limit = Доска не вмещает больше фигурок!
 
 ## Chess
 
