@@ -26,7 +26,7 @@ using Content.Shared.Cargo.Components;
 
 namespace Content.Server._Lavaland.Shuttles.Systems;
 
-public sealed class DockingConsoleSystem : SharedDockingConsoleSystem
+public sealed partial class DockingConsoleSystem : SharedDockingConsoleSystem // Aquila Change
 {
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
@@ -58,6 +58,7 @@ public sealed class DockingConsoleSystem : SharedDockingConsoleSystem
     private void OnMapInit(Entity<DockingConsoleComponent> ent, ref MapInitEvent args)
     {
         UpdateShuttle(ent);
+        RefreshDestinationsHook(ent); // Aquila Change
         UpdateUI(ent);
         Dirty(ent);
     }
@@ -89,6 +90,7 @@ public sealed class DockingConsoleSystem : SharedDockingConsoleSystem
         if (TerminatingOrDeleted(ent.Comp.Shuttle))
             UpdateShuttle(ent);
 
+        RefreshDestinationsHook(ent); // Aquila Change
         UpdateUI(ent);
     }
 
@@ -143,6 +145,8 @@ public sealed class DockingConsoleSystem : SharedDockingConsoleSystem
         if (ent.Comp.Shuttle is not {} shuttle || !TryComp<DockingShuttleComponent>(shuttle, out var docking))
             return;
 
+        RefreshDestinationsHook(ent); // Aquila Change
+
         if (args.Index < 0 || args.Index > docking.Destinations.Count)
             return;
 
@@ -152,7 +156,7 @@ public sealed class DockingConsoleSystem : SharedDockingConsoleSystem
         if (map == Transform(shuttle).MapID)
             return;
 
-        if (FindLargestGrid(map) is not {} grid)
+        if (FindLargestGridForDock(map, docking.DockTag) is not {} grid) // Aquila Change
             return;
 
         Log.Debug($"{ToPrettyString(args.Actor):user} is FTL-docking {ToPrettyString(shuttle):shuttle} to {ToPrettyString(grid):grid}");
@@ -160,7 +164,7 @@ public sealed class DockingConsoleSystem : SharedDockingConsoleSystem
         _shuttle.FTLToDock(shuttle, Comp<ShuttleComponent>(shuttle), grid, priorityTag: docking.DockTag);
     }
 
-    private readonly ResPath _miningShuttlePath = new("/Maps/_CorvaxGoob/Lavaland/mining.yml"); // Corvax-Goob
+    // private readonly ResPath _miningShuttlePath = new("/Maps/_CorvaxGoob/Lavaland/mining.yml"); // Corvax-Goob // Aquila Change
 
     /// <summary>
     /// Load a new mining shuttle if it still doesn't exist
@@ -184,7 +188,8 @@ public sealed class DockingConsoleSystem : SharedDockingConsoleSystem
 
         // Load grid
         _mapSystem.CreateMap(out var dummyMap);
-        if (!_mapLoader.TryLoadGrid(dummyMap, _miningShuttlePath, out var shuttle))
+        // if (!_mapLoader.TryLoadGrid(dummyMap, _miningShuttlePath, out var shuttle)) // Aquila Change
+        if (!_mapLoader.TryLoadGrid(dummyMap, ent.Comp.ShuttlePath, out var shuttle)) // Aquila Change
         {
             Log.Error("Failed to call Mining shuttle since it failed to load.");
             return;
@@ -198,9 +203,12 @@ public sealed class DockingConsoleSystem : SharedDockingConsoleSystem
         }
 
         // Add the station of the calling console
-        var shuttleUid = ent.Comp.Shuttle;
+        // var shuttleUid = ent.Comp.Shuttle; // Aquila Change
+        var shuttleUid = shuttle.Value.Owner; // Aquila Change
         if (!TryComp<DockingShuttleComponent>(shuttleUid, out var shuttleComp))
             return;
+
+        ent.Comp.Shuttle = shuttleUid; // Aquila Change
         if (shuttleComp.Station == null)
         {
             var targetUid = Transform(ent).MapUid;
@@ -208,12 +216,13 @@ public sealed class DockingConsoleSystem : SharedDockingConsoleSystem
             if (targetUid == null)
                 return;
 
-            RaiseLocalEvent(shuttleUid.Value, new ShuttleAddStationEvent(targetUid.Value, targetMap), false);
+            RaiseLocalEvent(shuttleUid, new ShuttleAddStationEvent(targetUid.Value, targetMap), false); // Aquila Change
         }
 
         // Finally FTL
         _shuttle.FTLToDock(shuttle.Value, Comp<ShuttleComponent>(shuttle.Value), grid, priorityTag: docking.DockTag);
         UpdateShuttle(ent);
+        RefreshDestinationsHook(ent); // Aquila Change
         UpdateUI(ent);
         Dirty(ent);
 

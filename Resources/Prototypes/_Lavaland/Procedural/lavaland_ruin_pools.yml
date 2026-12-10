@@ -53,5 +53,6 @@
     Generator: 3
     Mug: 1
     Temple: 1
+    LabourCamp: 1 # Aquila Change
   markerRuins:
     CommonRuin5x5: 50

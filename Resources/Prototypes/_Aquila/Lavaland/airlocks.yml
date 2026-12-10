@@ -1,0 +1,22 @@
+- type: entity
+  parent: AirlockGlassShuttle
+  id: AirlockDockSecurity
+  suffix: External, Security, Glass, Docking, Locked
+  components:
+  - type: PriorityDock
+    tag: DockSecurity
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsExternal ]
+
+- type: entity
+  parent: AirlockDockSecurity
+  id: AirlockDockSecurityFilled
+  suffix: Security, Filled, Locked
+  components:
+  - type: GridFill
+    path: /Maps/_Aquila/Lavaland/security_shuttle.yml
+    addComponents:
+    - type: IFF
+      flags:
+      - HideLabel

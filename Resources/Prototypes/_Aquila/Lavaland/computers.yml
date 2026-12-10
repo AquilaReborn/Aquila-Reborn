@@ -1,0 +1,10 @@
+- type: entity
+  parent: BaseComputerDocking
+  id: ComputerShuttleSecurityLavaland
+  components:
+  - type: DockingConsole
+    windowTitle: lavaland-security-console-window-title
+    shuttleWhitelist:
+      tags:
+      - SecurityShuttle
+    shuttlePath: /Maps/_Aquila/Lavaland/security_shuttle.yml
