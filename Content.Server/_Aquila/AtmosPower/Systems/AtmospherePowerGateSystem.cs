@@ -9,7 +9,7 @@ namespace Content.Server._Aquila.AtmosPower.Systems;
 
 /// <summary>
 /// Периодически проверяет атмосферу вокруг машины и отключает или возвращает ей питание,
-/// когда давление или содержание выбранного газа выходят за допустимые границы.
+/// когда давление, температура или содержание выбранного газа выходят за допустимые границы.
 /// </summary>
 public sealed class AtmospherePowerGateSystem : EntitySystem
 {
@@ -67,10 +67,13 @@ public sealed class AtmospherePowerGateSystem : EntitySystem
         var mixture = _atmosphere.GetContainingMixture(uid);
         var pressure = mixture?.Pressure ?? 0f;
         var moles = mixture?.GetMoles(gate.Gas) ?? 0f;
+        var temperature = mixture?.Temperature ?? 0f;
 
         return pressure >= gate.MinPressure
             && pressure <= gate.MaxPressure
             && moles >= gate.MinGasMoles
-            && moles <= gate.MaxGasMoles;
+            && moles <= gate.MaxGasMoles
+            && temperature >= gate.MinTemperature
+            && temperature <= gate.MaxTemperature;
     }
 }
