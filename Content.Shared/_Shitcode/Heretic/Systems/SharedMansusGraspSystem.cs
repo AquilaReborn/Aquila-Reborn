@@ -146,6 +146,8 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem // Aquila C
 
             case "Lock":
                 {
+                    if (TryOpenLockedContainer(target, performer)) break; // Aquila Change
+
                     if (!TryComp<DoorComponent>(target, out var door))
                         break;
 

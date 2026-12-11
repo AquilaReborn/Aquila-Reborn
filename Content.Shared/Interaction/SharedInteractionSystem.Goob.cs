@@ -35,7 +35,7 @@ public abstract partial class SharedInteractionSystem
         bool interactionParticles = true,
         StellarInteractionParticleType interactionParticleType = StellarInteractionParticleType.Use)
     {
-        DoContactInteraction(uidA, uidB, args);
+        if (!IsContactBlocked(used)) DoContactInteraction(uidA, uidB, args); // Aquila Change
 
         if (!interactionParticles || !_interactionParticlesEnabled || _interactionParticlesSuppressed || uidB is not { } target || args?.Handled == false || uidA == target)
             return;
