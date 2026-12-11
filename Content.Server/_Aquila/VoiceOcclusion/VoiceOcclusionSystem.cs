@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared._Aquila.VoiceOcclusion;
 
 namespace Content.Server._Aquila.VoiceOcclusion;
