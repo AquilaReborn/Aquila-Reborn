@@ -40,6 +40,9 @@ public sealed class ConveyorController : SharedConveyorController
     {
         _signalSystem.EnsureSinkPorts(uid, component.ReversePort, component.ForwardPort, component.OffPort);
 
+        if (component.ActivateOnInit)
+            SetState(uid, ConveyorState.Forward, component);
+
         if (PhysicsQuery.TryComp(uid, out var physics))
         {
             var shape = new PolygonShape();

@@ -1,6 +1,21 @@
 ### Tier 0
 
 - type: entity
+  id: NanoalloyIndustrialPart
+  name: nano alloy
+  parent: BaseIndustrialPart
+  description: Patented
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: nanoalloy
+    - type: Tag
+      tags:
+      - Nanoalloy
+    - type: StaticPrice
+      price: 200
+
+- type: entity
   id: RadiatorIndustrialPart
   name: radiator
   parent: BaseIndustrialPart
@@ -12,6 +27,8 @@
     - type: Tag
       tags:
       - SteelRadiator
+    - type: StaticPrice
+      price: 7
 
 - type: entity
   id: SteelFrameIndustrialPart
@@ -22,6 +39,11 @@
   components:
     - type: Sprite
       state: steel_frame
+    - type: StaticPrice
+      price: 12
+    - type: Tag
+      tags:
+      - SteelFrame
 
 - type: entity
   id: NuclearPastaIndustrialPart
@@ -32,6 +54,11 @@
   components:
     - type: Sprite
       state: nuclear_pasta
+    - type: StaticPrice
+      price: 200
+    - type: Tag
+      tags:
+      - NuclearPasta
 
 - type: entity
   id: PlasmicPastaIndustrialPart
@@ -42,6 +69,11 @@
   components:
     - type: Sprite
       state: plasmic_pasta
+    - type: StaticPrice
+      price: 100
+    - type: Tag
+      tags:
+      - PlasmicPasta
 
 ### Tier 1
 
@@ -60,6 +92,8 @@
     - type: Tag
       tags:
       - AiLimiter
+    - type: StaticPrice
+      price: 130
 
 - type: entity
   id: AdvancedChipIndustrialPart
@@ -73,6 +107,8 @@
     - type: Tag
       tags:
       - AdvancedChip
+    - type: StaticPrice
+      price: 0
 
 - type: entity
   id: ReinforcedFrameIndustrialPart
@@ -83,6 +119,14 @@
   components:
     - type: Sprite
       state: reinforced_frame
+    - type: Construction
+      graph: AutomatedReiforcedFrame
+      node: reinfframe
+    - type: Tag
+      tags:
+      - ReinforcedFrame
+    - type: StaticPrice
+      price: 400
 
 ### Tier 2
 
@@ -98,6 +142,12 @@
     - type: Construction
       graph: AutomatedAIServer
       node: aiserver
+    - type: Tag
+      tags:
+      - AiServer
+    - type: StaticPrice
+      price: 1250
+
 
 - type: entity
   id: BluespaceChipIndustrialPart
@@ -108,6 +158,11 @@
   components:
     - type: Sprite
       state: bluespace_chip
+    - type: Tag
+      tags:
+      - BluespaceChip
+    - type: StaticPrice
+      price: 900
 
 - type: entity
   id: PlasmicChipIndustrialPart
@@ -118,6 +173,11 @@
   components:
     - type: Sprite
       state: plasma_chip
+    - type: Tag
+      tags:
+      - PlasmicChip
+    - type: StaticPrice
+      price: 320
 
 - type: entity
   id: ContainmentCubeIndustrialPart
@@ -126,8 +186,16 @@
   description: Strong plasma enchanced container for keeping a little singularity inside
   suffix: Industry
   components:
+    - type: Construction
+      graph: ContainmentCubeIndustrialPart
+      node: cont_cube
     - type: Sprite
       state: containment_cube
+    - type: Tag
+      tags:
+      - ContainmentCube
+    - type: StaticPrice
+      price: 1700
 
 ### Tier 3
 
@@ -140,6 +208,14 @@
   components:
     - type: Sprite
       state: bluespace_server
+    - type: Construction
+      graph: AutomatedBluespaceServer
+      node: bsserver
+    - type: Tag
+      tags:
+      - BluespaceServer
+    - type: StaticPrice
+      price: 15000
 
 - type: entity
   id: ContainedSingularityIndustrialPart
@@ -148,5 +224,13 @@
   description: You better, and I mean BETTER handle it with care.
   suffix: Industry
   components:
+    - type: Construction
+      graph: ContainedSingularityIndustrialPart
+      node: contsingulo
     - type: Sprite
       state: contained_singularity
+    - type: Tag
+      tags:
+      - ContainedSingulo
+    - type: StaticPrice
+      price: 80000

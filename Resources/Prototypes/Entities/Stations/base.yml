@@ -74,7 +74,7 @@
             - type: ProtectedGrid
             - type: TradeStation
           paths:
-            - /Maps/_Goobstation/Shuttles/trading_outpost.yml #Goobstation
+            - /Maps/_Aquila/Nonstations/Aquila_Trade.yml #AQUILA FACTORY
           nameDataset: TradeStationNames
         # Spawn last
         ruins: !type:GridSpawnGroup

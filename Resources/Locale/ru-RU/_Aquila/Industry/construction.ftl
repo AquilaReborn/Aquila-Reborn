@@ -1,0 +1,12 @@
+construction-ai-limiter = ограничитель ИИ
+construction-radiator-aq = радиатор
+construction-ai-server = сервер ИИ
+construction-bs-chip = блюспейс чип
+construction-nailbox = гвозди
+construction-stf = стальной каркас
+construction-rff = усиленный стальной каркас
+construction-nanoalloy = наносплав
+construction-cont = сдерживающий куб
+construction-plasmic-pasta = плазменная паста
+construction-nuclear-pasta = ядерная паста
+construction-plasmic-chip = плазменный чип

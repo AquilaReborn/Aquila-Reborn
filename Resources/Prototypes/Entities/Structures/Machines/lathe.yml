@@ -151,6 +151,7 @@
     unlitIdleState: unlit
     unlitRunningState: unlit-building
     staticPacks:
+    - aquilaIndustrialAutholate # AQUILA FACTORYYY
     - ToolsStatic
     - PartsStatic
     - AtmosStatic

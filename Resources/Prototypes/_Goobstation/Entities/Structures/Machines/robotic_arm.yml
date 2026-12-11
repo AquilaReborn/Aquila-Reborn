@@ -6,6 +6,10 @@
   name: robotic arm
   description: A high-tech robotic arm capable of moving items to and from machines that have automation upgrades.
   components:
+  - type: RCDDeconstructable # AQUILAAA
+    cost: 0
+    delay: 0
+    fx: EffectRCDConstruct0
   # Visuals
   - type: Sprite
     sprite: _Goobstation/Structures/Machines/robotic_arm.rsi

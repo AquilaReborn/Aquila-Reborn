@@ -6,6 +6,10 @@
   name: constructor
   description: The machine putting assistants out of a job, it can build anything using supplied materials.
   components:
+  - type: RCDDeconstructable # Aquila
+    cost: 0
+    delay: 0
+    fx: EffectRCDConstruct0
   # Appearance
   - type: Sprite
     sprite: _Goobstation/Structures/Machines/constructor.rsi

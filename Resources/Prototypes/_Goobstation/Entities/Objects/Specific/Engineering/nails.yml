@@ -117,6 +117,9 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Specific/Engineering/nail_box.rsi
     state: icon
+  - type: Tag # Aquila
+    tags: 
+    - Nailbox
 
 - type: entity
   parent: [ MagazineBoxNail, BaseSyndicateContraband ]

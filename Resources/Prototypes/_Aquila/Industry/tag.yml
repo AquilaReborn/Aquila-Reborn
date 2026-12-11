@@ -1,8 +1,44 @@
 - type: Tag
-  id: AiLimiter
-
-- type: Tag
   id: SteelRadiator
 
 - type: Tag
+  id: AiLimiter
+
+- type: Tag
   id: AdvancedChip
+
+- type: Tag
+  id: ReinforcedFrame
+
+- type: Tag
+  id: AiServer
+
+- type: Tag
+  id: BluespaceChip
+
+- type: Tag
+  id: PlasmicChip
+
+- type: Tag
+  id: ContainmentCube
+
+- type: Tag
+  id: BluespaceServer
+
+- type: Tag
+  id: ContainedSingulo
+
+- type: Tag
+  id: SteelFrame
+
+- type: Tag
+  id: PlasmicPasta
+
+- type: Tag
+  id: NuclearPasta
+
+- type: Tag
+  id: Nanoalloy
+
+- type: Tag
+  id: Nailbox

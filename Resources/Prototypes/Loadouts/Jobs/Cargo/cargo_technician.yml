@@ -24,7 +24,7 @@
 - type: loadout
   id: CargoTechnicianHead
   equipment:
-    head: ClothingHeadHatCargosoft
+    head: ClothingHeadHatHardhatOrange # Aquila Changes
 
 
 # Jumpsuit

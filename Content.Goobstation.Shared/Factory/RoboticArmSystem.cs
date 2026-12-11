@@ -126,7 +126,7 @@ public sealed partial class RoboticArmSystem : EntitySystem
                 if (!TryDrop(ent, item))
                     continue;
 
-                StartMoving(ent);
+                //StartMoving(ent);
                 _device.InvokePort(uid, comp.MovedPort);
             }
             else if (TryPickupAny(ent))
