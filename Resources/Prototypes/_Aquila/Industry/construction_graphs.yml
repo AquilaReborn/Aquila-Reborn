@@ -1,0 +1,86 @@
+- type: constructionGraph
+  id: AutomatedPotatoAIChip
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: potatoaichip
+          steps:
+            - material: Steel
+              amount: 3
+              doAfter: 0.2
+            - material: Glass
+              amount: 2
+              doAfter: 0.2
+            - material: Cable
+              amount: 2
+              doAfter: 0.2
+            - material: Plastic
+              amount: 1
+              doAfter: 0.2
+    - node: potatoaichip
+      entity: PotatoAIChip
+
+- type: constructionGraph
+  id: AutomatedAILimiter
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: ailimiter
+          steps:
+            - material: Steel
+              amount: 3
+              doAfter: 1
+            - material: Cable
+              amount: 3
+              doAfter: 1
+            - tag: SmallAIChip
+              icon:
+                sprite: Objects/Misc/potatoai_chip.rsi
+                state: icon
+              name: construction-graph-tag-super-compact-ai-chip
+              doAfter: 1
+            - tag: SmallAIChip
+              icon:
+                sprite: Objects/Misc/potatoai_chip.rsi
+                state: icon
+              name: construction-graph-tag-super-compact-ai-chip
+              doAfter: 1
+    - node: ailimiter
+      entity: AiLimiterIndustrialPart
+
+- type: constructionGraph
+  id: AutomatedAIServer
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: aiserver
+          steps:
+            - material: Plastic
+              amount: 5
+              doAfter: 2
+            - material: Cable
+              amount: 7
+              doAfter: 2
+            - tag: AiLimiter
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: ai_limiter
+              name: construction-ai-limiter
+              doAfter: 2
+            - tag: AiLimiter
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: ai_limiter
+              name: construction-ai-limiter
+              doAfter: 2
+            - tag: AiLimiter
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: ai_limiter
+              name: construction-ai-limiter
+              doAfter: 2
+    - node: aiserver
+      entity: AIServerIndustrialPart

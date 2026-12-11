@@ -1,0 +1,26 @@
+- type: construction
+  id: AutomatedPotatoAIChip
+  graph: AutomatedPotatoAIChip
+  startNode: start
+  targetNode: potatoaichip
+  category: construction-category-misc
+  objectType: Item
+  onlyConstructorRecipe: true
+
+- type: construction
+  id: AutomatedAILimiter
+  graph: AutomatedAILimiter
+  startNode: start
+  targetNode: ailimiter
+  category: construction-category-misc
+  objectType: Item
+  onlyConstructorRecipe: true
+
+- type: construction
+  id: AutomatedAIServer
+  graph: AutomatedAIServer
+  startNode: start
+  targetNode: aiserver
+  category: construction-category-misc
+  objectType: Item
+  onlyConstructorRecipe: true

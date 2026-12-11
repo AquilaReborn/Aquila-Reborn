@@ -1,0 +1,15 @@
+- type: entity
+  id: BaseIndustrialPart
+  name: industrial piece
+  parent: BaseItem
+  description: Satisfying Factory
+  suffix: Industrial
+  abstract: true
+  components:
+    - type: Sprite
+      sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+    - type: Item
+      size: Normal
+    - type: Tag
+      tags:
+      - ConstructionMaterial

@@ -94,6 +94,11 @@ public sealed partial class ConstructionPrototype : IPrototype
     public ProtoId<ConstructionPrototype>[] AlternativePrototypes = [];
 
     public IReadOnlyList<IConstructionCondition> Conditions => _conditions;
+
+    /// AQUILA CHANGES START
+    [DataField]
+    public bool OnlyConstructorRecipe = false;
+    /// AQUILA CHANGES END
 }
 
 public enum ConstructionType
