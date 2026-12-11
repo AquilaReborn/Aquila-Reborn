@@ -104,6 +104,10 @@ public sealed partial class RoboticArmComponent : Component
     public float MovingPowerDraw = 500f;
 
     #endregion
+
+    ///Aquila factory
+    [DataField]
+    public bool TurnOffAfterDelivery = false;
 }
 
 [Serializable, NetSerializable]

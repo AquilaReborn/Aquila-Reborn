@@ -41,6 +41,9 @@ public sealed partial class ConveyorComponent : Component
 
     [DataField]
     public ProtoId<SinkPortPrototype> OffPort = "Off";
+
+    [DataField] /// Aquila
+    public bool ActivateOnInit = true;
 }
 
 [Serializable, NetSerializable]

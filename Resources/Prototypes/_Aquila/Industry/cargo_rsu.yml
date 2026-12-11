@@ -1,0 +1,123 @@
+- type: rcd
+  id: RoboticArm
+  category: Main
+  sprite: _Goobstation/Structures/Machines/robotic_arm.rsi/icon.png
+  mode: ConstructObject
+  prototype: RoboticArm
+  cost: 2
+  delay: 2
+  rotation: User
+  fx: EffectRCDConstruct2
+
+- type: rcd
+  id: PlasticFlapsAirtightClear
+  category: Main
+  sprite: Structures/Specific/plastic-flaps.rsi/plasticflaps.png
+  mode: ConstructObject
+  prototype: PlasticFlapsAirtightClear
+  cost: 2
+  delay: 4
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct4
+
+- type: rcd
+  id: IndSmelter
+  category: Main
+  sprite: _Aquila/Structures/Machines/autolathe.rsi/icon.png
+  mode: ConstructObject
+  prototype: IndustrialSmelter
+  cost: 6
+  delay: 4
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct4
+
+- type: rcd
+  id: MatterCompressor
+  category: Main
+  sprite: _Aquila/Structures/Machines/autolathe.rsi/icon.png
+  mode: ConstructObject
+  prototype: MatterCompressorIndustrial
+  cost: 6
+  delay: 4
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct4
+
+- type: rcd
+  id: Constructor
+  category: Main
+  sprite: _Aquila/Structures/Machines/autolathe.rsi/icon.png
+  mode: ConstructObject
+  prototype: Constructor
+  cost: 4
+  delay: 4
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct4
+
+- type: rcd
+  id: Autholatthe
+  category: Main
+  sprite: _Aquila/Structures/Machines/autolathe.rsi/icon.png
+  mode: ConstructObject
+  prototype: Autolathe
+  cost: 4
+  delay: 4
+  collisionMask: Impassable
+  rotation: User
+  fx: EffectRCDConstruct4
+
+- type: rcd
+  id: Conveyor
+  category: Main
+  sprite: Structures/conveyor.rsi/conveyor_loose.png
+  mode: ConstructObject
+  prototype: ConveyorBelt
+  cost: 1
+  delay: 0
+  rotation: User
+  fx: EffectRCDConstruct0
+
+- type: entity
+  id: CargoRCD
+  parent: BaseItem
+  name: industrial RCD
+  description: Factorio
+  components:
+  - type: RCD
+    availablePrototypes:
+    - RoboticArm
+    - Conveyor
+    - MatterCompressor
+    - Autholatthe
+    - Constructor
+    - IndSmelter
+    - PlasticFlapsAirtightClear
+    - Deconstruct
+  - type: LimitedCharges
+    maxCharges: 120
+  - type: Sprite
+    sprite: Objects/Tools/rcd.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Clothing
+    sprite: Objects/Tools/rcd.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 600
+      Plastic: 100
+  - type: StaticPrice
+    price: 110
+  - type: UserInterface
+    interfaces:
+      enum.RcdUiKey.Key:
+        type: RCDMenuBoundUserInterface
+  - type: ActivatableUI
+    inHandsOnly: true
+    key: enum.RcdUiKey.Key

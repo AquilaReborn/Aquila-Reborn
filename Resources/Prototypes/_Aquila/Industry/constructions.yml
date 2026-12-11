@@ -1,0 +1,53 @@
+- type: construction
+  id: AutomatedAILimiter
+  graph: AutomatedAILimiter
+  startNode: start
+  targetNode: ailimiter
+  category: construction-category-misc
+  objectType: Item
+  onlyConstructorRecipe: true
+
+- type: construction
+  id: AutomatedAIServer
+  graph: AutomatedAIServer
+  startNode: start
+  targetNode: aiserver
+  category: construction-category-misc
+  objectType: Item
+  onlyConstructorRecipe: true
+
+- type: construction
+  id: AutomatedBluespaceServer
+  graph: AutomatedBluespaceServer
+  startNode: start
+  targetNode: bsserver
+  category: construction-category-misc
+  objectType: Item
+  onlyConstructorRecipe: true
+
+- type: construction
+  id: AutomatedReiforcedFrame
+  graph: AutomatedReiforcedFrame
+  startNode: start
+  targetNode: reinfframe
+  category: construction-category-misc
+  objectType: Item
+  onlyConstructorRecipe: true
+
+- type: construction
+  id: ContainmentCubeIndustrialPart
+  graph: ContainmentCubeIndustrialPart
+  startNode: start
+  targetNode: cont_cube
+  category: construction-category-misc
+  objectType: Item
+  onlyConstructorRecipe: true
+
+- type: construction
+  id: ContainedSingularityIndustrialPart
+  graph: ContainedSingularityIndustrialPart
+  startNode: start
+  targetNode: contsingulo
+  category: construction-category-misc
+  objectType: Item
+  onlyConstructorRecipe: true

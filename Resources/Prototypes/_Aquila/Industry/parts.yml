@@ -1,0 +1,236 @@
+### Tier 0
+
+- type: entity
+  id: NanoalloyIndustrialPart
+  name: nano alloy
+  parent: BaseIndustrialPart
+  description: Patented
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: nanoalloy
+    - type: Tag
+      tags:
+      - Nanoalloy
+    - type: StaticPrice
+      price: 200
+
+- type: entity
+  id: RadiatorIndustrialPart
+  name: radiator
+  parent: BaseIndustrialPart
+  description: Basic cooling unit
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: radiator
+    - type: Tag
+      tags:
+      - SteelRadiator
+    - type: StaticPrice
+      price: 7
+
+- type: entity
+  id: SteelFrameIndustrialPart
+  name: steel frame
+  parent: BaseIndustrialPart
+  description: Basic cooling unit
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: steel_frame
+    - type: StaticPrice
+      price: 12
+    - type: Tag
+      tags:
+      - SteelFrame
+
+- type: entity
+  id: NuclearPastaIndustrialPart
+  name: nuclear pasta
+  parent: BaseIndustrialPart
+  description: Copy
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: nuclear_pasta
+    - type: StaticPrice
+      price: 200
+    - type: Tag
+      tags:
+      - NuclearPasta
+
+- type: entity
+  id: PlasmicPastaIndustrialPart
+  name: plasmic pasta
+  parent: BaseIndustrialPart
+  description: Pasta
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: plasmic_pasta
+    - type: StaticPrice
+      price: 100
+    - type: Tag
+      tags:
+      - PlasmicPasta
+
+### Tier 1
+
+- type: entity
+  id: AiLimiterIndustrialPart
+  name: ai limiter
+  parent: BaseIndustrialPart
+  description: Needed so your AI doesn't go crazy
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: ai_limiter
+    - type: Construction
+      graph: AutomatedAILimiter
+      node: ailimiter
+    - type: Tag
+      tags:
+      - AiLimiter
+    - type: StaticPrice
+      price: 130
+
+- type: entity
+  id: AdvancedChipIndustrialPart
+  name: advanced chip
+  parent: BaseIndustrialPart
+  description: Nanotrasen's finest piece of computing
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: advanced_chip
+    - type: Tag
+      tags:
+      - AdvancedChip
+    - type: StaticPrice
+      price: 0
+
+- type: entity
+  id: ReinforcedFrameIndustrialPart
+  name: reinforced frame
+  parent: BaseIndustrialPart
+  description: Really strong
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: reinforced_frame
+    - type: Construction
+      graph: AutomatedReiforcedFrame
+      node: reinfframe
+    - type: Tag
+      tags:
+      - ReinforcedFrame
+    - type: StaticPrice
+      price: 400
+
+### Tier 2
+
+- type: entity
+  id: AIServerIndustrialPart
+  name: ai server
+  parent: BaseIndustrialPart
+  description: Lots of ram over here
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: ai_server
+    - type: Construction
+      graph: AutomatedAIServer
+      node: aiserver
+    - type: Tag
+      tags:
+      - AiServer
+    - type: StaticPrice
+      price: 1250
+
+
+- type: entity
+  id: BluespaceChipIndustrialPart
+  name: bluespace chip
+  parent: BaseIndustrialPart
+  description: Wonders of quantum processing in your own hands!
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: bluespace_chip
+    - type: Tag
+      tags:
+      - BluespaceChip
+    - type: StaticPrice
+      price: 900
+
+- type: entity
+  id: PlasmicChipIndustrialPart
+  name: plasmic chip
+  parent: BaseIndustrialPart
+  description: Quickiest chip that modern science can offer
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: plasma_chip
+    - type: Tag
+      tags:
+      - PlasmicChip
+    - type: StaticPrice
+      price: 320
+
+- type: entity
+  id: ContainmentCubeIndustrialPart
+  name: containment cube
+  parent: BaseIndustrialPart
+  description: Strong plasma enchanced container for keeping a little singularity inside
+  suffix: Industry
+  components:
+    - type: Construction
+      graph: ContainmentCubeIndustrialPart
+      node: cont_cube
+    - type: Sprite
+      state: containment_cube
+    - type: Tag
+      tags:
+      - ContainmentCube
+    - type: StaticPrice
+      price: 1700
+
+### Tier 3
+
+- type: entity
+  id: BluespaceServerIndustrialPart
+  name: bluespace server
+  parent: BaseIndustrialPart
+  description: BaseStockPartetter than that? Never.
+  suffix: Industry
+  components:
+    - type: Sprite
+      state: bluespace_server
+    - type: Construction
+      graph: AutomatedBluespaceServer
+      node: bsserver
+    - type: Tag
+      tags:
+      - BluespaceServer
+    - type: StaticPrice
+      price: 15000
+
+- type: entity
+  id: ContainedSingularityIndustrialPart
+  name: contained singularity
+  parent: BaseIndustrialPart
+  description: You better, and I mean BETTER handle it with care.
+  suffix: Industry
+  components:
+    - type: Construction
+      graph: ContainedSingularityIndustrialPart
+      node: contsingulo
+    - type: Sprite
+      state: contained_singularity
+    - type: Tag
+      tags:
+      - ContainedSingulo
+    - type: StaticPrice
+      price: 80000

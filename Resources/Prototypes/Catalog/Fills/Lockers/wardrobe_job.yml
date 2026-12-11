@@ -315,6 +315,9 @@
     - id: ClothingUniformJumpskirtCargo
     - id: ClothingHandsGlovesFingerless
     - id: AppraisalTool
+    - id: CargoRCD #aquila
+    - id: RCDAmmo #aquila
+      amount: 5
 
 - type: entity
   id: WardrobeSalvageFilled

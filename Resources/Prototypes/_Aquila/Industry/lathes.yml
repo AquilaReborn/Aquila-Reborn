@@ -1,0 +1,199 @@
+- type: latheRecipe
+  id: PlasmicPasta
+  result: PlasmicPastaIndustrialPart
+  completetime: 5
+  materials:
+    Plasma: 750
+
+- type: latheRecipe
+  id: NuclearPasta
+  result: NuclearPastaIndustrialPart
+  completetime: 5
+  materials:
+    Uranium: 500
+
+- type: latheRecipe
+  id: CompressedRCDMatter
+  result: RCDAmmo
+  completetime: 3
+  materials:
+    Steel: 500
+    Plastic: 500
+    Glass: 500
+
+- type: latheRecipePack
+  id: aquilaIndustrialCompressor
+  recipes:
+  - PlasmicPasta
+  - NuclearPasta
+  - CompressedRCDMatter
+
+- type: latheRecipe
+  id: AutholateChip
+  result: PotatoAIChip
+  completetime: 1
+  materials:
+    Steel: 350
+    Plastic: 100
+    Glass: 200
+
+- type: latheRecipePack
+  id: aquilaIndustrialAutholate
+  recipes:
+  - AutholateChip
+  - AdvancedChipIndustrial
+  - BluespaceChipIndustrialPart
+  - PlasmicChipIndustrialPart
+
+- type: latheRecipe
+  id: AdvancedChipIndustrial
+  result: AdvancedChipIndustrialPart
+  completetime: 1
+  materials:
+    Steel: 300
+    Glass: 150
+    Gold: 50
+
+- type: latheRecipe
+  id: BluespaceChipIndustrialPart
+  result: BluespaceChipIndustrialPart
+  completetime: 1
+  materials:
+    Steel: 300
+    Glass: 150
+    Gold: 50
+    BSCrystal: 50
+
+- type: latheRecipe
+  id: PlasmicChipIndustrialPart
+  result: PlasmicChipIndustrialPart
+  completetime: 1
+  materials:
+    Steel: 300
+    Glass: 150
+    Gold: 50
+    Plasma: 100
+
+- type: latheRecipe
+  id: SheetSteelIndustrial
+  result: SheetSteel10
+  completetime: 0
+  materials:
+    RawIron: 100
+
+- type: latheRecipe
+  id: SteelFrameIndustrialPart
+  result: SteelFrameIndustrialPart
+  completetime: 6
+  materials:
+    RawIron: 400
+
+- type: latheRecipe
+  id: RadiatorIndustrialPart
+  result: RadiatorIndustrialPart
+  completetime: 3
+  materials:
+    RawIron: 250
+
+- type: latheRecipe
+  id: NanoalloyIndustrialPart
+  result: NanoalloyIndustrialPart
+  completetime: 6
+  materials:
+    Steel: 500
+    RawQuartz: 600
+    RawPlasma: 150
+
+- type: latheRecipePack
+  id: IndustrialSmelter
+  recipes:
+  - MagazineBoxNail
+  - SheetSteelIndustrial
+  - SteelFrameIndustrialPart
+  - RadiatorIndustrialPart
+  - NanoalloyIndustrialPart
+
+- type: entity
+  id: IndustrialSmelter
+  parent: [BaseLathe]
+  name: industrial smelter
+  description: Works only above 1200 celcius.
+  components:
+  - type: RCDDeconstructable
+    cost: 0
+    delay: 0
+    fx: EffectRCDConstruct0
+  - type: AtmospherePowerGate
+    maxPressure: 1000000.0
+    minTemperature: 1373.0
+    maxTemperature: 100000000.0
+    maxGasMoles: 100000000000.0
+  - type: Sprite
+    sprite: _Aquila/Structures/Machines/autolathe.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+      map: ["enum.LatheVisualLayers.IsRunning"]
+    - state: unlit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: inserting
+      map: ["enum.MaterialStorageVisualLayers.Inserting"]
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: Machine
+    board: AutolatheMachineCircuitboard
+  - type: MaterialStorage
+    whitelist: &StandardMaterialWhitelist
+      tags:
+        - SheetPlasma
+        - Sheet
+        - RawMaterial
+        - Ingot
+        - Metal
+        - Ore
+  - type: Lathe
+    idleState: icon
+    runningState: building
+    unlitIdleState: unlit
+    unlitRunningState: unlit-building
+    staticPacks:
+    - IndustrialSmelter
+
+- type: entity
+  id: MatterCompressorIndustrial
+  parent: IndustrialSmelter
+  name: matter compressor
+  description: Works only below 120 celsius.
+  components:
+  - type: RCDDeconstructable
+    cost: 0
+    delay: 0
+    fx: EffectRCDConstruct0
+  - type: AtmospherePowerGate
+    maxPressure: 1000000.0
+    minTemperature: -55555.0
+    maxTemperature: 153.0
+    maxGasMoles: 100000000000.0
+  - type: Sprite
+    sprite: _Aquila/Structures/Machines/autolathe.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+      map: ["enum.LatheVisualLayers.IsRunning"]
+    - state: unlit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: inserting
+      map: ["enum.MaterialStorageVisualLayers.Inserting"]
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: Machine
+    board: AutolatheMachineCircuitboard
+  - type: Lathe
+    idleState: icon
+    runningState: building
+    unlitIdleState: unlit
+    unlitRunningState: unlit-building
+    staticPacks:
+    - aquilaIndustrialCompressor

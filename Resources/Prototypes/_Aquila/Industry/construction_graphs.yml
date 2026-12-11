@@ -1,0 +1,383 @@
+- type: constructionGraph
+  id: AutomatedAILimiter
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: ailimiter
+          steps:
+            - material: Steel
+              amount: 3
+              doAfter: 1
+            - material: Cable
+              amount: 3
+              doAfter: 1
+            - tag: SmallAIChip
+              icon:
+                sprite: Objects/Misc/potatoai_chip.rsi
+                state: icon
+              name: construction-graph-tag-super-compact-ai-chip
+              doAfter: 1
+            - tag: SmallAIChip
+              icon:
+                sprite: Objects/Misc/potatoai_chip.rsi
+                state: icon
+              name: construction-graph-tag-super-compact-ai-chip
+              doAfter: 1
+    - node: ailimiter
+      entity: AiLimiterIndustrialPart
+
+- type: constructionGraph
+  id: AutomatedAIServer
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: aiserver
+          steps:
+            - material: Cable
+              amount: 7
+              doAfter: 2
+            - tag: AiLimiter
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: ai_limiter
+              name: construction-ai-limiter
+              doAfter: 2
+            - tag: AiLimiter
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: ai_limiter
+              name: construction-ai-limiter
+              doAfter: 2
+            - tag: AiLimiter
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: ai_limiter
+              name: construction-ai-limiter
+              doAfter: 2
+            - tag: SteelRadiator
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: radiator
+              name: construction-radiator-aq
+              doAfter: 2
+    - node: aiserver
+      entity: AIServerIndustrialPart
+
+- type: constructionGraph
+  id: AutomatedBluespaceServer
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: bsserver
+          steps:
+            - material: Cable
+              amount: 10
+              doAfter: 5
+            - tag: AiServer
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: ai_server
+              name: construction-ai-server
+              doAfter: 5
+            - tag: AiServer
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: ai_server
+              name: construction-ai-server
+              doAfter: 5
+            - tag: BluespaceChip
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: bluespace_chip
+              name: construction-bs-chip
+              doAfter: 5
+            - tag: BluespaceChip
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: bluespace_chip
+              name: construction-bs-chip
+              doAfter: 5
+            - tag: BluespaceChip
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: bluespace_chip
+              name: construction-bs-chip
+              doAfter: 5
+    - node: bsserver
+      entity: BluespaceServerIndustrialPart
+
+- type: constructionGraph
+  id: AutomatedReiforcedFrame
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: reinfframe
+          steps:
+            - tag: SteelFrame
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: steel_frame
+              name: construction-stf
+              doAfter: 1
+            - tag: Nailbox
+              icon:
+                sprite: _Goobstation/Objects/Specific/Engineering/nail_box.rsi
+                state: icon
+              name: construction-nailbox
+              doAfter: 1
+            - tag: Nailbox
+              icon:
+                sprite: _Goobstation/Objects/Specific/Engineering/nail_box.rsi
+                state: icon
+              name: construction-nailbox
+              doAfter: 1
+            - tag: Nailbox
+              icon:
+                sprite: _Goobstation/Objects/Specific/Engineering/nail_box.rsi
+                state: icon
+              name: construction-nailbox
+              doAfter: 1
+    - node: reinfframe
+      entity: ReinforcedFrameIndustrialPart
+
+- type: constructionGraph
+  id: ContainmentCubeIndustrialPart
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: cont_cube
+          steps:
+            - tag: ReinforcedFrame
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: reinforced_frame
+              name: construction-rff
+              doAfter: 8
+            - tag: ReinforcedFrame
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: reinforced_frame
+              name: construction-rff
+              doAfter: 8
+            - tag: ReinforcedFrame
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: reinforced_frame
+              name: construction-rff
+              doAfter: 2
+            - tag: PlasmicChip
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasma_chip
+              name: construction-plasmic-chip
+              doAfter: 2
+            - tag: PlasmicChip
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasma_chip
+              name: construction-plasmic-chip
+              doAfter: 2
+            - tag: Nanoalloy
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nanoalloy
+              name: construction-nanoalloy
+              doAfter: 2
+            - tag: Nanoalloy
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nanoalloy
+              name: construction-nanoalloy
+              doAfter: 2
+            - tag: Nanoalloy
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nanoalloy
+              name: construction-nanoalloy
+              doAfter: 2
+            - tag: Nanoalloy
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nanoalloy
+              name: construction-nanoalloy
+              doAfter: 2
+            - tag: Nanoalloy
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nanoalloy
+              name: construction-nanoalloy
+              doAfter: 2
+            - tag: Nanoalloy
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nanoalloy
+              name: construction-nanoalloy
+              doAfter: 2
+            - tag: Nanoalloy
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nanoalloy
+              name: construction-nanoalloy
+              doAfter: 2
+            - tag: Nanoalloy
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nanoalloy
+              name: construction-nanoalloy
+              doAfter: 2
+            - tag: Nanoalloy
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nanoalloy
+              name: construction-nanoalloy
+              doAfter: 2
+            - tag: Nanoalloy
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nanoalloy
+              name: construction-nanoalloy
+              doAfter: 2
+    - node: cont_cube
+      entity: ContainmentCubeIndustrialPart
+
+- type: constructionGraph
+  id: ContainedSingularityIndustrialPart
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: contsingulo
+          steps:
+            - tag: ContainmentCube
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: containment_cube
+              name: construction-cont
+              doAfter: 2
+            - tag: PlasmicPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasmic_pasta
+              name: construction-plasmic-pasta
+              doAfter: 2
+            - tag: PlasmicPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasmic_pasta
+              name: construction-plasmic-pasta
+              doAfter: 2
+            - tag: PlasmicPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasmic_pasta
+              name: construction-plasmic-pasta
+              doAfter: 2
+            - tag: PlasmicPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasmic_pasta
+              name: construction-plasmic-pasta
+              doAfter: 2
+            - tag: PlasmicPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasmic_pasta
+              name: construction-plasmic-pasta
+              doAfter: 2
+            - tag: PlasmicPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasmic_pasta
+              name: construction-plasmic-pasta
+              doAfter: 2
+            - tag: PlasmicPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasmic_pasta
+              name: construction-plasmic-pasta
+              doAfter: 2
+            - tag: PlasmicPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasmic_pasta
+              name: construction-plasmic-pasta
+              doAfter: 2
+            - tag: PlasmicPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasmic_pasta
+              name: construction-plasmic-pasta
+              doAfter: 2
+            - tag: PlasmicPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: plasmic_pasta
+              name: construction-plasmic-pasta
+              doAfter: 2
+            - tag: NuclearPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nuclear_pasta
+              name: construction-nuclear-pasta
+              doAfter: 2
+            - tag: NuclearPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nuclear_pasta
+              name: construction-nuclear-pasta
+              doAfter: 2
+            - tag: NuclearPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nuclear_pasta
+              name: construction-nuclear-pasta
+              doAfter: 2
+            - tag: NuclearPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nuclear_pasta
+              name: construction-nuclear-pasta
+              doAfter: 2
+            - tag: NuclearPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nuclear_pasta
+              name: construction-nuclear-pasta
+              doAfter: 2
+            - tag: NuclearPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nuclear_pasta
+              name: construction-nuclear-pasta
+              doAfter: 2
+            - tag: NuclearPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nuclear_pasta
+              name: construction-nuclear-pasta
+              doAfter: 2
+            - tag: NuclearPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nuclear_pasta
+              name: construction-nuclear-pasta
+              doAfter: 2
+            - tag: NuclearPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nuclear_pasta
+              name: construction-nuclear-pasta
+              doAfter: 2
+            - tag: NuclearPasta
+              icon:
+                sprite: _Aquila/Objects/Specific/Industry/parts.rsi
+                state: nuclear_pasta
+              name: construction-nuclear-pasta
+              doAfter: 2
+    - node: contsingulo
+      entity: ContainedSingularityIndustrialPart

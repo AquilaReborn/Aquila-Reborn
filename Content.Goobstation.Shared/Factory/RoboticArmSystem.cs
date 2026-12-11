@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// Aquila start
+using Content.Shared.Popups;
+using Content.Shared.Verbs;
+// Aquila end
 using Content.Goobstation.Shared.Factory.Filters;
 using Content.Goobstation.Shared.Factory.Slots;
 using Content.Shared.Containers.ItemSlots;
@@ -33,6 +37,9 @@ public sealed partial class RoboticArmSystem : EntitySystem
     [Dependency] private SharedPowerReceiverSystem _power = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
+    // Aquila start
+    [Dependency] private SharedPopupSystem _popup = default!;
+    // Aquila end
 
     private EntityQuery<ItemComponent> _itemQuery;
     private EntityQuery<ThrownItemComponent> _thrownQuery;
@@ -54,8 +61,44 @@ public sealed partial class RoboticArmSystem : EntitySystem
         // HasItem visuals
         SubscribeLocalEvent<RoboticArmComponent, EntInsertedIntoContainerMessage>(OnItemModified);
         SubscribeLocalEvent<RoboticArmComponent, EntRemovedFromContainerMessage>(OnItemModified);
+
+        SubscribeLocalEvent<RoboticArmComponent, GetVerbsEvent<InteractionVerb>>(GetVerbs); // Aquila factoryyy
+    }
+    /// Aquila start
+    private void GetVerbs(EntityUid uid, RoboticArmComponent comp, GetVerbsEvent<InteractionVerb> args) // Aquila factoryyy
+    {
+        if (!args.CanAccess || !args.CanInteract)
+            return;
+
+        InteractionVerb verb = new()
+        {
+            Act = () =>
+            {
+                TurnItOff(uid, args.User, comp);
+            },
+            Text = Loc.GetString("siwtch-toggle-on-delivery")
+        };
+
+        args.Verbs.Add(verb);
     }
 
+    public void TurnItOff(EntityUid uid, EntityUid user, RoboticArmComponent comp)
+    {
+        if (!_timing.IsFirstTimePredicted)
+            return;
+
+        if (comp.TurnOffAfterDelivery)
+        {
+            comp.TurnOffAfterDelivery = false;
+            _popup.PopupEntity(Loc.GetString("aquila-arm-toggled-off"), user, user);
+        }
+        else
+        {
+            comp.TurnOffAfterDelivery = true;
+            _popup.PopupEntity(Loc.GetString("aquila-arm-toggled-on"), user, user);
+        }
+    }
+    /// Aquila end
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -83,7 +126,7 @@ public sealed partial class RoboticArmSystem : EntitySystem
                 if (!TryDrop(ent, item))
                     continue;
 
-                StartMoving(ent);
+                //StartMoving(ent);
                 _device.InvokePort(uid, comp.MovedPort);
             }
             else if (TryPickupAny(ent))
@@ -185,8 +228,15 @@ public sealed partial class RoboticArmSystem : EntitySystem
             return TryInsert(ent, item, machine, slot);
 
         // no dropping items into walls
-        if (IsOutputBlocked(ent))
-            return false;
+        //if (IsOutputBlocked(ent)) AQUILA needed for factory reeeewooork
+        //    return false;
+
+        StopMoving(ent);
+
+        if (ent.Comp.TurnOffAfterDelivery) // Aquila
+        {
+            _power.TogglePower(ent);
+        }
 
         // nothing linked, just drop it there
         _transform.SetCoordinates(item, OutputPosition(ent));
@@ -213,9 +263,11 @@ public sealed partial class RoboticArmSystem : EntitySystem
             return false;
 
         // prevent dropping items on walls etc
-        var output = _exclusive.GetOutputSlot(ent);
-        if (output != null && IsOutputBlocked(ent))
-            return false;
+        var output = _exclusive.GetOutputSlot(ent); 
+        // Aquila start fix goob shitcode start
+        //if ((output != null) && IsOutputBlocked(ent))
+        //    return false;
+        // Aquila start fix goob shitcode end
 
         var filter = _filter.GetSlot(ent);
 

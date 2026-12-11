@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Shared.Factory; // Aquila
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -351,6 +352,12 @@ namespace Content.Server.Construction
             if (!PrototypeManager.TryIndex(prototype, out ConstructionPrototype? constructionPrototype))
             {
                 Log.Error($"Tried to start construction of invalid recipe '{prototype}'!");
+                return false;
+            }
+
+            if (constructionPrototype.OnlyConstructorRecipe && !HasComp<ConstructorComponent>(user)) // Aquila Factorrryyy
+            {
+                _popup.PopupEntity(Loc.GetString("aquila-construction-only-constructor"), user, user);
                 return false;
             }
 

@@ -29,9 +29,9 @@
   equipment:
     ears: ClothingHeadsetCargo
     pocket1: AppraisalTool
-  #storage:
-    #back:
-    #- Stuff
+  storage:
+    back:
+    - CargoRCD
 
 - type: chameleonOutfit
   id: CargoTechnicianChameleonOutfit

@@ -1,0 +1,119 @@
+- type: cargoBounty
+  id: IndustrialTaskLimiters
+  reward: 15000
+  description: bounty-description-limiters-5
+  idPrefix: CC
+  entries:
+  - name: bounty-item-limiter
+    amount: 5
+    whitelist:
+      tags:
+      - AiLimiter
+
+- type: cargoBounty
+  id: IndustrialTaskAiLimiterAllat
+  reward: 70000
+  description: bounty-description-limiters-30
+  idPrefix: CC
+  entries:
+  - name: bounty-item-limiter
+    amount: 30
+    whitelist:
+      tags:
+      - AiLimiter
+
+- type: cargoBounty
+  id: IndustrialTaskAiServers
+  reward: 70000
+  description: bounty-description-servers-8
+  idPrefix: CC
+  entries:
+  - name: bounty-item-server
+    amount: 8
+    whitelist:
+      tags:
+      - AiServer
+
+- type: cargoBounty
+  id: IndustrialTaskAiServersBlue
+  reward: 90000
+  description: bounty-description-servers-3
+  idPrefix: CC
+  entries:
+  - name: bounty-item-server-bluespace
+    amount: 3
+    whitelist:
+      tags:
+      - BluespaceServer
+
+- type: cargoBounty
+  id: IndustrialTaskRadiators20
+  reward: 30000
+  description: bounty-description-radiators-20
+  idPrefix: CC
+  entries:
+  - name: bounty-item-radiator
+    amount: 20
+    whitelist:
+      tags:
+      - SteelRadiator
+
+- type: cargoBounty
+  id: IndustrialTaskReinforcedCarcasses
+  reward: 60000
+  description: bounty-description-frames-10
+  idPrefix: CC
+  entries:
+  - name: bounty-item-frame
+    amount: 10
+    whitelist:
+      tags:
+      - ReinforcedFrame
+
+- type: cargoBounty
+  id: IndustrialTaskNuclearPasta
+  reward: 28000
+  description: bounty-description-pasta
+  idPrefix: CC
+  entries:
+  - name: bounty-item-nuke-pasta
+    amount: 1
+    whitelist:
+      tags:
+      - NuclearPasta
+
+- type: cargoBounty
+  id: IndustrialTaskContainmentHuynya
+  reward: 95000
+  description: bounty-description-contaiment-2
+  idPrefix: CC
+  entries:
+  - name: bounty-item-cntfrm
+    amount: 2
+    whitelist:
+      tags:
+      - ContainmentCube
+
+- type: cargoBounty
+  id: IndustrialTaskNanoalloy
+  reward: 60000
+  description: bounty-description-nanoall-12
+  idPrefix: CC
+  entries:
+  - name: bounty-item-nanoalloy
+    amount: 12
+    whitelist:
+      tags:
+      - Nanoalloy
+
+- type: cargoBounty
+  id: IndustrialTaskContainedSingulo
+  reward: 150000
+  description: bounty-description-singulo
+  idPrefix: CC
+  entries:
+  - name: bounty-item-singulo
+    amount: 1
+    whitelist:
+      tags:
+      - ContainedSingulo

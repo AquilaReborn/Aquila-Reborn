@@ -98,6 +98,10 @@
   suffix: Airtight, Clear
   description: Heavy duty, slightly stronger, airtight plastic flaps. Definitely can't get past those. No way.
   components:
+  - type: RCDDeconstructable # Aquila
+    cost: 0
+    delay: 2
+    fx: EffectRCDConstruct0
   - type: Airtight
   - type: StaticPrice
     price: 100

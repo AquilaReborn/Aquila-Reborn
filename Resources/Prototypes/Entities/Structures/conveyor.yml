@@ -7,6 +7,10 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: RCDDeconstructable # Aquila
+    cost: 0
+    delay: 0
+    fx: EffectRCDConstruct0
   - type: Rotatable
     rotateWhileAnchored: false #goob
   - type: Clickable
@@ -85,8 +89,8 @@
     graph: ConveyorGraph
     node: item
   - type: StaticPrice
-    price: 40
-  - type: PhysicalComposition #Goobstation - Recycle update
-    materialComposition:
-      Steel: 62
-      Plastic: 12
+    price: 2 #Aquila
+  - type: PhysicalComposition #Goobstation - Recycle update | Aquila ZAVOD
+    materialComposition: 
+      Steel: 20
+      Plastic: 10
