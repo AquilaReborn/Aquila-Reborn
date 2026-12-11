@@ -1,0 +1,28 @@
+- type: constructionGraph
+  id: VoiceInsulationPanel
+  graph:
+  - node: start
+    edges:
+    - to: panel
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+  - node: panel
+    entity: VoiceInsulationPanel
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 2
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 2

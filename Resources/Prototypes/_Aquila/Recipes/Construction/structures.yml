@@ -1,0 +1,9 @@
+- type: construction
+  id: VoiceInsulationPanel
+  graph: VoiceInsulationPanel
+  targetNode: panel
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: true

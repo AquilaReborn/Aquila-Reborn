@@ -752,6 +752,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             if (session.AttachedEntity is not { Valid: true } listener)
                 continue;
             listener = session.AttachedEntity.Value;
+            if (_voiceOcclusion.IsVoiceBlocked(source, listener)) continue; // Aquila Change
 
             var vacuumHearing = _vacuumChat.GetHearing(source, listener); // Aquila Change
             if (vacuumHearing == VacuumHearing.None) // Aquila Change
@@ -1028,6 +1029,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             if (checkLOS && !data.Observer && !data.InLOS)
                 continue; // Floofstation - Some things don't go through walls, but they can go through windows!
             EntityUid listener = session.AttachedEntity.Value;
+            if (channel == ChatChannel.Local && _voiceOcclusion.IsVoiceBlocked(source, listener)) continue; // Aquila Change
 
             var vacuumHearing = channel == ChatChannel.Local ? _vacuumChat.GetHearing(source, listener) : VacuumHearing.Air; // Aquila Change
             if (vacuumHearing == VacuumHearing.None) // Aquila Change
