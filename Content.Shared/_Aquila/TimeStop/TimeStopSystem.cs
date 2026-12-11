@@ -48,15 +48,15 @@ public sealed class TimeStopSystem : EntitySystem
 
         SubscribeLocalEvent<TimeStopSlowedComponent, RefreshMovementSpeedModifiersEvent>(OnSlowedRefreshSpeed);
 
-        SubscribeLocalEvent<TimeStopSlowedComponent, UseAttemptEvent>(OnAttempt);
-        SubscribeLocalEvent<TimeStopSlowedComponent, PickupAttemptEvent>(OnAttempt);
-        SubscribeLocalEvent<TimeStopSlowedComponent, ThrowAttemptEvent>(OnAttempt);
+        SubscribeLocalEvent<TimeStopSlowedComponent, UseAttemptEvent>(OnUseAttempt);
+        SubscribeLocalEvent<TimeStopSlowedComponent, PickupAttemptEvent>(OnPickupAttempt);
+        SubscribeLocalEvent<TimeStopSlowedComponent, ThrowAttemptEvent>(OnThrowAttempt);
         SubscribeLocalEvent<TimeStopSlowedComponent, InteractionAttemptEvent>(OnInteractAttempt);
         SubscribeLocalEvent<TimeStopSlowedComponent, PullAttemptEvent>(OnPullAttempt);
-        SubscribeLocalEvent<TimeStopSlowedComponent, AttackAttemptEvent>(OnAttempt);
-        SubscribeLocalEvent<TimeStopSlowedComponent, ChangeDirectionAttemptEvent>(OnAttempt);
-        SubscribeLocalEvent<TimeStopSlowedComponent, EmoteAttemptEvent>(OnAttempt);
-        SubscribeLocalEvent<TimeStopSlowedComponent, SpeakAttemptEvent>(OnAttempt);
+        SubscribeLocalEvent<TimeStopSlowedComponent, AttackAttemptEvent>(OnAttackAttempt);
+        SubscribeLocalEvent<TimeStopSlowedComponent, ChangeDirectionAttemptEvent>(OnChangeDirectionAttempt);
+        SubscribeLocalEvent<TimeStopSlowedComponent, EmoteAttemptEvent>(OnEmoteAttempt);
+        SubscribeLocalEvent<TimeStopSlowedComponent, SpeakAttemptEvent>(OnSpeakAttempt);
         SubscribeLocalEvent<TimeStopSlowedComponent, ComponentInit>(OnSlowedInit);
 
         SubscribeLocalEvent<ActiveTimeStopComponent, StartCollideEvent>(OnStartCollide);
@@ -457,7 +457,55 @@ public sealed class TimeStopSystem : EntitySystem
         args.Cancelled = true;
     }
 
-    private void OnAttempt(EntityUid uid, TimeStopSlowedComponent component, CancellableEntityEventArgs args)
+    private void OnUseAttempt(EntityUid uid, TimeStopSlowedComponent component, UseAttemptEvent args)
+    {
+        if (!component.IsSlowed)
+            return;
+
+        args.Cancel();
+    }
+
+    private void OnPickupAttempt(EntityUid uid, TimeStopSlowedComponent component, PickupAttemptEvent args)
+    {
+        if (!component.IsSlowed)
+            return;
+
+        args.Cancel();
+    }
+
+    private void OnThrowAttempt(EntityUid uid, TimeStopSlowedComponent component, ThrowAttemptEvent args)
+    {
+        if (!component.IsSlowed)
+            return;
+
+        args.Cancel();
+    }
+
+    private void OnAttackAttempt(EntityUid uid, TimeStopSlowedComponent component, AttackAttemptEvent args)
+    {
+        if (!component.IsSlowed)
+            return;
+
+        args.Cancel();
+    }
+
+    private void OnChangeDirectionAttempt(EntityUid uid, TimeStopSlowedComponent component, ChangeDirectionAttemptEvent args)
+    {
+        if (!component.IsSlowed)
+            return;
+
+        args.Cancel();
+    }
+
+    private void OnEmoteAttempt(EntityUid uid, TimeStopSlowedComponent component, EmoteAttemptEvent args)
+    {
+        if (!component.IsSlowed)
+            return;
+
+        args.Cancel();
+    }
+
+    private void OnSpeakAttempt(EntityUid uid, TimeStopSlowedComponent component, SpeakAttemptEvent args)
     {
         if (!component.IsSlowed)
             return;

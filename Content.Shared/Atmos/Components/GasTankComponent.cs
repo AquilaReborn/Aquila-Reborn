@@ -85,7 +85,7 @@ public sealed partial class GasTankComponent : Component, IGasMixtureHolder
     ///     Base 3x3 explosion.
     /// </summary>
     [DataField]
-    public float TankFragmentPressure = 1000 * Atmospherics.OneAtmosphere; // Aquila Change
+    public float TankFragmentPressure = 50 * Atmospherics.OneAtmosphere;
 
     /// <summary>
     ///     Increases explosion for each scale kPa above threshold.

@@ -1,5 +1,9 @@
 - type: gameMapPool
   id: SS14MapPool
   maps:
-  - PackedAquila
+  - AquilaPacked
   - AquilaLoop
+  - AquilaBarratry
+  - AquilaCluster
+  - AquilaMarathon
+  - AquilaBagel

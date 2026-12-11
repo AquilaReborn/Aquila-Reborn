@@ -14,10 +14,11 @@ heretic-role-greeting-fluff =
 
     The Gates of Mansus open up to your mind.
 
+# Aquila Change
 heretic-role-greeting =
     You are the Heretic!
 
-    Read more about your role in the guidebook entry.
+    Read more about your role in the [textlink="guidebook entry" link="Heretics"].
 
 heretic-role-greeting-short =
     You are the Heretic!
