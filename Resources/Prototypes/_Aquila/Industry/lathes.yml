@@ -76,10 +76,10 @@
 
 - type: latheRecipe
   id: SheetSteelIndustrial
-  result: SheetSteel10
+  result: SheetSteel
   completetime: 0
   materials:
-    RawIron: 100
+    RawIron: 300
 
 - type: latheRecipe
   id: SteelFrameIndustrialPart
