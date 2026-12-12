@@ -1,0 +1,11 @@
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckAmberFocusTrinket
+  name: amber focus
+  description: An antique pendant with an amber inset. The stone is warm to the touch, and that is all.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Heretic/amber_focus.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Goobstation/Heretic/amber_focus.rsi
