@@ -2,7 +2,7 @@ bounty-item-limiter = ограничитель ИИ
 bounty-item-server = сервер ИИ
 bounty-item-server-bluespace = блюспейс сервер ИИ
 bounty-item-radiator = радиатор
-bounty-item-frame - усиленный каркас
+bounty-item-frame = усиленный каркас
 bounty-item-nuke-pasta = ядерная паста
 bounty-item-cntfrm = куб сдерживания
 bounty-item-nanoalloy = наносплав (ТМ)
