@@ -19,5 +19,6 @@
     ClothingOuterVest: 2
     ClothingBeltBandolier: 2
     ClothingEyesGlassesSunglasses: 2
+    ClothingUniformJumpskirtFemme: 2 # aquila
   contrabandInventory:
     ToyFigurineBartender: 1

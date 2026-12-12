@@ -393,6 +393,7 @@
   - BartenderJumpskirt
   - BartenderJumpsuitPurple
   - ServiceMJ # goob
+  - BartenderJumpskirtFemme # aquila
 
 - type: loadoutGroup
   id: BartenderOuterClothing

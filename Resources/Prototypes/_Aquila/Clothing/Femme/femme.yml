@@ -1,0 +1,10 @@
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpskirtFemme
+  name: goddess bartender jumpskirt
+  description: For hot women that like to drink a lot. Push-ups included.
+  components:
+  - type: Sprite
+    sprite: _Aquila/Clothing/Uniforms/femme.rsi
+  - type: Clothing
+    sprite: _Aquila/Clothing/Uniforms/femme.rsi
