@@ -250,6 +250,13 @@ public sealed partial class RoboticArmSystem : EntitySystem
         if (!_transform.InRange(Transform(machine).Coordinates, coords, 0.25f))
             return false;
 
+        StopMoving(ent);
+
+        if (ent.Comp.TurnOffAfterDelivery) // Aquila
+        {
+            _power.TogglePower(ent);
+        }
+
         return slot.Insert(item);
     }
 
