@@ -134,3 +134,5 @@ marking-ShortStraightHorns = Прямые рожки [Акила]
 marking-ShortTwistedHorns = Короткие кривые рожки [Акила]
 marking-TwistedHorns = Кривые рога [Акила]
 marking-TwistedHorns2 = Кривые рога 2 [Акила]
+
+marking-HumanHairTalia = Талия [Акила]

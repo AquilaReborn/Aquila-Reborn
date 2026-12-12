@@ -1,0 +1,4 @@
+- type: loadout
+  id: BartenderJumpskirtFemme
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtFemme

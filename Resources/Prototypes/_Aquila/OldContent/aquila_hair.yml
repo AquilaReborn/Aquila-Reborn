@@ -129,3 +129,11 @@
   sprites:
     - sprite: _Aquila/Customization/Markings/hair.rsi
       state: gloomy_longest
+
+- type: marking
+  id: HumanHairTalia
+  bodyPart: Hair
+  markingCategory: Hair
+  sprites:
+    - sprite: _Aquila/Customization/Markings/hair.rsi
+      state: talia
