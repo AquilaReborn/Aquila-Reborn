@@ -9,6 +9,7 @@
     flags:
     - Anchorable
   - type: Rotatable
+  - type: DoorAutoOrient # Aquila Change
   - type: InteractionOutline
   - type: Sprite
     sprite: Structures/Doors/MaterialDoors/silver-door.rsi # Aquila Change
