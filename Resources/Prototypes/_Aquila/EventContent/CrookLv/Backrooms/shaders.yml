@@ -1,0 +1,32 @@
+- type: shader
+  id: SmilerGlitch
+  kind: source
+  path: "/Textures/_Aquila/EventContent/CrookLv/Backrooms/Shaders/glitch.swsl"
+  params:
+    shake_power: 0.001
+    shake_rate: 0.5
+    shake_speed: 2
+    shake_block_size: 1
+    shake_color_rate: 0.1
+
+- type: shader
+  id: BacteriaGlitch
+  kind: source
+  path: "/Textures/_Aquila/EventContent/CrookLv/Backrooms/Shaders/glitch.swsl"
+  params:
+    shake_power: 0.0002
+    shake_rate: 0.1
+    shake_speed: 1
+    shake_block_size: 25
+    shake_color_rate: 0.001
+
+- type: shader
+  id: SignGlitch
+  kind: source
+  path: "/Textures/_Aquila/EventContent/CrookLv/Backrooms/Shaders/glitch.swsl"
+  params:
+    shake_power: 0.0005
+    shake_rate: 0.5
+    shake_speed: 0.5
+    shake_block_size: 5
+    shake_color_rate: 0.01

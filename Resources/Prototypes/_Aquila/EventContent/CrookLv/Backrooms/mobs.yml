@@ -1,0 +1,367 @@
+- type: emoteSounds
+  id: SmilerVoice
+  sound:
+    path: /Audio/_Aquila/EventContent/CrookLv/Backrooms/smiler/smilerscream.ogg
+    params:
+      volume: -4
+
+- type: entity
+  abstract: true
+  parent: [ SimpleMobBase, MobCombat ]
+  id: BaseSmiler
+  name: basic smiler
+  description: null
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleNeutral
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Mobs/Aliens/slimes.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: blue_adult_slime
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 80
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      120: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4
+    baseSprintSpeed: 3
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: Slime
+  - type: Bloodstream
+    bloodReagent: Slime
+  - type: MeleeWeapon
+    soundHit:
+        path: /Audio/Weapons/punch3.ogg
+    angle: 0
+    animation: WeaponArcPunch
+  - type: GhostTakeoverAvailable
+  - type: ReplacementAccent
+    accent: genericAggressive
+  - type: TypingIndicator
+    proto: alien
+
+- type: entity
+  parent: [ BaseSmiler, MobCombat ]
+  id: Smiler
+  name: Smiler
+  suffix: Backrooms, Crook
+  description: Smiling means kind.
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Aquila/EventContent/CrookLv/Backrooms/smiler.rsi
+    layers:
+      - map: [ "enum.DamageStateVisualLayers.Base" ]
+        state: alive
+        shader: SmilerGlitch
+      - state: unshaded
+        shader: unshaded
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      250: Dead
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId:  MuteToxin
+        Quantity: 60
+  - type: StatusEffects
+  - type: MeleeWeapon
+    soundHit:
+      collection: AlienClaw
+    animation: WeaponArcBite
+    resistanceBypass: true
+    damage:
+      types:
+        Slash: 12
+        Structural: 75
+  - type: MeleeChemicalInjector
+    solution: bloodstream
+    transferAmount: 1
+  - type: DamageStateVisuals
+    rotate: true
+    states:
+      Alive:
+        Base: alive
+      Dead:
+        Base: dead
+  - type: Tag
+    tags:
+      - CannotSuicide
+      - DoorBumpOpener
+  - type: NoSlip
+  - type: ZombieImmune
+  - type: ExaminableSolution
+    solution: bloodstream
+  - type: InjectableSolution
+    solution: bloodstream
+  - type: DrainableSolution
+    solution: bloodstream
+  - type: Emoting
+  - type: Vocal
+    sounds:
+      Unsexed: SmilerVoice
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 250
+        behaviors:
+          - !type:DoActsBehavior
+             acts: [ "Destruction" ]
+  - type: AmbientSound
+    range: 5
+    volume: -11
+    sound:
+      path: /Audio/_Aquila/EventContent/CrookLv/Backrooms/glitchambient.ogg
+
+- type: entity
+  parent: Smiler
+  id: SmilerVisibility
+  name: Smiler
+  suffix: Backrooms, Visibility5
+  description: Smiling means kind.
+  components:
+  - type: Visibility
+    layer: 5
+  - type: NpcFactionMember
+    factions:
+    - SimpleNeutral
+  - type: Eye
+    visMask: 5
+
+- type: entity
+  parent: SimpleSpaceMobBase
+  id: MobDeathmoth
+  name: deathmoth
+  suffix: Backrooms, Crook
+  description: This moth will bite off your head if you stroke it. But you don't care.
+  components:
+  - type: Hunger
+    baseDecayRate: 0.25
+  - type: Physics
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    resistanceBypass: true
+    damage:
+      types:
+        Piercing: 17
+        Caustic: 10
+        Structural: 75
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: ZombieImmune
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: ghost-role-information-deathmoth-name
+    description: ghost-role-information-deathmoth-description
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.7
+        density: 200
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: GhostTakeoverAvailable
+  - type: Speech
+    speechVerb: Moth
+    speechSounds: Squeak
+    allowedEmotes: ['Click', 'Chitter']
+  - type: MothAccent
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Aquila/EventContent/CrookLv/Backrooms/deathmoth.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: alive
+  - type: Appearance
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: alive
+      Dead:
+        Base: dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      450: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed : 8
+    baseSprintSpeed : 2
+    weightlessAcceleration: 1.5
+    weightlessFriction: 1
+    weightlessModifier: 1
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: Moth
+  - type: Bloodstream
+    bloodReagent: FluorosulfuricAcid
+    bloodMaxVolume: 200
+  - type: CombatMode
+  - type: Butcherable
+    spawned:
+      - id: FoodMeatXeno
+        amount: 6
+  - type: ReplacementAccent
+    accent: mothroach
+  - type: Vocal
+    sounds:
+      Male: UnisexMoth
+      Female: UnisexMoth
+      Unsexed: UnisexMoth
+    wilhelmProbability: 0.001
+  - type: NoSlip
+  - type: IgnoreSpiderWeb
+  - type: MobPrice
+    price: 15000
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+  - type: StaminaResistance
+    damageCoefficient: 0.2
+  - type: Tag
+    tags:
+      - FootstepSound
+      - CannotSuicide
+  - type: TypingIndicator
+    proto: alien
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 600
+      behaviors:
+      - !type:GibBehavior { }
+  - type: HTN
+    rootTask:
+      task: SimpleRangedHostileCompound
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 0.5
+  - type: BasicEntityAmmoProvider
+    proto: BulletAcid
+    capacity: 1
+    count: 1
+  - type: Gun
+    fireRate: 0.5
+    useKey: false
+    selectedMode: FullAuto
+    availableModes:
+      - FullAuto
+    soundGunshot: /Audio/Weapons/Xeno/alien_spitacid.ogg
+  - type: NonSpreaderZombie
+
+- type: emoteSounds
+  id: BacteriaVoice
+  sound:
+    path: /Audio/_Aquila/EventContent/CrookLv/Backrooms/bacteria/bacteriascream.ogg
+    params:
+      volume: -4
+
+- type: entity
+  parent: SimpleSpaceMobBase
+  id: BackroomsBacteria
+  name: bacteria
+  suffix: Backrooms, Crook
+  description: wth is that...
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: alive
+      shader: BacteriaGlitch
+      sprite: _Aquila/EventContent/CrookLv/Backrooms/bacteria.rsi
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: alive
+      Dead:
+        Base: dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      1500: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      750: 0.7
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+  - type: Bloodstream
+    bloodMaxVolume: 0
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.7
+  - type: StaminaResistance
+    damageCoefficient: 0.2
+  - type: MeleeWeapon
+    hidden: true
+    angle: 0
+    animation: WeaponArcPunch
+    soundHit:
+      path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
+    damage:
+      types:
+        Blunt: 30
+  - type: FootstepModifier
+    footstepSoundCollection:
+      path: /Audio/_Aquila/EventContent/CrookLv/Backrooms/FootstepWitchersVendigo.ogg
+      params:
+        volume: -4
+  - type: Speech
+    speechVerb: LargeMob
+  - type: Vocal
+    sounds:
+      Unsexed: BacteriaVoice
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 8
+    baseSprintSpeed: 3
+  - type: NoSlip

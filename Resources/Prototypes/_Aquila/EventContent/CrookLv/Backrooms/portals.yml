@@ -1,0 +1,48 @@
+- type: entity
+  parent: BasePortal
+  id: PortalGatewayBackrooms
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _Aquila/EventContent/CrookLv/Backrooms/portal.rsi
+    layers:
+    - state: icon
+      shader: SmilerGlitch
+  - type: DamageOnInteract
+    damage:
+      types:
+        Cellular: 15
+    popupText: hand-glitch-hurt
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/_Aquila/EventContent/CrookLv/Backrooms/glitchspawn.ogg
+      params:
+        range: 6
+        volume: -6
+  - type: AmbientSound
+    range: 4
+    volume: -3
+    sound:
+      path: /Audio/_Aquila/EventContent/CrookLv/Backrooms/glitchambient.ogg
+
+- type: entity
+  parent: PosterBase
+  id: ExitSignBackrooms
+  name: exit sign
+  suffix: Backrooms, Crook
+  description: Finally! Exit.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/Backrooms/exitsign.rsi
+    layers:
+      - state: green
+        shader: SignGlitch
+        scale: 0.25, 0.25
+      - state: unshaded
+        shader: unshaded
+        scale: 0.25, 0.25
+  - type: PointLight
+    radius: 1.3
+    energy: 5
+    color: "#75a743"
+    netsync: false
