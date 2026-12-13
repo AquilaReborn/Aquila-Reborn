@@ -23,6 +23,12 @@ admin-antag-menu-no-objectives = Целей нет.
 admin-antag-menu-remove-all-objectives = Удалить все цели
 admin-antag-menu-add-objective = Добавить цель
 admin-antag-menu-add = Добавить
+admin-antag-menu-add-custom-objective = Своя цель
+admin-antag-menu-custom-objective-title = Название
+admin-antag-menu-custom-objective-description = Описание
+admin-antag-menu-add-custom = Добавить свою
+admin-antag-menu-objective-completed = Выполнена
+admin-antag-menu-objective-not-completed = Не выполнена
 admin-antag-menu-objective-count = { $current } / { $target }
 admin-antag-menu-objective-progress = Готово: { $percent }%
 admin-antag-menu-objective-set = Задать
@@ -34,6 +40,12 @@ admin-antag-menu-error-objective-prototype = Этот прототип не яв
 admin-antag-menu-error-add-objective = Цель не удалось выдать этому разуму.
 admin-antag-menu-error-no-counter = У этой цели нет счётчика.
 admin-antag-menu-error-role-prototype = Не удалось выдать роль: подходящее игровое правило не найдено.
+admin-antag-menu-error-empty-objective = Укажите название цели.
+admin-antag-menu-error-not-custom = Эта цель не является кастомной.
+
+objective-issuer-admin = Администратор
+ent-AdminCustomObjective = кастомная цель
+    .desc = Цель, добавленная администратором.
 
 cmd-antagmenu-desc = Открывает меню антагонистов.
 cmd-antagmenu-help = Использование: antagmenu

@@ -6,9 +6,11 @@ using Content.Server.Administration.Managers;
 using Content.Server.EUI;
 using Content.Server.Objectives.Components;
 using Content.Server.Objectives.Systems;
+using Content.Shared._Aquila.Administration.AntagMenu.Components;
 using Content.Shared._Aquila.Administration.AntagMenu.DataDefinitions;
 using Content.Shared._Aquila.Administration.AntagMenu.Eui;
 using Content.Shared._Aquila.Administration.AntagMenu.Messages;
+using Content.Shared._Aquila.Administration.AntagMenu.Systems;
 using Content.Shared.Administration;
 using Content.Shared.Database;
 using Content.Shared.Eui;
@@ -31,6 +33,9 @@ public sealed class AdminAntagMenuEui : BaseEui
     private static readonly LocId ErrorAddObjective = "admin-antag-menu-error-add-objective";
     private static readonly LocId ErrorNoCounter = "admin-antag-menu-error-no-counter";
     private static readonly LocId ErrorRolePrototype = "admin-antag-menu-error-role-prototype";
+    private static readonly LocId ErrorEmptyCustomObjective = "admin-antag-menu-error-empty-objective";
+    private static readonly LocId ErrorNotCustom = "admin-antag-menu-error-not-custom";
+    private static readonly EntProtoId CustomObjectivePrototype = "AdminCustomObjective";
 
     [Dependency] private readonly IAdminLogManager _adminLog = default!;
     [Dependency] private readonly IAdminManager _admins = default!;
@@ -40,7 +45,9 @@ public sealed class AdminAntagMenuEui : BaseEui
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
 
     private readonly Dictionary<NetEntity, List<string>> _assignableObjectives = new();
+    private readonly CustomObjectiveSystem _customObjectives;
     private readonly AdminAntagMenuSystem _menu;
+    private readonly MetaDataSystem _metaData;
     private readonly SharedMindSystem _mind;
     private readonly NumberObjectiveSystem _numbers;
     private readonly SharedObjectivesSystem _objectives;
@@ -59,6 +66,8 @@ public sealed class AdminAntagMenuEui : BaseEui
         _numbers = _entity.System<NumberObjectiveSystem>();
         _objectives = _entity.System<SharedObjectivesSystem>();
         _roles = _entity.System<SharedRoleSystem>();
+        _customObjectives = _entity.System<CustomObjectiveSystem>();
+        _metaData = _entity.System<MetaDataSystem>();
         _sawmill = _logManager.GetSawmill("admin.antagmenu");
     }
 
@@ -157,6 +166,13 @@ public sealed class AdminAntagMenuEui : BaseEui
                 break;
             case AdminAntagMenuSetObjectiveTargetMessage target:
                 SetObjectiveTarget(target.Mind, target.Objective, target.Value);
+                break;
+            case AdminAntagMenuAddCustomObjectiveMessage addCustom:
+                AddCustomObjective(addCustom.Mind, addCustom.Title, addCustom.Description);
+                _assignableObjectives.Remove(addCustom.Mind);
+                break;
+            case AdminAntagMenuSetObjectiveCompletedMessage setCompleted:
+                SetObjectiveCompleted(setCompleted.Mind, setCompleted.Objective, setCompleted.Completed);
                 break;
             case AdminAntagMenuRemoveAllObjectivesMessage removeAll:
                 RemoveAllObjectives(removeAll.Mind);
@@ -269,9 +285,13 @@ public sealed class AdminAntagMenuEui : BaseEui
 
             var meta = _entity.GetComponent<MetaDataComponent>(objective);
             var info = _objectives.GetInfo(objective, mindId, mind);
+            var custom = _entity.GetComponentOrNull<CustomObjectiveComponent>(objective);
+            var isCustom = custom != null;
             var title = info?.Title ?? meta.EntityName;
             var description = info?.Description ?? meta.EntityDescription;
             var progress = info?.Progress ?? 0f;
+
+            var completed = custom?.Completed ?? false;
 
             int? target = null;
             int? current = null;
@@ -292,6 +312,8 @@ public sealed class AdminAntagMenuEui : BaseEui
                 Progress = progress,
                 Target = target,
                 Current = current,
+                IsCustom = isCustom,
+                Completed = completed,
             });
         }
 
@@ -357,6 +379,59 @@ public sealed class AdminAntagMenuEui : BaseEui
             $"{Player:actor} added objective {prototype} to the mind of {_mind.MindOwnerLoggingString(mind.Comp)}");
     }
 
+    private void AddCustomObjective(NetEntity netMind, string title, string description)
+    {
+        if (GetMind(netMind) is not { } mind)
+            return;
+
+        title = title.Trim();
+        description = description.Trim();
+
+        if (title.Length == 0)
+        {
+            SendError(ErrorEmptyCustomObjective);
+            return;
+        }
+
+        var objective = _objectives.TryCreateObjective(mind.Owner, mind.Comp, CustomObjectivePrototype);
+        if (objective == null)
+        {
+            SendError(ErrorAddObjective);
+            return;
+        }
+
+        if (!_entity.TryGetComponent<CustomObjectiveComponent>(objective.Value, out var custom))
+        {
+            _entity.DeleteEntity(objective.Value);
+            SendError(ErrorAddObjective);
+            return;
+        }
+
+        if (custom.MaxTitleLength > 0 && title.Length > custom.MaxTitleLength)
+            title = title[..custom.MaxTitleLength];
+
+        if (custom.MaxDescriptionLength > 0 && description.Length > custom.MaxDescriptionLength)
+            description = description[..custom.MaxDescriptionLength];
+
+        try
+        {
+            _metaData.SetEntityName(objective.Value, title);
+            _metaData.SetEntityDescription(objective.Value, description);
+        }
+        catch (Exception exception)
+        {
+            _sawmill.Error($"Failed to add a custom objective to mind {mind.Owner}: {exception}");
+            _entity.DeleteEntity(objective.Value);
+            SendError(ErrorAddObjective);
+            return;
+        }
+
+        _mind.AddObjective(mind.Owner, mind.Comp, objective.Value);
+
+        _adminLog.Add(LogType.Mind, LogImpact.Medium,
+            $"{Player:actor} added custom objective {title} to the mind of {_mind.MindOwnerLoggingString(mind.Comp)}");
+    }
+
     private void RemoveObjective(NetEntity netMind, NetEntity netObjective)
     {
         if (GetMind(netMind) is not { } mind || !TryGetObjective(mind, netObjective, out var objective))
@@ -384,6 +459,22 @@ public sealed class AdminAntagMenuEui : BaseEui
         _numbers.SetTarget(objective, value);
         _adminLog.Add(LogType.Mind, LogImpact.Low,
             $"{Player:actor} changed the target of {_entity.ToPrettyString(objective):subject} to {value}");
+    }
+
+    private void SetObjectiveCompleted(NetEntity netMind, NetEntity netObjective, bool completed)
+    {
+        if (GetMind(netMind) is not { } mind || !TryGetObjective(mind, netObjective, out var objective))
+            return;
+
+        if (!_entity.TryGetComponent<CustomObjectiveComponent>(objective, out _))
+        {
+            SendError(ErrorNotCustom);
+            return;
+        }
+
+        _customObjectives.SetCompleted(objective, completed);
+        _adminLog.Add(LogType.Mind, LogImpact.Low,
+            $"{Player:actor} marked {_entity.ToPrettyString(objective):subject} as {(completed ? "completed" : "not completed")}");
     }
 
     private void RemoveAllObjectives(NetEntity netMind)

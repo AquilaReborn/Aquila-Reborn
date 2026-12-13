@@ -23,6 +23,12 @@ admin-antag-menu-no-objectives = No objectives.
 admin-antag-menu-remove-all-objectives = Remove all objectives
 admin-antag-menu-add-objective = Add objective
 admin-antag-menu-add = Add
+admin-antag-menu-add-custom-objective = Custom objective
+admin-antag-menu-custom-objective-title = Title
+admin-antag-menu-custom-objective-description = Description
+admin-antag-menu-add-custom = Add custom
+admin-antag-menu-objective-completed = Completed
+admin-antag-menu-objective-not-completed = Not completed
 admin-antag-menu-objective-count = { $current } / { $target }
 admin-antag-menu-objective-progress = Progress: { $percent }%
 admin-antag-menu-objective-set = Set
@@ -34,6 +40,12 @@ admin-antag-menu-error-objective-prototype = That prototype is not an objective.
 admin-antag-menu-error-add-objective = The objective could not be assigned to this mind.
 admin-antag-menu-error-no-counter = This objective has no counter.
 admin-antag-menu-error-role-prototype = Failed to grant the role: no matching game rule was found.
+admin-antag-menu-error-empty-objective = Enter an objective title.
+admin-antag-menu-error-not-custom = This objective is not a custom one.
+
+objective-issuer-admin = Administrator
+ent-AdminCustomObjective = custom objective
+    .desc = An objective added by an administrator.
 
 cmd-antagmenu-desc = Opens the antagonist menu.
 cmd-antagmenu-help = Usage: antagmenu
