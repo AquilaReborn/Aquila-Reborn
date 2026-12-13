@@ -330,6 +330,17 @@
     jumpsuit: ClothingUniformJumpsuitBlackDivision
 # sheme
 
+# La_Muerto
+- type: loadout
+  id: PersonalLoadoutLaMuertoAmberFocus
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 1b3f36b0-e873-4a73-abf5-23b336b0e0d0
+  equipment:
+    neck: ClothingNeckAmberFocusTrinket
+# La_Muerto
+
 # Ckey
 # something
 # Ckey

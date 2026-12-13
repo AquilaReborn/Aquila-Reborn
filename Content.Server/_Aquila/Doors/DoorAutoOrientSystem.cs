@@ -6,9 +6,9 @@ using Robust.Shared.Map.Components;
 namespace Content.Server._Aquila.Doors;
 
 /// <summary>
-/// Разворачивает двери с <see cref="DoorAutoOrientComponent"/> по соседним стенам при MapInit,
-/// чтобы направленный спрайт совпадал со стеной. Ось выбирается по числу соседей: стены, окна
-/// и такие же двери в ряду считаются опорой, другие двери не учитываются, при равенстве поворот не меняется.
+/// Разворачивает двери с <see cref="DoorAutoOrientComponent"/> по соседним стенам после инициализации,
+/// чтобы направленный спрайт совпадал со стеной. Ось выбирается по числу соседей: стены, окна,
+/// герметичные двери и такие же двери в ряду считаются опорой, при равенстве поворот не меняется.
 /// Стыковочные шлюзы и краевые двери не трогает.
 /// </summary>
 public sealed class DoorAutoOrientSystem : EntitySystem
@@ -18,6 +18,7 @@ public sealed class DoorAutoOrientSystem : EntitySystem
 
     private EntityQuery<AirtightComponent> _airtightQuery;
     private EntityQuery<DoorAutoOrientComponent> _autoOrientQuery;
+    private readonly HashSet<EntityUid> _pending = new();
 
     public override void Initialize()
     {
@@ -29,7 +30,28 @@ public sealed class DoorAutoOrientSystem : EntitySystem
         SubscribeLocalEvent<DoorAutoOrientComponent, MapInitEvent>(OnMapInit);
     }
 
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (_pending.Count == 0)
+            return;
+
+        foreach (var uid in _pending)
+        {
+            if (_autoOrientQuery.TryComp(uid, out var component))
+                TryOrient(new Entity<DoorAutoOrientComponent>(uid, component));
+        }
+
+        _pending.Clear();
+    }
+
     private void OnMapInit(Entity<DoorAutoOrientComponent> ent, ref MapInitEvent args)
+    {
+        _pending.Add(ent);
+    }
+
+    private void TryOrient(Entity<DoorAutoOrientComponent> ent)
     {
         if (!ent.Comp.Enabled || HasComp<DockingComponent>(ent))
             return;
@@ -83,8 +105,6 @@ public sealed class DoorAutoOrientSystem : EntitySystem
             {
                 if (proto != null && Prototype(uid.Value)?.ID == proto)
                     return true;
-
-                continue;
             }
 
             if (_airtightQuery.TryComp(uid.Value, out var airtight)
