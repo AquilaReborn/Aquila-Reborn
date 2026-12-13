@@ -81,6 +81,8 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalGlassBreak
+      - !type:ChangeConstructionNodeBehavior # Aquila Change
+        node: machineFrame
   - type: Machine
     board: HydroponicsTrayMachineCircuitboard
   - type: WiresPanel
