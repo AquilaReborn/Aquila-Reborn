@@ -25,25 +25,40 @@ public sealed class RadioMusicVolumeSystem : EntitySystem
         _playerQuery = GetEntityQuery<VinylPlayerComponent>();
         _receiverQuery = GetEntityQuery<StationRadioReceiverComponent>();
 
-        SubscribeLocalEvent<AudioComponent, ComponentStartup>(OnAudioStartup);
-        SubscribeLocalEvent<AudioComponent, ComponentShutdown>(OnAudioShutdown);
+        SubscribeLocalEvent<AudioComponent, MapInitEvent>(OnAudioMapInit);
+        SubscribeLocalEvent<AudioComponent, EntParentChangedMessage>(OnAudioParentChanged);
+        SubscribeLocalEvent<AudioComponent, EntityTerminatingEvent>(OnAudioTerminating);
 
         Subs.CVar(_cfg, AquilaCVars.RadioMusicVolume, OnVolumeChanged, true);
     }
 
-    private void OnAudioStartup(Entity<AudioComponent> ent, ref ComponentStartup args)
+    private void OnAudioMapInit(Entity<AudioComponent> ent, ref MapInitEvent args)
+    {
+        UpdateBaseVolume(ent);
+    }
+
+    private void OnAudioParentChanged(Entity<AudioComponent> ent, ref EntParentChangedMessage args)
+    {
+        UpdateBaseVolume(ent);
+    }
+
+    private void UpdateBaseVolume(Entity<AudioComponent> ent)
     {
         var parent = Transform(ent).ParentUid;
         if (!IsRadio(parent))
+        {
+            _baseVolumes.Remove(ent.Owner);
             return;
+        }
 
-        _baseVolumes[ent.Owner] = GetBaseVolume(parent, ent.Comp);
+        if (!_baseVolumes.ContainsKey(ent.Owner))
+            _baseVolumes[ent.Owner] = GetBaseVolume(parent, ent.Comp);
 
         if (!float.IsNegativeInfinity(ent.Comp.Params.Volume))
             Apply(ent);
     }
 
-    private void OnAudioShutdown(Entity<AudioComponent> ent, ref ComponentShutdown args)
+    private void OnAudioTerminating(Entity<AudioComponent> ent, ref EntityTerminatingEvent args)
     {
         _baseVolumes.Remove(ent.Owner);
     }

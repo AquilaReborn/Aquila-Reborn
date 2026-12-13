@@ -1,0 +1,21 @@
+- type: entity
+  parent: WallSandstone
+  id: WallBackrooms
+  name: unusual wall
+  suffix: Backrooms, Crook
+  components:
+  - type: Destructible
+    thresholds: []
+  - type: RCDDeconstructable
+    deconstructable: false
+
+- type: tile
+  id: FloorBackrooms
+  name: tiles-backrooms-floor
+  sprite: /Textures/Tiles/lino.png
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepCarpet
+  heatCapacity: 99910000
+  weather: false
+  indestructible: true

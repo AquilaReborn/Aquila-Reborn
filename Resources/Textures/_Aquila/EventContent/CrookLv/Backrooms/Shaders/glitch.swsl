@@ -1,0 +1,29 @@
+uniform highp float shake_power;
+uniform highp float shake_rate;
+uniform highp float shake_speed;
+uniform highp float shake_block_size;
+uniform highp float shake_color_rate;
+
+highp float hash(highp float value)
+{
+	return fract(sin(value * 91.345) * 47453.5453);
+}
+
+void fragment()
+{
+	highp float tick = floor(TIME * shake_speed);
+	highp float glitch = step(1.0 - shake_rate, hash(tick));
+	highp float block = floor(UV.y * shake_block_size);
+	highp float offset = (hash(block + tick) - 0.5) * shake_power * glitch;
+
+	highp vec2 uv = UV + vec2(offset, 0.0);
+
+	highp vec4 color = zTexture(uv);
+	highp vec3 shifted;
+	shifted.r = zTexture(uv + vec2(shake_color_rate, 0.0)).r;
+	shifted.g = color.g;
+	shifted.b = zTexture(uv - vec2(shake_color_rate, 0.0)).b;
+
+	color.rgb = mix(color.rgb, shifted, glitch);
+	COLOR = color;
+}

@@ -1,0 +1,122 @@
+- type: entity
+  parent: FlaskBase
+  id: ThermosBlue
+  name: blue thermos
+  suffix: Backrooms, Crook
+  description: Greed is destructive. Remember this when you start drinking.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 40
+        reagents:
+        - ReagentId: AlmondWater
+          Quantity: 40
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/Backrooms/ThermosBlue.rsi
+
+- type: entity
+  parent: FlaskBase
+  id: ThermosBlueFake
+  name: blue thermos
+  suffix: FAKE, Backrooms, Crook
+  description: Greed is destructive. Remember this when you start drinking.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 40
+        reagents:
+        - ReagentId: LiquidPain
+          Quantity: 40
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/Backrooms/ThermosBlue.rsi
+
+- type: entity
+  parent: FlaskBase
+  id: ThermosGreen
+  name: green thermos
+  suffix: Backrooms, Crook
+  description: Greed is destructive. Remember this when you start drinking.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 40
+        reagents:
+        - ReagentId: Coffee
+          Quantity: 25
+        - ReagentId: ChloralHydrate
+          Quantity: 15
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/Backrooms/ThermosGreen.rsi
+
+- type: entity
+  parent: FlaskBase
+  id: ThermosRed
+  name: red thermos
+  suffix: Backrooms, Crook
+  description: Greed is destructive. Remember this when you start drinking.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 40
+        reagents:
+        - ReagentId: LiquidPain
+          Quantity: 20
+        - ReagentId: Water
+          Quantity: 20
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/Backrooms/ThermosRed.rsi
+
+- type: entity
+  parent: FlaskBase
+  id: ThermosRedFake
+  name: red thermos
+  suffix: FAKE, Backrooms, Crook
+  description: Greed is destructive. Remember this when you start drinking.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 40
+        reagents:
+        - ReagentId: AlmondWater
+          Quantity: 40
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/Backrooms/ThermosRed.rsi
+
+- type: entity
+  parent: FlaskBase
+  id: ThermosGray
+  name: gray thermos
+  suffix: Backrooms, Crook
+  description: Greed is destructive. Remember this when you start drinking.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 40
+        reagents:
+        - ReagentId: AlmondWater
+          Quantity: 40
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/Backrooms/ThermosGray.rsi
+
+- type: entity
+  parent: BaseItem
+  id: HandTeleporterBackrooms
+  name: interdimensional teleporter
+  suffix: Backrooms, Crook
+  description: Allows you to open stable portal gates that are not limited by distance.
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/CrookLv/Backrooms/portal.rsi
+    layers:
+    - state: icon
+  - type: HandTeleporter
+    allowPortalsOnDifferentGrids: true
+    allowPortalsOnDifferentMaps: true
+    firstPortalPrototype: PortalGatewayBackrooms
+    secondPortalPrototype: PortalGatewayBackrooms
