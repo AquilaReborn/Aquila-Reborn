@@ -1,7 +1,9 @@
 - type: rcd
   id: RoboticArm
   category: Main
-  sprite: _Goobstation/Structures/Machines/robotic_arm.rsi/icon.png
+  sprite:
+    sprite: _Goobstation/Structures/Machines/robotic_arm.rsi
+    state: icon
   mode: ConstructObject
   prototype: RoboticArm
   cost: 2
@@ -12,7 +14,9 @@
 - type: rcd
   id: PlasticFlapsAirtightClear
   category: Main
-  sprite: Structures/Specific/plastic-flaps.rsi/plasticflaps.png
+  sprite:
+    sprite: Structures/Specific/plastic-flaps.rsi
+    state: plasticflaps
   mode: ConstructObject
   prototype: PlasticFlapsAirtightClear
   cost: 2
@@ -24,7 +28,9 @@
 - type: rcd
   id: IndSmelter
   category: Main
-  sprite: _Aquila/Structures/Machines/autolathe.rsi/icon.png
+  sprite:
+    sprite: _Aquila/Structures/Machines/autolathe.rsi
+    state: icon
   mode: ConstructObject
   prototype: IndustrialSmelter
   cost: 6
@@ -36,7 +42,9 @@
 - type: rcd
   id: MatterCompressor
   category: Main
-  sprite: _Aquila/Structures/Machines/autolathe.rsi/icon.png
+  sprite:
+    sprite: _Aquila/Structures/Machines/autolathe.rsi
+    state: icon
   mode: ConstructObject
   prototype: MatterCompressorIndustrial
   cost: 6
@@ -48,7 +56,9 @@
 - type: rcd
   id: Constructor
   category: Main
-  sprite: _Aquila/Structures/Machines/autolathe.rsi/icon.png
+  sprite:
+    sprite: _Aquila/Structures/Machines/autolathe.rsi
+    state: icon
   mode: ConstructObject
   prototype: Constructor
   cost: 4
@@ -60,7 +70,9 @@
 - type: rcd
   id: Autholatthe
   category: Main
-  sprite: _Aquila/Structures/Machines/autolathe.rsi/icon.png
+  sprite:
+    sprite: _Aquila/Structures/Machines/autolathe.rsi
+    state: icon
   mode: ConstructObject
   prototype: Autolathe
   cost: 4
@@ -72,7 +84,9 @@
 - type: rcd
   id: Conveyor
   category: Main
-  sprite: Structures/conveyor.rsi/conveyor_loose.png
+  sprite:
+    sprite: Structures/conveyor.rsi
+    state: conveyor_loose
   mode: ConstructObject
   prototype: ConveyorBelt
   cost: 1
