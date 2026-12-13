@@ -18,11 +18,13 @@
     - CosmicConversionObjective
     - CosmicEntropyObjective
   - type: AntagSelection
+    selectionTime: IntraPlayerSpawn # Aquila Change
     definitions:
     - prefRoles: [ CosmicAntagCultist ]
       min: 2
       max: 6
       playerRatio: 10
+      lateJoinAdditional: true # Aquila Change
       jobBlacklist: [ Chaplain ] # GOOBSTATION
       skills: # CorvaxGoob-Skills
       - All
