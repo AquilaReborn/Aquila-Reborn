@@ -53,7 +53,7 @@
   customBehaviors:
   - !type:RitualCanAscend
   - !type:RitualLockAscendBehavior
-    min: 1 # Aquila Change
-    max: 1 # Aquila Change
+    min: 2 # Aquila Change
+    max: 2 # Aquila Change
   outputKnowledge: UnlockTheLabyrinth
   outputEvent: !type:EventHereticAscension

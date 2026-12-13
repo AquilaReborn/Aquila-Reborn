@@ -60,9 +60,10 @@ knowledge-path-ash-s8-desc =
     If any victims afflicted are in critical condition, they will also instantly die.
 
 knowledge-path-ash-s9-name = Ashlord's Rite
+# Aquila Change
 knowledge-path-ash-s9-desc =
     The ascension ritual of the Path of Ash.
-    Bring 3 burning or husked corpses to a transmutation rune to complete the ritual.
+    Bring 2 burning or husked corpses to a transmutation rune to complete the ritual.
     When completed, you become a harbinger of flames, gaining two abilites.
     Cascade, which causes a massive, growing ring of fire around you,
     and Oath of Flame, causing you to passively create a ring of flames as you walk.

@@ -56,9 +56,10 @@ knowledge-path-blade-s8-desc =
     Additionally, you can click on the blade or on yourself to fire the blades at a nearest target, dealing heavy damage.
 
 knowledge-path-blade-s9-name = Maelstrom of Silver
+# Aquila Change
 knowledge-path-blade-s9-desc =
     The ascension ritual of the Path of Blades.
-    Bring 3 headless corpses to a transmutation rune to complete the ritual.
+    Bring 2 headless corpses to a transmutation rune to complete the ritual.
     When completed, you will be surrounded in a constant, regenerating orbit of blades.
     These blades will protect you from all attacks, but are consumed on use.
     Your Furious Steel spell will also have a shorter cooldown.

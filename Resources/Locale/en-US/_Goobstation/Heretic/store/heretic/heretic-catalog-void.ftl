@@ -62,9 +62,10 @@ knowledge-path-void-s8-desc =
     Grants you Void Conduit, a spell which summons a pulsing gate to the Void itself. Every pulse breaks windows and airlocks, while afflicting Heathens with an eldritch chill and shielding Heretics against low pressure.
 
 knowledge-path-void-s9-name = Waltz at the End of Time
+# Aquila Change
 knowledge-path-void-s9-desc =
     The ascension ritual of the Path of Void.
-    Bring 3 corpses to a transmutation rune in sub-zero temperatures to complete the ritual.
+    Bring 2 corpses to a transmutation rune in sub-zero temperatures to complete the ritual.
     When completed, grants you Aristocrat's Blessing.
     A snowstorm is summoned, everything around you will be turned into snow and the air will constantly be frozen. Those nearby will be silenced and frozen even quicker.
     Lights will shatter when nearby.

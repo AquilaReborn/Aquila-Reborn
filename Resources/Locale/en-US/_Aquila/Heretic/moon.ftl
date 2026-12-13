@@ -56,7 +56,7 @@ knowledge-path-moon-s8-desc =
 knowledge-path-moon-s9-name = The Last Act
 knowledge-path-moon-s9-desc =
     The ascension ritual of the Path of Moon.
-    Bring 3 corpses with more than half of their brain damaged to a transmutation rune to complete the ritual.
+    Bring 2 corpses with more than half of their brain damaged to a transmutation rune to complete the ritual.
     Upon completion you become a harbinger of madness, gaining an aura of passive sanity decay
     that from time to time turns part of the crew into lunatics - maddened allies.
     Victims of the aura hear distant laughter and laugh themselves.
@@ -91,4 +91,3 @@ moon-lunatic-briefing =
 moon-lunatic-briefing-noname =
     The moon has revealed the truth to you.
     Obey the ascended heretic and spread madness alongside them.
-
