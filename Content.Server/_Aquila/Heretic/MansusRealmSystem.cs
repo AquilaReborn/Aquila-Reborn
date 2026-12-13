@@ -4,6 +4,7 @@ using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Managers;
+using Content.Server.Fluids.EntitySystems;
 using Content.Server.GameTicking;
 using Content.Server.Ghost;
 using Content.Server.Pinpointer;
@@ -16,6 +17,7 @@ using Content.Shared.Bed.Sleep;
 using Content.Shared.Body.Components;
 using Content.Shared.Buckle;
 using Content.Shared.Chat;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Ghost;
 using Content.Shared.Gibbing.Components;
 using Content.Shared.Gravity;
@@ -66,7 +68,9 @@ public sealed class MansusRealmSystem : EntitySystem
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private readonly PuddleSystem _puddle = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly StationSystem _station = default!;
     [Dependency] private readonly StatusEffectsSystem _status = default!;
@@ -179,6 +183,13 @@ public sealed class MansusRealmSystem : EntitySystem
         EnsureComp<MansusTouchedComponent>(mindId);
         var ritualCoords = Transform(victim).Coordinates;
         _buckle.TryUnbuckle(victim, null, null, false);
+
+        if (TryComp<BloodstreamComponent>(victim, out var bloodstream)
+            && _solution.TryGetSolution(victim, bloodstream.BloodSolutionName, out _, out var bloodSolution))
+        {
+            _puddle.TrySplashSpillAt(victim, ritualCoords, bloodSolution.Clone(), out _);
+        }
+
         _transform.SetCoordinates(victim, new EntityCoordinates(grid, Vector2.Zero));
         _transform.AttachToGridOrMap(victim);
         WakeVictim(victim);
