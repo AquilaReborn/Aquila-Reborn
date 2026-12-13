@@ -321,6 +321,7 @@
     - prefRoles: [ HeadRev ]
       max: 3
       playerRatio: 15
+      lateJoinAdditional: true # Aquila Change
       skills: # CorvaxGoob-Skills
       - All
       blacklist:

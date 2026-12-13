@@ -118,8 +118,8 @@
   customBehaviors:
   - !type:RitualCanAscend
   - !type:RitualAshAscendBehavior
-    min: 3
-    max: 3
+    min: 1 # Aquila Change
+    max: 1 # Aquila Change
   outputKnowledge: AshlordRite
   outputEvent: !type:EventHereticAscension
 
@@ -147,8 +147,8 @@
   customBehaviors:
   - !type:RitualCanAscend
   - !type:RitualBladeAscendBehavior
-    min: 3
-    max: 3
+    min: 1 # Aquila Change
+    max: 1 # Aquila Change
   outputKnowledge: MaelstromOfSilver
   outputEvent: !type:EventHereticAscension
 
@@ -228,8 +228,8 @@
   customBehaviors:
   - !type:RitualCanAscend
   - !type:RitualSacrificeBehavior
-    min: 4
-    max: 4
+    min: 1 # Aquila Change
+    max: 1 # Aquila Change
   outputKnowledge: PriestFinalHymn
   outputEvent: !type:EventHereticAscension
 
@@ -262,8 +262,8 @@
   customBehaviors:
   - !type:RitualCanAscend
   - !type:RitualSacrificeBehavior
-    min: 3
-    max: 3
+    min: 1 # Aquila Change
+    max: 1 # Aquila Change
   - !type:RitualTemperatureBehavior
     minThreshold: -20
   outputKnowledge: WaltzAtTheEndOfTime
@@ -294,8 +294,8 @@
   customBehaviors:
   - !type:RitualCanAscend
   - !type:RitualRustAscendBehavior
-    min: 3
-    max: 3
+    min: 1 # Aquila Change
+    max: 1 # Aquila Change
   outputKnowledge: RustbringersOath
   outputEvent: !type:EventHereticAscension
 
@@ -324,8 +324,8 @@
   customBehaviors:
   - !type:RitualCanAscend
   - !type:RitualCosmosAscendBehavior
-    min: 3
-    max: 3
+    min: 1 # Aquila Change
+    max: 1 # Aquila Change
   outputKnowledge: CreatorsGift
   outputEvent: !type:EventHereticAscension
 
@@ -370,8 +370,8 @@
   customBehaviors:
   - !type:RitualCanAscend
   - !type:RitualMoonAscendBehavior
-    min: 3
-    max: 3
+    min: 1 # Aquila Change
+    max: 1 # Aquila Change
   outputKnowledge: TheLastAct
   outputEvent: !type:EventHereticAscension
 
