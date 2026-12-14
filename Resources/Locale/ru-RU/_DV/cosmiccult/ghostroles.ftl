@@ -1,3 +1,5 @@
+# THE UNKNOWN
+
 ghost-role-information-theunknown-name = Неизвестный
 ghost-role-information-theunknown-description = Космический Культ одержал победу. Фрагмент космической энергии вырывается в реальность.
 ghost-role-information-theunknown-rules = ...

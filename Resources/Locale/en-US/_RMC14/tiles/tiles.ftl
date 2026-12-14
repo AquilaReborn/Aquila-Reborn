@@ -1,3 +1,4 @@
+tiles-cm-wood = reinforced wooden floor
 tiles-rmc-asphalt = asphalt
 tiles-rmc-cement = cement
 tiles-rmc-sidewalk = sidewalk
