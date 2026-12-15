@@ -107,8 +107,7 @@ public sealed class DoorAutoOrientSystem : EntitySystem
                     return true;
             }
 
-            if (_airtightQuery.TryComp(uid.Value, out var airtight)
-                && airtight.InitialAirBlockedDirection != (int) AtmosDirection.Invalid)
+            if (_airtightQuery.TryComp(uid.Value, out var airtight) && IsFullTile(airtight))
                 return true;
         }
 
