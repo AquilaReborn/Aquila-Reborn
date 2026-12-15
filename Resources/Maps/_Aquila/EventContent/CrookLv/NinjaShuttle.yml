@@ -714,12 +714,6 @@ entities:
       parent: 87
     - type: Physics
       canCollide: False
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
 - proto: Poweredlight
   entities:
   - uid: 87
@@ -1014,7 +1008,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -5.5,-2.5
       parent: 1
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 130
     components:
@@ -1031,7 +1025,7 @@ entities:
     - type: Transform
       pos: -0.38479936,0.49585235
       parent: 1
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 133
     components:
@@ -1056,12 +1050,6 @@ entities:
       parent: 1
     - type: Pinpointer
       targetName: 'консоль управления шаттлом '
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
 - proto: PoweredlightSodium
   entities:
   - uid: 136

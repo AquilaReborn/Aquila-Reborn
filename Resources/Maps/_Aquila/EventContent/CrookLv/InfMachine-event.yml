@@ -28710,27 +28710,18 @@ entities:
     - type: Transform
       pos: -29.409266,0.7269057
       parent: 2
-    - type: CrewSkillsCabelBlock
-      needSkills:
-      - skillMaintenance
   - uid: 4771
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -29.071766,0.29110467
       parent: 2
-    - type: CrewSkillsCabelBlock
-      needSkills:
-      - skillMaintenance
   - uid: 4772
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -30.22489,1.0502423
       parent: 2
-    - type: CrewSkillsCabelBlock
-      needSkills:
-      - skillMaintenance
 - proto: CableHV
   entities:
   - uid: 4773
@@ -35961,7 +35952,7 @@ entities:
           ents:
           - 6118
           - 6119
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 22
     components:
@@ -36038,7 +36029,7 @@ entities:
     - type: Transform
       pos: -17.89067,26.99502
       parent: 2
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 6131
     components:
@@ -36705,7 +36696,7 @@ entities:
     - type: Transform
       pos: 21.5,-36.5
       parent: 2
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 6226
     components:
@@ -36795,7 +36786,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 0.16361183,25.670809
       parent: 2
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 6240
     components:
@@ -36858,7 +36849,7 @@ entities:
     - type: Transform
       pos: -35.5,-17.5
       parent: 2
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 6251
     components:
@@ -36869,7 +36860,7 @@ entities:
     - type: CollisionWake
       enabled: False
     - type: Conveyed
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 6252
     components:
@@ -36879,12 +36870,8 @@ entities:
       parent: 2
     - type: CollisionWake
       enabled: False
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillRobotics
-      - skillInstrumentation
     - type: Conveyed
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 6253
     components:
@@ -36894,10 +36881,6 @@ entities:
       parent: 2
     - type: CollisionWake
       enabled: False
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillRobotics
-      - skillInstrumentation
     - type: Conveyed
 - proto: FoodBanana
   entities:
@@ -36981,7 +36964,7 @@ entities:
     - type: Transform
       pos: 30.648605,19.69867
       parent: 2
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 6269
     components:
@@ -39453,17 +39436,13 @@ entities:
     - type: Transform
       pos: -15.5,26.5
       parent: 2
-- proto: GygaxArmor
+- proto: GygaxArmorPlate
   entities:
   - uid: 6616
     components:
     - type: Transform
       pos: -29.460365,11.453518
       parent: 2
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillRobotics
-      - skillInstrumentation
 - proto: GygaxHarness
   entities:
   - uid: 6617
@@ -39708,9 +39687,6 @@ entities:
     - type: Transform
       pos: 28.522331,47.5301
       parent: 2
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillInstrumentation
 - proto: MothroachCube
   entities:
   - uid: 6660
@@ -39718,7 +39694,7 @@ entities:
     - type: Transform
       pos: 0.016935289,25.086523
       parent: 2
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 6661
     components:
@@ -47002,7 +46978,7 @@ entities:
     - type: CollisionWake
       enabled: False
     - type: Conveyed
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 7920
     components:
@@ -47031,10 +47007,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -11.465719,-56.670666
       parent: 2
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillRobotics
-      - skillInstrumentation
   - uid: 7924
     components:
     - type: Transform
@@ -47043,10 +47015,6 @@ entities:
       parent: 2
     - type: CollisionWake
       enabled: False
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillRobotics
-      - skillInstrumentation
     - type: Conveyed
 - proto: RipleyLLeg
   entities:
@@ -47055,20 +47023,12 @@ entities:
     - type: Transform
       pos: -16.932463,-53.559135
       parent: 2
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillRobotics
-      - skillInstrumentation
   - uid: 7926
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 17.986345,-26.286575
       parent: 2
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillRobotics
-      - skillInstrumentation
 - proto: RipleyPeripheralsElectronics
   entities:
   - uid: 7927
@@ -47088,10 +47048,6 @@ entities:
       parent: 2
     - type: CollisionWake
       enabled: False
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillRobotics
-      - skillInstrumentation
     - type: Conveyed
 - proto: RipleyRLeg
   entities:
@@ -47103,10 +47059,6 @@ entities:
       parent: 2
     - type: CollisionWake
       enabled: False
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillRobotics
-      - skillInstrumentation
     - type: Conveyed
 - proto: RitualDagger
   entities:
@@ -48577,7 +48529,7 @@ entities:
     - type: Transform
       pos: 13.872154,-11.383007
       parent: 2
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 12698
     components:
@@ -48600,14 +48552,14 @@ entities:
     - type: Transform
       pos: -10.5,-11.5
       parent: 2
-- proto: BaseStructure
+- proto: AquilaMapBaseStructure
   entities:
   - uid: 12762
     components:
     - type: Transform
       pos: -0.5,48.5
       parent: 2
-- proto: BaseStructure
+- proto: AquilaMapBaseStructure
   entities:
   - uid: 12761
     components:
@@ -49188,7 +49140,7 @@ entities:
     - type: Transform
       pos: -1.5,46.5
       parent: 2
-- proto: BaseStructure
+- proto: AquilaMapBaseStructure
   entities:
   - uid: 8284
     components:
@@ -49202,7 +49154,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: -38.5,-12.5
       parent: 2
-- proto: BaseStructure
+- proto: AquilaMapBaseStructure
   entities:
   - uid: 8286
     components:
@@ -49544,7 +49496,7 @@ entities:
     - type: Transform
       pos: 49.5,15.5
       parent: 2
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 6122
     components:
@@ -49696,33 +49648,21 @@ entities:
     - type: Transform
       pos: -45.5,-8.5
       parent: 2
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillInstrumentation
   - uid: 8374
     components:
     - type: Transform
       pos: -17.5,-22.5
       parent: 2
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillInstrumentation
   - uid: 8375
     components:
     - type: Transform
       pos: -46.5,23.5
       parent: 2
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillInstrumentation
   - uid: 8376
     components:
     - type: Transform
       pos: -46.5,22.5
       parent: 2
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillInstrumentation
 - proto: TelecomServerFilled
   entities:
   - uid: 8377
@@ -49730,9 +49670,6 @@ entities:
     - type: Transform
       pos: 4.5,59.5
       parent: 2
-    - type: CrewSkillsInstrumentation
-      needSkills:
-      - skillInstrumentation
 - proto: Telecrystal5
   entities:
   - uid: 8378

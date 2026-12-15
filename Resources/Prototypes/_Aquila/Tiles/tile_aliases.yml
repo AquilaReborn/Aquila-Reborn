@@ -1,0 +1,51 @@
+- type: tileAlias
+  id: AbductorTile1
+  target: FloorAbductor
+
+- type: tileAlias
+  id: AbductorTile11
+  target: FloorAbductor
+
+- type: tileAlias
+  id: AbductorTile12
+  target: FloorAbductor
+
+- type: tileAlias
+  id: FloorCrossWood
+  target: FloorWoodParquet
+
+- type: tileAlias
+  id: FloorCrossWoodBroken
+  target: FloorBrokenWood
+
+- type: tileAlias
+  id: FloorDarkWood
+  target: FloorWoodDark
+
+- type: tileAlias
+  id: FloorDarkWoodBroken
+  target: FloorBrokenWood
+
+- type: tileAlias
+  id: FloorGlassPlasma
+  target: FloorGlass
+
+- type: tileAlias
+  id: FloorLongWood
+  target: FloorWoodLarge
+
+- type: tileAlias
+  id: FloorTechDarkImperialMaint
+  target: FloorTechMaintDark
+
+- type: tileAlias
+  id: MedievalFloorPlanetGrass1
+  target: FloorPlanetGrass
+
+- type: tileAlias
+  id: MedievalFloorPlanetGrass2
+  target: FloorPlanetGrass
+
+- type: tileAlias
+  id: MedievalFloorPlanetGrass6
+  target: FloorPlanetGrass

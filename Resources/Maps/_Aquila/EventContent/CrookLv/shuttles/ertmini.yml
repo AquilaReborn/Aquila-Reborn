@@ -547,23 +547,11 @@ entities:
     - type: Transform
       pos: 1.4368017,1.635514
       parent: 1
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
   - uid: 67
     components:
     - type: Transform
       pos: 1.5401361,1.6060154
       parent: 1
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
 - proto: ShuttleWindow
   entities:
   - uid: 7
@@ -856,10 +844,4 @@ entities:
     - type: Transform
       pos: 1.4220388,1.635514
       parent: 1
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
 ...
