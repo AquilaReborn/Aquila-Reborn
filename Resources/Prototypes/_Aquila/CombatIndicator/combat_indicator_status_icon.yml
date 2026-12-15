@@ -6,4 +6,4 @@
     state: exclamation_mark
   locationPreference: Right
   visibleToOwner: true
-  isShaded: false
+  isShaded: true
