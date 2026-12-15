@@ -1,0 +1,14 @@
+- type: entity
+  parent: BaseMentalAction
+  id: ActionCombatIndicatorToggle
+  name: Combat Indicator
+  description: Show others that you are ready to move from words to action.
+  components:
+  - type: Action
+    icon:
+      sprite: /Textures/_Aquila/CombatIndicator/combat_indicator.rsi
+      state: exclamation_mark
+    priority: -101
+    useDelay: 5
+  - type: InstantAction
+    event: !type:CombatIndicatorToggleActionEvent
