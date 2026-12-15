@@ -6,7 +6,7 @@ using Content.Shared.Clothing.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Emp;
 using Content.Shared.Gravity;
-using Content.Shared.Inventory;
+// using Content.Shared.Inventory; // Aquila Change
 using Content.Shared.Item;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Throwing;
@@ -31,7 +31,7 @@ public sealed partial class ModUtilityModuleSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
 
-    private const string HatSlotPart = "head";
+    // private const string HatSlotPart = "head"; // Aquila Change
 
     [SubscribeLocalEvent]
     private void OnWardEmpAttempt(Entity<ModEmpWardComponent> ent, ref EmpAttemptEvent args)
@@ -151,18 +151,19 @@ public sealed partial class ModUtilityModuleSystem : EntitySystem
     {
         if (_timing.ApplyingState
             || !TryComp<ModSuitComponent>(args.Suit, out var suit)
-            || _modSuit.GetPart((args.Suit, suit), HatSlotPart) is not { } helmet
+            || _modSuit.GetPart((args.Suit, suit), ent.Comp.SuitPartSlot) is not { } helmet // Aquila Change
             || HasComp<ModHatHolderComponent>(helmet))
             return;
 
         var holder = EnsureComp<ModHatHolderComponent>(helmet);
         holder.SlotId = ent.Comp.SlotId;
+        holder.AllowedSlotFlags = ent.Comp.AllowedSlotFlags; // Aquila Change
         Dirty(helmet, holder);
 
         _itemSlots.AddItemSlot(helmet, ent.Comp.SlotId, new ItemSlot
         {
             Whitelist = ent.Comp.Whitelist,
-            Name = "modsuit-hat-slot",
+            Name = ent.Comp.SlotName, // Aquila Change
             Swap = false,
         });
 
@@ -193,7 +194,7 @@ public sealed partial class ModUtilityModuleSystem : EntitySystem
             return;
 
         if (!TryComp<ClothingComponent>(args.Item, out var clothing)
-            || (clothing.Slots & SlotFlags.HEAD) == 0
+            || (clothing.Slots & ent.Comp.AllowedSlotFlags) == 0 // Aquila Change
             || HasComp<ModPartComponent>(args.Item))
             args.Cancelled = true;
     }

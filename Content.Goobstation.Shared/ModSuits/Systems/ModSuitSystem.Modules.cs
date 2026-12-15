@@ -94,7 +94,7 @@ public sealed partial class ModSuitSystem
         var proto = MetaData(module).EntityPrototype?.ID;
         foreach (var installed in ent.Comp.ModulesContainer.ContainedEntities)
         {
-            if (proto != null && MetaData(installed).EntityPrototype?.ID == proto)
+            if (!module.Comp.AllowMultiple && proto != null && MetaData(installed).EntityPrototype?.ID == proto) // Aquila Change
             {
                 reason = "modsuit-module-duplicate";
                 return false;

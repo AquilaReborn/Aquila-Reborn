@@ -54,6 +54,7 @@
   - ModsuitModuleGloveTranslator
   - ModsuitModulePlasmaStabilizer
   - ModsuitModuleHatStabilizer
+  - ModsuitModuleJacketStabilizer # Aquila Change
   - ModsuitModuleRecycler
   - ModsuitModuleDonkRecycler
   - ModsuitModuleFlashlight

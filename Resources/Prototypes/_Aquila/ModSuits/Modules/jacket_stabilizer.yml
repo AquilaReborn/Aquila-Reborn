@@ -1,0 +1,18 @@
+- type: entity
+  parent: BaseModsuitModule
+  id: ModsuitModuleJacketStabilizer
+  name: MOD jacket stabilizer module
+  description: Deployable clips on the chestplate keep a jacket worn over the sealed MODsuit chestplate.
+  components:
+  - type: Sprite
+    state: hat_holder
+  - type: ModModule
+    complexity: 0
+    allowFlags: Inactive
+    requiredParts:
+    - outerClothing
+  - type: ModHatStabilizerModule
+    slotId: mod-jacket
+    slotName: modsuit-jacket-slot
+    suitPartSlot: outerClothing
+    allowedSlotFlags: OUTERCLOTHING
