@@ -1,0 +1,23 @@
+- type: entity
+  id: BilewormProjectile
+  categories: [ HideSpawnMenu ]
+  name: bile glob
+  description: A glob of corrosive bile arcing through the air.
+  components:
+  - type: Sprite
+    sprite: _Aquila/Lavaland/Projectiles/bileworm.rsi
+    drawdepth: OverMobs
+    layers:
+    - state: corrupt_bile_glob
+      shader: unshaded
+  - type: LobbedProjectile
+    impactEffect: Acidifier
+    impactSound:
+      path: /Audio/Effects/Fluids/splat.ogg
+    damage:
+      types:
+        Caustic: 20
+    arcHeight: 2
+  - type: Tag
+    tags:
+    - HideContextMenu

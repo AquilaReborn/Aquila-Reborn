@@ -5,6 +5,8 @@
   table: !type:GroupSelector
     children:
     - id: MobLegion
+    - id: MobBileworm # Aquila Change
+      weight: 0.2 # Aquila Change
     - !type:GroupSelector
       children:
       - id: MobLavalandGoliath

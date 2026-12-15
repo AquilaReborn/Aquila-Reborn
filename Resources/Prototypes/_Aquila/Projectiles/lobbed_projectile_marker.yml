@@ -1,0 +1,11 @@
+- type: entity
+  id: LobbedProjectileMarker
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/DropPod/marker.rsi
+    state: marker
+    drawdepth: FloorObjects
+  - type: Tag
+    tags:
+    - HideContextMenu
