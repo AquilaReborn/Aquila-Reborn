@@ -1,4 +1,5 @@
 using Content.Server._Aquila.Chat; // Aquila Change
+using Content.Server._Aquila.PrivateVisibility.Systems; // Aquila Change
 using Content.Server._Aquila.Psychosis; // Aquila Change
 using Content.Goobstation.Common.Barks;
 using Content.Goobstation.Common.CCVar;
@@ -14,6 +15,7 @@ public sealed partial class BarkSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private VacuumChatSystem _vacuumChat = default!; // Aquila Change
     [Dependency] private ImaginaryFriendSystem _imaginaryFriend = default!; // Aquila Change
+    [Dependency] private PrivateVisibilitySystem _privateVisibility = default!; // Aquila Change
 
     private bool _enabled;
 
@@ -43,7 +45,11 @@ public sealed partial class BarkSystem : EntitySystem
             return;
 
         var sourceEntity = GetNetEntity(ent);
-        var filter = Filter.Pvs(ent).RemoveWhere(session => session.AttachedEntity is { } listener && (!_vacuumChat.CanHear(ent, listener) || !_imaginaryFriend.CanHear(ent, listener))); // Aquila Change
+        var filter = Filter.Pvs(ent).RemoveWhere(session => // Aquila Change
+            session.AttachedEntity is { } listener // Aquila Change
+            && (!_vacuumChat.CanHear(ent, listener) // Aquila Change
+                || !_imaginaryFriend.CanHear(ent, listener) // Aquila Change
+                || !_privateVisibility.CanHear(ent, session))); // Aquila Change
         RaiseNetworkEvent(new PlayBarkEvent(sourceEntity, args.Message, args.IsWhisper), filter); // Aquila Change
     }
 }

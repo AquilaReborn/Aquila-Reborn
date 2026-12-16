@@ -20,5 +20,6 @@ namespace Content.Shared.Eye
         EldritchInfluenceSpent = 1 << 6, // Goobstation
         Admin = 1 << 7, // Reserved for admins in stealth mode and admin tools.
         ImaginaryFriend = 1 << 8, // Aquila Change
+        PrivateEntity = 1 << 9, // Aquila Change
     }
 }

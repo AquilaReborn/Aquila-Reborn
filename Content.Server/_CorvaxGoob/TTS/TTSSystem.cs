@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Content.Server._Aquila.PrivateVisibility.Systems; // Aquila Change
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.Chat.Systems;
 using Content.Server.Communications;
@@ -27,6 +28,7 @@ public sealed partial class TTSSystem : EntitySystem
     [Dependency] private readonly IRobustRandom _rng = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly LanguageSystem _lang = default!;
+    [Dependency] private readonly PrivateVisibilitySystem _privateVisibility = default!; // Aquila Change
 
     private readonly List<string> _sampleText =
         new()
@@ -124,6 +126,8 @@ public sealed partial class TTSSystem : EntitySystem
             if (!pvsSession.AttachedEntity.HasValue)
                 continue;
 
+            if (!_privateVisibility.CanHear(uid, pvsSession)) // Aquila Change
+                continue; // Aquila Change
             if (obfuscatedSoundData is not null)
                 if (HasComp<LanguageKnowledgeComponent>(pvsSession.AttachedEntity.Value))
                     if (!_lang.CanUnderstand(pvsSession.AttachedEntity.Value, language))
@@ -152,6 +156,8 @@ public sealed partial class TTSSystem : EntitySystem
         foreach (var session in receptions)
         {
             if (!session.AttachedEntity.HasValue) continue;
+            if (!_privateVisibility.CanHear(uid, session)) // Aquila Change
+                continue; // Aquila Change
             var xform = xformQuery.GetComponent(session.AttachedEntity.Value);
             var distance = (sourcePos - _xforms.GetWorldPosition(xform, xformQuery)).Length();
             if (distance > ChatSystem.WhisperClearRange)
