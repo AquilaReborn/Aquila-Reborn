@@ -10,7 +10,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Power.Pow3r
 {
-    public sealed class PowerState
+    public sealed partial class PowerState // Aquila Change
     {
         public static readonly JsonSerializerOptions SerializerOptions = new()
         {

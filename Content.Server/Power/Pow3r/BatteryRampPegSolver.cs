@@ -11,7 +11,7 @@ using static Content.Server.Power.Pow3r.PowerState;
 
 namespace Content.Server.Power.Pow3r
 {
-    public sealed class BatteryRampPegSolver : IPowerSolver
+    public sealed partial class BatteryRampPegSolver : IPowerSolver // Aquila Change
     {
         private UpdateNetworkJob _networkJob;
         private bool _disableParallel;
@@ -98,6 +98,7 @@ namespace Content.Server.Power.Pow3r
 
         private void UpdateNetwork(Network network, PowerState state, float frameTime)
         {
+            if (state.IsNetworkBlackedOut(network.Id)) return; // Aquila Change
             // TODO Look at SIMD.
             // a lot of this is performing very basic math on arrays of data objects like batteries
             // this really shouldn't be hard to do.
