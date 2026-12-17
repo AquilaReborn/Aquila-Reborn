@@ -64,9 +64,10 @@ knowledge-path-rust-s8-rust-charge-desc =
     Grants you Rust Charge, a targeted action that can only be cast on a rusted tile. It charges you forward, destroying any rusted objects you come into contact with, it will also deal high damage to others and rust around you during the charge.
 
 knowledge-path-rust-s9-name = Rustbringer's Oath
+# Aquila Change
 knowledge-path-rust-s9-desc =
     The ascension ritual of the Path of Rust.
-    Bring 3 rotting or silicon corpses to a transmutation rune to complete the ritual.
+    Bring 2 rotting or silicon corpses to a transmutation rune to complete the ritual.
     When completed, the ritual site will endlessly spread rust onto any surface, stopping for nothing.
     Additionally, you will become extremely resilient on rust, healing at much higher rate, regenerating lost limbs and becoming immune to many effects and dangers.
     You will be able to rust almost anything upon ascending.

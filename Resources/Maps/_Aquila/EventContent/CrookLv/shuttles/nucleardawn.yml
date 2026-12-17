@@ -413,12 +413,6 @@ entities:
     - type: Action
       originalIconColor: '#FFFFFFFF'
       container: 2
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
 - proto: ActionToggleJetpack
   entities:
   - uid: 4
@@ -430,12 +424,6 @@ entities:
     - type: Action
       originalIconColor: '#FFFFFFFF'
       container: 2
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
 - proto: AirAlarm
   entities:
   - uid: 5
@@ -2339,15 +2327,12 @@ entities:
       canCollide: False
     - type: InsideEntityStorage
       storage: 324
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 342
     components:
     - type: Transform
       parent: 340
-    - type: ClothingFactionExplosion
-      timerDuration: 5
-      TimerDelay: 23.314697
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -2356,9 +2341,6 @@ entities:
     components:
     - type: Transform
       parent: 348
-    - type: ClothingFactionExplosion
-      timerDuration: 5
-      TimerDelay: 24.603184
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -2367,9 +2349,6 @@ entities:
     components:
     - type: Transform
       parent: 356
-    - type: ClothingFactionExplosion
-      timerDuration: 5
-      TimerDelay: 20.304283
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -2378,9 +2357,6 @@ entities:
     components:
     - type: Transform
       parent: 364
-    - type: ClothingFactionExplosion
-      timerDuration: 5
-      TimerDelay: 14.924797
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -4241,12 +4217,6 @@ entities:
       toggleActionEntity: 3
     - type: Jetpack
       toggleActionEntity: 4
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
     - type: ActionsContainer
     - type: ContainerContainer
       containers:
@@ -4676,7 +4646,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: 1.5,8.5
       parent: 1
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 687
     components:
@@ -4684,24 +4654,12 @@ entities:
       parent: 686
     - type: Physics
       canCollide: False
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
   - uid: 689
     components:
     - type: Transform
       parent: 688
     - type: Physics
       canCollide: False
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
 - proto: PoweredlightRed
   entities:
   - uid: 690
@@ -5212,7 +5170,7 @@ entities:
     - type: Transform
       pos: -2.5,-14.5
       parent: 1
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 686
     components:

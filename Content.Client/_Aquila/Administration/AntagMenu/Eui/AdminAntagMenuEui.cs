@@ -4,6 +4,7 @@ using Content.Shared._Aquila.Administration.AntagMenu.Eui;
 using Content.Shared._Aquila.Administration.AntagMenu.Messages;
 using Content.Shared.Eui;
 using JetBrains.Annotations;
+using Robust.Client.UserInterface;
 
 namespace Content.Client._Aquila.Administration.AntagMenu.Eui;
 
@@ -13,22 +14,27 @@ namespace Content.Client._Aquila.Administration.AntagMenu.Eui;
 [UsedImplicitly]
 public sealed class AdminAntagMenuEui : BaseEui
 {
-    private readonly AdminAntagMenuWindow _window = new();
+    [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
+
+    private readonly AdminAntagMenuUIController _controller;
 
     /// <summary>
-    /// Создаёт окно и подписывает его события на отправку сообщений серверу.
+    /// Получает контроллер окна и подписывает его события на отправку сообщений серверу.
     /// </summary>
     public AdminAntagMenuEui()
     {
-        _window.OnClose += OnWindowClosed;
-        _window.OnRefresh += OnRefresh;
-        _window.OnAddObjective += OnAddObjective;
-        _window.OnRequestObjectives += OnRequestObjectives;
-        _window.OnRemoveObjective += OnRemoveObjective;
-        _window.OnSetObjectiveTarget += OnSetObjectiveTarget;
-        _window.OnRemoveAllObjectives += OnRemoveAllObjectives;
-        _window.OnGrantRole += OnGrantRole;
-        _window.OnRemoveRole += OnRemoveRole;
+        _controller = _uiManager.GetUIController<AdminAntagMenuUIController>();
+        _controller.OnClose += OnWindowClosed;
+        _controller.OnRefresh += OnRefresh;
+        _controller.OnAddObjective += OnAddObjective;
+        _controller.OnRequestObjectives += OnRequestObjectives;
+        _controller.OnRemoveObjective += OnRemoveObjective;
+        _controller.OnSetObjectiveTarget += OnSetObjectiveTarget;
+        _controller.OnAddCustomObjective += OnAddCustomObjective;
+        _controller.OnSetObjectiveCompleted += OnSetObjectiveCompleted;
+        _controller.OnRemoveAllObjectives += OnRemoveAllObjectives;
+        _controller.OnGrantRole += OnGrantRole;
+        _controller.OnRemoveRole += OnRemoveRole;
     }
 
     /// <inheritdoc/>
@@ -36,7 +42,7 @@ public sealed class AdminAntagMenuEui : BaseEui
     {
         base.Opened();
 
-        _window.OpenCentered();
+        _controller.Open();
         SendMessage(new AdminAntagMenuRefreshMessage());
     }
 
@@ -45,23 +51,25 @@ public sealed class AdminAntagMenuEui : BaseEui
     {
         base.Closed();
 
-        _window.OnClose -= OnWindowClosed;
-        _window.OnRefresh -= OnRefresh;
-        _window.OnAddObjective -= OnAddObjective;
-        _window.OnRequestObjectives -= OnRequestObjectives;
-        _window.OnRemoveObjective -= OnRemoveObjective;
-        _window.OnSetObjectiveTarget -= OnSetObjectiveTarget;
-        _window.OnRemoveAllObjectives -= OnRemoveAllObjectives;
-        _window.OnGrantRole -= OnGrantRole;
-        _window.OnRemoveRole -= OnRemoveRole;
-        _window.Close();
+        _controller.OnClose -= OnWindowClosed;
+        _controller.OnRefresh -= OnRefresh;
+        _controller.OnAddObjective -= OnAddObjective;
+        _controller.OnRequestObjectives -= OnRequestObjectives;
+        _controller.OnRemoveObjective -= OnRemoveObjective;
+        _controller.OnSetObjectiveTarget -= OnSetObjectiveTarget;
+        _controller.OnAddCustomObjective -= OnAddCustomObjective;
+        _controller.OnSetObjectiveCompleted -= OnSetObjectiveCompleted;
+        _controller.OnRemoveAllObjectives -= OnRemoveAllObjectives;
+        _controller.OnGrantRole -= OnGrantRole;
+        _controller.OnRemoveRole -= OnRemoveRole;
+        _controller.Close();
     }
 
     /// <inheritdoc/>
     public override void HandleState(EuiStateBase state)
     {
         if (state is AdminAntagMenuEuiState menuState)
-            _window.UpdateState(menuState);
+            _controller.UpdateState(menuState);
     }
 
     /// <inheritdoc/>
@@ -70,10 +78,10 @@ public sealed class AdminAntagMenuEui : BaseEui
         switch (msg)
         {
             case AdminAntagMenuErrorMessage error:
-                _window.ShowError(error.MessageKey);
+                _controller.ShowError(error.MessageKey);
                 break;
             case AdminAntagMenuObjectivesMessage objectives:
-                _window.UpdateObjectiveOptions(objectives.Mind, objectives.Prototypes);
+                _controller.UpdateObjectiveOptions(objectives.Mind, objectives.Prototypes);
                 break;
         }
     }
@@ -101,6 +109,16 @@ public sealed class AdminAntagMenuEui : BaseEui
     private void OnSetObjectiveTarget(NetEntity mind, NetEntity objective, int value)
     {
         SendMessage(new AdminAntagMenuSetObjectiveTargetMessage(mind, objective, value));
+    }
+
+    private void OnAddCustomObjective(NetEntity mind, string title, string description)
+    {
+        SendMessage(new AdminAntagMenuAddCustomObjectiveMessage(mind, title, description));
+    }
+
+    private void OnSetObjectiveCompleted(NetEntity mind, NetEntity objective, bool completed)
+    {
+        SendMessage(new AdminAntagMenuSetObjectiveCompletedMessage(mind, objective, completed));
     }
 
     private void OnRemoveAllObjectives(NetEntity mind)

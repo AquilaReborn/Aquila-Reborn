@@ -20,7 +20,7 @@ namespace Content.Server.Power.EntitySystems
     ///     Manages power networks, power state, and all power components.
     /// </summary>
     [UsedImplicitly]
-    public sealed class PowerNetSystem : SharedPowerNetSystem
+    public sealed partial class PowerNetSystem : SharedPowerNetSystem // Aquila Change
     {
         [Dependency] private readonly AppearanceSystem _appearance = default!;
         [Dependency] private readonly PowerNetConnectorSystem _powerNetConnector = default!;
@@ -326,6 +326,7 @@ namespace Content.Server.Power.EntitySystems
         private bool IsPoweredCalculate(ApcPowerReceiverComponent comp)
         {
             return !comp.PowerDisabled
+                   && !AquilaIsReceiverNetworkBlackedOut(comp) // Aquila Change
                    && (!comp.NeedsPower
                        || MathHelper.CloseToPercent(comp.NetworkLoad.ReceivingPower,
                            comp.Load));
@@ -341,7 +342,7 @@ namespace Content.Server.Power.EntitySystems
             var enumerator = AllEntityQuery<ApcPowerReceiverComponent>();
             while (enumerator.MoveNext(out var uid, out var apcReceiver))
             {
-                var powered = IsPoweredCalculate(apcReceiver);
+                var powered = IsPoweredCalculate(apcReceiver) && !AquilaIsReceiverBlackedOut(uid, apcReceiver); // Aquila Change
 
                 MetaDataComponent? metadata = null;
 
@@ -356,7 +357,7 @@ namespace Content.Server.Power.EntitySystems
                     apcReceiver.Load = apcBattery.IdleLoad;
 
                     // Try to draw power from the battery if there isn't sufficient external power
-                    var requireBattery = !powered && !apcReceiver.PowerDisabled;
+                    var requireBattery = !powered && !apcReceiver.PowerDisabled && !AquilaIsReceiverBlackedOut(uid, apcReceiver); // Aquila Change
 
                     if (requireBattery)
                     {

@@ -42,4 +42,14 @@ public sealed class AdminAntagMenuObjectiveData
     /// Текущее значение для числовой цели, если она есть.
     /// </summary>
     public int? Current;
+
+    /// <summary>
+    /// Является ли цель кастомной целью администратора.
+    /// </summary>
+    public bool IsCustom;
+
+    /// <summary>
+    /// Отмечена ли цель выполненной.
+    /// </summary>
+    public bool Completed;
 }

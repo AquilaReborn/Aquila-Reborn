@@ -1846,42 +1846,36 @@ entities:
       parent: 1
     - type: Label
       currentLabel: Шаттл "Спаситель"
-- proto: BaseMachine
+- proto: AquilaMapBaseMachine
   entities:
   - uid: 270
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -5.5,-4.5
       parent: 1
   - uid: 271
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -5.5,-3.5
       parent: 1
   - uid: 272
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -5.5,-2.5
       parent: 1
   - uid: 273
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 6.5,-4.5
       parent: 1
   - uid: 274
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 6.5,-3.5
       parent: 1
   - uid: 275
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 6.5,-2.5
       parent: 1
 - proto: JetpackBlackFilled
@@ -1941,12 +1935,6 @@ entities:
       parent: 522
     - type: Physics
       canCollide: False
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
 - proto: LockableButtonCommand
   entities:
   - uid: 311
@@ -1975,7 +1963,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 2.6277301,13.513526
       parent: 1
-- proto: PosterBase
+- proto: PosterBroken
   entities:
   - uid: 287
     components:

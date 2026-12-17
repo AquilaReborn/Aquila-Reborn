@@ -141,21 +141,6 @@
       path: /Audio/_Aquila/EventContent/CrookLv/Backrooms/glitchambient.ogg
 
 - type: entity
-  parent: Smiler
-  id: SmilerVisibility
-  name: Smiler
-  suffix: Backrooms, Visibility5
-  description: Smiling means kind.
-  components:
-  - type: Visibility
-    layer: 5
-  - type: NpcFactionMember
-    factions:
-    - SimpleNeutral
-  - type: Eye
-    visMask: 5
-
-- type: entity
   parent: SimpleSpaceMobBase
   id: MobDeathmoth
   name: deathmoth

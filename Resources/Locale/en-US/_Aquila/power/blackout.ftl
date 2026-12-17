@@ -1,0 +1,12 @@
+station-blackout-duration-seconds = { $seconds } sec.
+station-blackout-announcement-start = Attention! An overload has been detected in the station power grid. Emergency power shutdown in { $delay } for { $time }.
+station-blackout-announcement-continue = Attention! The power grid overload persists. The blackout continues and power stays offline for another { $time }.
+cmd-setblackout-desc = Starts a station blackout for the specified time or ends it early.
+cmd-setblackout-help = setblackout <seconds> or setblackout stop. Repeating the command sets a new blackout duration.
+cmd-setblackout-arg-time = [seconds or stop]
+cmd-setblackout-invalid-time = Invalid time: { $time }. Use a non-negative number of seconds or stop.
+cmd-setblackout-no-stations = There are no stations to black out.
+cmd-setblackout-started = Blackout started.
+cmd-setblackout-continued = Blackout continued.
+cmd-setblackout-stopped = Blackout ended early.
+cmd-setblackout-not-active = No blackout is active.

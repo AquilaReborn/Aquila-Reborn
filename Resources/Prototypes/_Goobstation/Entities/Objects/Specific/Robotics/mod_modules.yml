@@ -2135,6 +2135,7 @@
     state: joint_torsion
   - type: ModModule
     complexity: 1
+    allowMultiple: true # Aquila Change
     requiredParts:
     - shoes
   - type: ModJointTorsionModule

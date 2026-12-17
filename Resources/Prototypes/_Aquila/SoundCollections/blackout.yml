@@ -1,0 +1,4 @@
+- type: soundCollection
+  id: StationBlackoutSiren
+  files:
+  - /Audio/_CorvaxGoob/Machines/alarm_buzzer.ogg

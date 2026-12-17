@@ -62,9 +62,10 @@ knowledge-path-lock-s8-desc =
     You are invincible but unable to harm anything. Cancelled by being hit with an anti-magic item.
 
 knowledge-path-lock-s9-name = Rite of Ascension
+# Aquila Change
 knowledge-path-lock-s9-desc =
     The ascension ritual of the Path of Lock.
-    Bring 3 corpses without organs in their torso to a transmutation rune to complete the ritual.
+    Bring 2 corpses without organs in their torso to a transmutation rune to complete the ritual.
     When completed, you gain the Ascended Shapechange ability and can take on the forms of ascended eldritch creatures of the Labyrinth.
     You also tear reality open at the site of the ritual, creating a rift to the Labyrinth's heart.
     Eldritch creatures will endlessly pour from this rift who are bound to obey your instructions.

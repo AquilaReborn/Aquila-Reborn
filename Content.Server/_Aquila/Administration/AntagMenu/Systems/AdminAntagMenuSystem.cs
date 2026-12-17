@@ -1,4 +1,5 @@
 using Content.Server.Antag;
+using Content.Shared._Aquila.Administration.AntagMenu.Components;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Objectives.Systems;
@@ -67,6 +68,9 @@ public sealed class AdminAntagMenuSystem : EntitySystem
         foreach (var prototype in _prototypes.EnumeratePrototypes<EntityPrototype>())
         {
             if (!prototype.TryComp<ObjectiveComponent>(out _, EntityManager.ComponentFactory))
+                continue;
+
+            if (prototype.HasComp<CustomObjectiveComponent>(EntityManager.ComponentFactory))
                 continue;
 
             var objective = Spawn(prototype.ID, MapCoordinates.Nullspace);

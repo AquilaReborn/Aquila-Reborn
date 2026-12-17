@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server._Aquila.PrivateVisibility.Systems; // Aquila Change
 using Content.Shared.FixedPoint;
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.Administration.Managers;
@@ -15,6 +16,7 @@ using Content.Shared.Chat;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
+using Robust.Server.Player; // Aquila Change
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
@@ -27,6 +29,8 @@ public sealed class XenomorphSystem : SharedXenomorphSystem
     [Dependency] private readonly IAdminManager _adminManager = default!;
     [Dependency] private readonly IChatManager _chatManager = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IPlayerManager _playerManager = default!; // Aquila Change
+    [Dependency] private readonly PrivateVisibilitySystem _privateVisibility = default!; // Aquila Change
 
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly LanguageSystem _language = default!;
@@ -138,7 +142,10 @@ private void ProcessBloodLoss(EntityUid uid, BloodstreamComponent bloodstream)
 
     private void SendMessage(EntityUid source, string message, bool hideChat, LanguagePrototype language)
     {
-        var clients = GetClients(language.ID);
+        var clients = GetClients(language.ID) // Aquila Change
+            .Where(channel => _playerManager.TryGetSessionByChannel(channel, out var session) // Aquila Change
+                && _privateVisibility.CanHear(source, session)) // Aquila Change
+            .ToList(); // Aquila Change
         var playerName = Name(source);
         var wrappedMessage = Loc.GetString(
             "chat-manager-send-xeno-hivemind-chat-wrap-message",
@@ -153,7 +160,7 @@ private void ProcessBloodLoss(EntityUid uid, BloodstreamComponent bloodstream)
             source,
             hideChat,
             true,
-            clients.ToList(),
+            clients, // Aquila Change
             language.SpeechOverride.Color);
     }
 

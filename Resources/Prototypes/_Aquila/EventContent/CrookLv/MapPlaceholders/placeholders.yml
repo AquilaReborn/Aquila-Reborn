@@ -1,0 +1,17 @@
+- type: entity
+  parent: BaseItem
+  id: AquilaMapBaseItem
+  name: item
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: AquilaMapBaseStructure
+  name: structure
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseMachine
+  id: AquilaMapBaseMachine
+  name: machine
+  categories: [ HideSpawnMenu ]

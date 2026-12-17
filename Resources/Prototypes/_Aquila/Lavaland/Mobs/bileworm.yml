@@ -1,0 +1,95 @@
+- type: entity
+  parent: LavalandMobBase
+  id: MobBileworm
+  name: bileworm
+  description: A dangerous detritivore that attacks with the highly acidic bile it produces from consuming detritus.
+  components:
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        density: 300
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: NpcFactionMember
+    factions:
+    - Lavafauna
+  - type: HTN
+    rootTask:
+      task: BilewormCompound
+    blackboard:
+      VisionRadius: !type:Single
+        10
+      AggroVisionRadius: !type:Single
+        11
+      RangedRange: !type:Single
+        10
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Aquila/Lavaland/Mobs/bileworm.rsi
+    layers:
+    - map: ["enum.BilewormVisualLayers.Base"]
+      state: vileworm
+    - map: ["enum.BilewormVisualLayers.BaseUnshaded"]
+      state: bileworm_e
+      shader: unshaded
+    - map: ["enum.BilewormVisualLayers.Jump"]
+      state: vileworm_jump
+      sprite: _Aquila/Lavaland/Mobs/bileworm_jump.rsi
+      offset: 0, 1
+      visible: false
+    - map: ["enum.BilewormVisualLayers.JumpUnshaded"]
+      state: bileworm_e_jump
+      sprite: _Aquila/Lavaland/Mobs/bileworm_jump.rsi
+      shader: unshaded
+      offset: 0, 1
+      visible: false
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      120: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 0
+    baseSprintSpeed: 0
+  - type: Tag
+    tags:
+    - CannotSuicide
+  - type: Fauna
+  - type: WeatherImmune
+  - type: GroundBurrow
+    burrowDuration: 1.4
+    undergroundDuration: 0.4
+    emergeDuration: 1.4
+    burrowSound:
+      path: /Audio/Effects/break_stone.ogg
+  - type: Bileworm
+    projectile: BilewormProjectile
+    shots: 5
+    shotDelay: 0.15
+    barrageCooldown: 3
+    projectileSpeed: 5
+    projectileMaxRange: 10
+    spitSound:
+      path: /Audio/_Aquila/Lavaland/bileworm_spit.ogg
+    fleeDistance: 3
+    fleeChance: 0.4
+    fleeAttemptCooldown: 6
+    resurfaceMinDistance: 4
+    resurfaceMaxDistance: 6
+  - type: Butcherable
+    spawned:
+    - id: FoodMeat
+      amount: 3
+    - id: MaterialBones1
+      amount: 3
+    - id: GoldOre1Unprocessed
+      amount: 5
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Hierophant

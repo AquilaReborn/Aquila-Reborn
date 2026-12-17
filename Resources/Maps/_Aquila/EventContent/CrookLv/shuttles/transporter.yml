@@ -2338,7 +2338,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 2.5,2.5
       parent: 1
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 194
     components:
@@ -2388,10 +2388,4 @@ entities:
     - type: Transform
       pos: 2.5099378,2.6547363
       parent: 1
-    - type: EntityLayer
-      collideLayers:
-      - AllWithOverworld
-      collideMasks:
-      - AllWithOverworld
-      effectComponents: []
 ...

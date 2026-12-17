@@ -399,7 +399,7 @@ entities:
     - type: Transform
       pos: -3.9614277,4.7377863
       parent: 1
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 20
     components:
@@ -876,7 +876,7 @@ entities:
     - type: Transform
       pos: -5.5,1.5
       parent: 1
-- proto: BaseItem
+- proto: AquilaMapBaseItem
   entities:
   - uid: 105
     components:
@@ -972,18 +972,16 @@ entities:
     - type: Transform
       pos: 1.5,-3.5
       parent: 1
-- proto: BaseMachine
+- proto: AquilaMapBaseMachine
   entities:
   - uid: 120
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 3.5,1.5
       parent: 1
   - uid: 121
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 3.5,2.5
       parent: 1
 - proto: KitchenMicrowave

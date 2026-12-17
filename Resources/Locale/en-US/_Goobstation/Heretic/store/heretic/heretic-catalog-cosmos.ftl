@@ -65,9 +65,10 @@ knowledge-path-cosmos-s8-desc =
     Nearby beings will also receive a star mark.
 
 knowledge-path-cosmos-s9-name = Creators's Gift
+# Aquila Change
 knowledge-path-cosmos-s9-desc =
     The ascension ritual of the Path of Cosmos.
-    Bring 3 corpses with a star mark to a transmutation rune to complete the ritual.
+    Bring 2 corpses with a star mark to a transmutation rune to complete the ritual.
     When completed, you become the owner of a Star Gazer.
     The Star Gazer is a strong ally who can even break down reinforced walls.
     The Star Gazer has an aura that will heal you.

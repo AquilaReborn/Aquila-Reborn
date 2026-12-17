@@ -1,0 +1,12 @@
+station-blackout-duration-seconds = { $seconds } секунд
+station-blackout-announcement-start = Внимание! Зафиксирована перегрузка энергосети станции. Через { $delay } произойдёт аварийное отключение питания на { $time }.
+station-blackout-announcement-continue = Внимание! Перегрузка энергосети не устранена, блэкаут продолжается. Питание будет отсутствовать ещё { $time }.
+cmd-setblackout-desc = Запускает блэкаут станции на заданное время или завершает его досрочно.
+cmd-setblackout-help = setblackout <секунды> или setblackout stop. Повторный вызов задаёт новый срок блэкаута.
+cmd-setblackout-arg-time = [секунды или stop]
+cmd-setblackout-invalid-time = Неверное время: { $time }. Укажите неотрицательное число секунд или stop.
+cmd-setblackout-no-stations = Нет станций для блэкаута.
+cmd-setblackout-started = Блэкаут запущен.
+cmd-setblackout-continued = Блэкаут продолжен.
+cmd-setblackout-stopped = Блэкаут завершён досрочно.
+cmd-setblackout-not-active = Блэкаут сейчас не активен.

@@ -1,0 +1,28 @@
+- type: entity
+  parent: [BaseLatheLube]
+  id: LatheDecorativesFlatpacker
+  name: Decorations Packer-2000
+  description: A machine for creating hyper-realistic packed decorations.
+  components:
+  - type: Transform
+    noRot: false
+  - type: Sprite
+    sprite: _CorvaxGoob/Structures/Machines/flatpacker_old.rsi
+    snapCardinals: true
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: inserting
+      map: ["enum.MaterialStorageVisualLayers.Inserting"]
+    - state: packing
+      map: ["enum.LatheVisualLayers.IsRunning"]
+  - type: Machine
+    board: LatheDecorativesFlatpackerCircuitboard
+  - type: Lathe
+    producingSound: /Audio/Items/rped.ogg
+    idleState: base
+    runningState: packing
+    staticPacks:
+    - Decoratives
+  - type: OreSiloClient

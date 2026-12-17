@@ -1,0 +1,9 @@
+- type: securityIcon
+  id: CombatIndicatorIcon
+  priority: 10
+  icon:
+    sprite: /Textures/_Aquila/CombatIndicator/combat_indicator_status.rsi
+    state: exclamation_mark
+  locationPreference: Right
+  visibleToOwner: true
+  isShaded: true

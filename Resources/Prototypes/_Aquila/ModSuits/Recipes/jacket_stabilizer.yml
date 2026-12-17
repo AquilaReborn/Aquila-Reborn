@@ -1,0 +1,6 @@
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleJacketStabilizer
+  result: ModsuitModuleJacketStabilizer
+  materials:
+    Steel: 200

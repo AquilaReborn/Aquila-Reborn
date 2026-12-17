@@ -68,8 +68,9 @@ knowledge-path-flesh-s8-desc =
     Stalkers can jaunt, release EMPs, shapeshift into different creatures, and are strong in combat.
 
 knowledge-path-flesh-s9-name = Priest’s Final Hymn
+# Aquila Change
 knowledge-path-flesh-s9-desc =
-    The ascension ritual of the Path of Flesh. Bring 4 corpses to a transmutation rune to complete the ritual.
+    The ascension ritual of the Path of Flesh. Bring 2 corpses to a transmutation rune to complete the ritual.
     When completed, you will become even stronger from consuming flesh.
     Additionally, upon taking damage, your body will split into flesh mimic. They will be given a Bloody Blade.
     You can only sustain 10 flesh mimics at once, taking even more damage will instead heal existing mimics.
