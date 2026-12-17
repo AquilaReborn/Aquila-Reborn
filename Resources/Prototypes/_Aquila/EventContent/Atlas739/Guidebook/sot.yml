@@ -27,39 +27,38 @@
   - SotShipyard
   - SotRespawn
   - SotCurse
-  - SotModsuits
 
 - type: guideEntry
   id: SotFactions
   name: guide-entry-sot-factions
-  text: "/ServerInfo/_Aquila/Guidebook/SoT/Factions.xml"
+  text: "/Prototypes/_Aquila/EventContent/Atlas739/Guidebook/Factions.xml"
 
 - type: guideEntry
   id: SotBattles
   name: guide-entry-sot-battles
-  text: "/ServerInfo/_Aquila/Guidebook/SoT/Battles.xml"
+  text: "/Prototypes/_Aquila/EventContent/Atlas739/Guidebook/Battles.xml"
 
 - type: guideEntry
   id: SotBase
   name: guide-entry-sot-base
-  text: "/ServerInfo/_Aquila/Guidebook/SoT/Base.xml"
+  text: "/Prototypes/_Aquila/EventContent/Atlas739/Guidebook/Base.xml"
 
 - type: guideEntry
   id: SotShop
   name: guide-entry-sot-shop
-  text: "/ServerInfo/_Aquila/Guidebook/SoT/Shop.xml"
+  text: "/Prototypes/_Aquila/EventContent/Atlas739/Guidebook/Shop.xml"
 
 - type: guideEntry
   id: SotShipyard
   name: guide-entry-sot-shipyard
-  text: "/ServerInfo/_Aquila/Guidebook/SoT/Shipyard.xml"
+  text: "/Prototypes/_Aquila/EventContent/Atlas739/Guidebook/Shipyard.xml"
 
 - type: guideEntry
   id: SotRespawn
   name: guide-entry-sot-respawn
-  text: "/ServerInfo/_Aquila/Guidebook/SoT/Respawn.xml"
+  text: "/Prototypes/_Aquila/EventContent/Atlas739/Guidebook/Respawn.xml"
 
 - type: guideEntry
   id: SotCurse
   name: guide-entry-sot-curse
-  text: "/ServerInfo/_Aquila/Guidebook/SoT/Curse.xml"
+  text: "/Prototypes/_Aquila/EventContent/Atlas739/Guidebook/Curse.xml"
