@@ -1,0 +1,65 @@
+# Работа выполнена Claude (Anthropic).
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# ==========================================================
+# Гайдбук режима SoT.
+#
+# Тексты статей:  Resources/ServerInfo/_Aquila/Guidebook/SoT/*.xml
+# Названия:       Resources/Locale/ru-RU/_Aquila/EventContent/Atlas739/sot-guidebook.ftl (ключи guide-entry-sot-*)
+#
+# Как добавить статью:
+#   1) Создайте XML в папке SoT (скопируйте любую статью как шаблон).
+#   2) Добавьте ниже guideEntry с новым id и допишите этот id в children корневой статьи SotGuide.
+#   3) Добавьте название в sot-guidebook.ftl (ключ из поля name).
+# Статья без родителя станет отдельным разделом верхнего уровня, а у SotGuide статьи-дети раскрываются внутри него.
+# ==========================================================
+
+- type: guideEntry
+  id: SotGuide
+  name: guide-entry-sot
+  priority: 1
+  text: "/ServerInfo/_Aquila/Guidebook/SoT/SoT.xml"
+  children:
+  - SotFactions
+  - SotBattles
+  - SotBase
+  - SotShop
+  - SotShipyard
+  - SotRespawn
+  - SotCurse
+  - SotModsuits
+
+- type: guideEntry
+  id: SotFactions
+  name: guide-entry-sot-factions
+  text: "/ServerInfo/_Aquila/Guidebook/SoT/Factions.xml"
+
+- type: guideEntry
+  id: SotBattles
+  name: guide-entry-sot-battles
+  text: "/ServerInfo/_Aquila/Guidebook/SoT/Battles.xml"
+
+- type: guideEntry
+  id: SotBase
+  name: guide-entry-sot-base
+  text: "/ServerInfo/_Aquila/Guidebook/SoT/Base.xml"
+
+- type: guideEntry
+  id: SotShop
+  name: guide-entry-sot-shop
+  text: "/ServerInfo/_Aquila/Guidebook/SoT/Shop.xml"
+
+- type: guideEntry
+  id: SotShipyard
+  name: guide-entry-sot-shipyard
+  text: "/ServerInfo/_Aquila/Guidebook/SoT/Shipyard.xml"
+
+- type: guideEntry
+  id: SotRespawn
+  name: guide-entry-sot-respawn
+  text: "/ServerInfo/_Aquila/Guidebook/SoT/Respawn.xml"
+
+- type: guideEntry
+  id: SotCurse
+  name: guide-entry-sot-curse
+  text: "/ServerInfo/_Aquila/Guidebook/SoT/Curse.xml"

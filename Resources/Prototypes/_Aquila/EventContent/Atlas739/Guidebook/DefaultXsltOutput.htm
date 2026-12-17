@@ -1,0 +1,210 @@
+﻿<HTML xmlns:dt="http://www.w3.org/2001/XMLSchema-instance" xmlns:d2="urn:schemas-microsoft-com:datatypes">
+  <HEAD>
+    <META http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <STYLE>
+          
+    body {font-family:Courier New;font-size:10pt;margin-right:1.5em;background:#FFFFFF}
+    .c{ }
+    .m{color:#505050}                   /* markup */
+    .b{color:red;font-weight:bold;text-decoration:none}  /* non breaking space */
+    .e{margin-left:1em;text-indent:-1em;margin-right:1em}  /* expandable */
+    .k{margin-left:1em;text-indent:-1em;margin-right:1em}  /* outer comment (non-expandable)? */
+    .at{color:#800000}          /* attribute name */
+    .av {color:#000000;}       /* attribute value */
+    .t {color:#004080}                 /* element name */
+    .tx{color:#000000}   /* text content */
+    .pi{color:#800080}                      /* pi name and content */
+    .ci{color:#008000}                 /* comment value */    
+    .side{background-color:#FFFACD}   /* intro div */    
+    .outputtip { display:block }
+    a { color:#004080 }
+    a:visited { color:#800080 }
+    a:hover { color:#800080 }
+    pre {margin:0px;display:inline}
+        </STYLE>
+  </HEAD>
+  <BODY class="st">
+    <div style="padding:5px;" class="side tx">
+          
+            Your XML document contains no xml-stylesheet processing instruction. To provide
+            an <a href="https://www.tutorialspoint.com/xslt/index.htm" target="_new">XSLT transform</a>, add the following to the top of your file and edit the href
+            attribute accordingly:
+
+            <pre><span class="m">&lt;?</span><span class="pi">xml-stylesheet</span> <span class="at">type</span><span class="m">="</span><span class="av">text/xsl</span><span class="m">" </span><span class="at">href</span><span class="m">="</span><span class="av">stylesheet.xsl</span><span class="m">" ?&gt;</span></pre>
+      <p>
+            You can also enter the XSLT file name using the above "XSLT Location:" text box, but this will not
+            persist with your XML document.
+          </p>
+      <div class="outputtip">
+            You can specify a default output file name using the following in your XML documents:
+            <pre><span class="m">&lt;?</span><span class="pi">xsl-output</span> <span class="at">default</span><span class="m">="</span><span class="av">xslt_output</span><span class="m">" ?&gt;</span></pre>
+      </div>
+    </div>
+    <div class="k"><span><span class="m">&lt;!--</span></span><span id="clean" class="ci"><pre>
+SPDX-License-Identifier: AGPL-3.0-or-later
+</pre></span><span class="b">&nbsp;</span><span class="m">--&gt;</span></div>
+    <div class="e">
+      <div class="c" STYLE="margin-left:1em;text-indent:-2em"><A href="#" onclick="return false" onfocus="h()" class="b"></A><span class="m">&lt;</span><span class="t">Document</span><span class="m">&gt;</span></div>
+      <div>
+  # База фракции
+
+  <div class="e">
+          <div class="c" STYLE="margin-left:1em;text-indent:-2em"><A href="#" onclick="return false" onfocus="h()" class="b"></A><span class="m">&lt;</span><span class="t">Box</span><span class="m">&gt;</span></div>
+          <div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotShopConsoleAthena</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotRespawnPadAthena</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotShopConsoleReapers</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotRespawnPadReapers</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div><span class="b">&nbsp;</span><span class="m">&lt;/</span><span class="t">Box</span><span class="m">&gt;</span></div>
+          </div>
+        </div>
+
+  База — место, где фракция готовится к бою. Афина живёт в пещере с водой и деревянными мостками, Жнецы — в лавовой пещере с тёмным камнем. Устройство баз одинаковое.
+
+  <div class="k"><span><span class="m">&lt;!--</span></span><span id="clean" class="ci"><pre> Здесь описаны объекты, которые есть в игре. Описание конкретных помещений добавляйте после появления готовых карт баз. </pre></span><span class="b">&nbsp;</span><span class="m">--&gt;</span></div>
+
+  ## Что обычно есть на базе
+
+  - [bold]Стыковочный док[/bold] — сюда приходят корабли. Каждому доку соответствует знак.
+  - [bold]Каюты и снаряжение[/bold] — койки, шкафчики, скафандры.
+  - [bold]Магазин[/bold] — консоль закупок и телепад. См. [textlink="Магазин закупок" link="SotShop"].
+  - [bold]Верфь[/bold] — консоль покупки кораблей и отдельный шлюз для них. См. [textlink="Верфь" link="SotShipyard"].
+  - [bold]Платформы воскрешения[/bold] — тут вы возвращаетесь в строй. См. [textlink="Воскрешение" link="SotRespawn"].
+  - [bold]Каюта лидера[/bold] — закрыта серебряной дверью.
+
+  ## Двери
+
+  Двери фракций открываются только своим, и их невозможно сломать.
+
+  <div class="e">
+          <div class="c" STYLE="margin-left:1em;text-indent:-2em"><A href="#" onclick="return false" onfocus="h()" class="b"></A><span class="m">&lt;</span><span class="t">Box</span><span class="m">&gt;</span></div>
+          <div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDoorAthena</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDoorReapers</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDoorLeaderAthena</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDoorLeaderReapers</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div><span class="b">&nbsp;</span><span class="m">&lt;/</span><span class="t">Box</span><span class="m">&gt;</span></div>
+          </div>
+        </div>
+
+  - [bold]Деревянная дверь Афины[/bold] и [bold]металлическая дверь Жнецов[/bold] пускают любого члена своей фракции.
+  - [bold]Серебряные двери[/bold] открываются только лидером своей фракции.
+
+  ## Стыковочные шлюзы
+
+  Через стыковочные шлюзы корабли соединяются с базой и друг с другом. Фракционные шлюзы пропускают только своих.
+
+  <div class="e">
+          <div class="c" STYLE="margin-left:1em;text-indent:-2em"><A href="#" onclick="return false" onfocus="h()" class="b"></A><span class="m">&lt;</span><span class="t">Box</span><span class="m">&gt;</span></div>
+          <div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotAirlockShuttleAthena</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotAirlockShuttleReapers</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div><span class="b">&nbsp;</span><span class="m">&lt;/</span><span class="t">Box</span><span class="m">&gt;</span></div>
+          </div>
+        </div>
+
+  ## Знаки доков
+
+  Рядом с каждым доком висит знак: док A, док B, док C или док верфи. Знак показывает, стоит ли у дока корабль.
+
+  - FREE — док свободен.
+  - OCC — к доку пристыкован корабль.
+
+  При осмотре знак пишет то же в описании.
+  <div class="e">
+          <div class="c" STYLE="margin-left:1em;text-indent:-2em"><A href="#" onclick="return false" onfocus="h()" class="b"></A><span class="m">&lt;</span><span class="t">Box</span><span class="m">&gt;</span></div>
+          <div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDockSignAthenaA</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDockSignAthenaB</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDockSignAthenaC</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDockSignAthenaShipyard</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div><span class="b">&nbsp;</span><span class="m">&lt;/</span><span class="t">Box</span><span class="m">&gt;</span></div>
+          </div>
+        </div>
+        <div class="e">
+          <div class="c" STYLE="margin-left:1em;text-indent:-2em"><A href="#" onclick="return false" onfocus="h()" class="b"></A><span class="m">&lt;</span><span class="t">Box</span><span class="m">&gt;</span></div>
+          <div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDockSignReapersA</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDockSignReapersB</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDockSignReapersC</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div class="e">
+              <div STYLE="margin-left:1em;text-indent:-2em"><span class="b">&nbsp;</span><span class="m">&lt;</span><span class="t">GuideEntityEmbed</span> 
+    <span class="at">Entity</span><span class="m">="</span><span class="av">SotDockSignReapersShipyard</span><span class="m">"</span>
+  <span class="m">/&gt;</span></div>
+            </div>
+            <div><span class="b">&nbsp;</span><span class="m">&lt;/</span><span class="t">Box</span><span class="m">&gt;</span></div>
+          </div>
+        </div>
+        <div><span class="b">&nbsp;</span><span class="m">&lt;/</span><span class="t">Document</span><span class="m">&gt;</span></div>
+      </div>
+    </div>
+  </BODY>
+</HTML>

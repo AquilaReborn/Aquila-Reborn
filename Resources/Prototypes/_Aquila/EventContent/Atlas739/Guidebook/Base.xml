@@ -1,0 +1,45 @@
+﻿<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<Document>
+  # База фракции
+
+  <Box><GuideEntityEmbed Entity="SotShopConsoleAthena" /><GuideEntityEmbed Entity="SotRespawnPadAthena" /><GuideEntityEmbed Entity="SotShopConsoleReapers" /><GuideEntityEmbed Entity="SotRespawnPadReapers" /></Box>
+
+  База — место, где фракция готовится к бою. Афина живёт в пещере с водой и деревянными мостками, Жнецы — в лавовой пещере с тёмным камнем. Устройство баз одинаковое.
+
+  <!-- Здесь описаны объекты, которые есть в игре. Описание конкретных помещений добавляйте после появления готовых карт баз. -->
+
+  ## Что обычно есть на базе
+
+  - [bold]Стыковочный док[/bold] — сюда приходят корабли. Каждому доку соответствует знак.
+  - [bold]Каюты и снаряжение[/bold] — койки, шкафчики, скафандры.
+  - [bold]Магазин[/bold] — консоль закупок и телепад. См. [textlink="Магазин закупок" link="SotShop"].
+  - [bold]Верфь[/bold] — консоль покупки кораблей и отдельный шлюз для них. См. [textlink="Верфь" link="SotShipyard"].
+  - [bold]Платформы воскрешения[/bold] — тут вы возвращаетесь в строй. См. [textlink="Воскрешение" link="SotRespawn"].
+  - [bold]Каюта лидера[/bold] — закрыта серебряной дверью.
+
+  ## Двери
+
+  Двери фракций открываются только своим, и их невозможно сломать.
+
+  <Box><GuideEntityEmbed Entity="SotDoorAthena" /><GuideEntityEmbed Entity="SotDoorReapers" /><GuideEntityEmbed Entity="SotDoorLeaderAthena" /><GuideEntityEmbed Entity="SotDoorLeaderReapers" /></Box>
+
+  - [bold]Деревянная дверь Афины[/bold] и [bold]металлическая дверь Жнецов[/bold] пускают любого члена своей фракции.
+  - [bold]Серебряные двери[/bold] открываются только лидером своей фракции.
+
+  ## Стыковочные шлюзы
+
+  Через стыковочные шлюзы корабли соединяются с базой и друг с другом. Фракционные шлюзы пропускают только своих.
+
+  <Box><GuideEntityEmbed Entity="SotAirlockShuttleAthena" /><GuideEntityEmbed Entity="SotAirlockShuttleReapers" /></Box>
+
+  ## Знаки доков
+
+  Рядом с каждым доком висит знак: док A, док B, док C или док верфи. Знак показывает, стоит ли у дока корабль.
+
+  - FREE — док свободен.
+  - OCC — к доку пристыкован корабль.
+
+  При осмотре знак пишет то же в описании.
+  <Box><GuideEntityEmbed Entity="SotDockSignAthenaA" /><GuideEntityEmbed Entity="SotDockSignAthenaB" /><GuideEntityEmbed Entity="SotDockSignAthenaC" /><GuideEntityEmbed Entity="SotDockSignAthenaShipyard" /></Box><Box><GuideEntityEmbed Entity="SotDockSignReapersA" /><GuideEntityEmbed Entity="SotDockSignReapersB" /><GuideEntityEmbed Entity="SotDockSignReapersC" /><GuideEntityEmbed Entity="SotDockSignReapersShipyard" /></Box></Document>
