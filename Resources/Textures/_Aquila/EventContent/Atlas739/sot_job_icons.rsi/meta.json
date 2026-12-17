@@ -1,0 +1,23 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "SoT pack (AthenaWarrior, AthenaLead, ReaperWarrior, ReaperLead) drawn by Atlas739 (Discord)",
+    "size": {
+        "x": 8,
+        "y": 8
+    },
+    "states": [
+        {
+            "name": "AthenaWarrior"
+        },
+        {
+            "name": "AthenaLead"
+        },
+        {
+            "name": "ReaperWarrior"
+        },
+        {
+            "name": "ReaperLead"
+        }
+    ]
+}

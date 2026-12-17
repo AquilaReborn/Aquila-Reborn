@@ -6,7 +6,7 @@
   parent: JobIcon
   id: JobIconAthenaLead
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Aquila/EventContent/Atlas739/sot_job_icons.rsi
     state: AthenaLead
   jobName: job-name-SotSupremePirate
 
@@ -14,7 +14,7 @@
   parent: JobIcon
   id: JobIconAthenaWarrior
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Aquila/EventContent/Atlas739/sot_job_icons.rsi
     state: AthenaWarrior
   jobName: job-name-SotTreasureWarrior
 
@@ -22,7 +22,7 @@
   parent: JobIcon
   id: JobIconReaperLead
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Aquila/EventContent/Atlas739/sot_job_icons.rsi
     state: ReaperLead
   jobName: job-name-SotBurningHeartCaptain
 
@@ -30,6 +30,6 @@
   parent: JobIcon
   id: JobIconReaperWarrior
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Aquila/EventContent/Atlas739/sot_job_icons.rsi
     state: ReaperWarrior
   jobName: job-name-SotFlameWarrior
