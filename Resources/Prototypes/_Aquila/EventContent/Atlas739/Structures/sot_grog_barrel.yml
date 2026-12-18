@@ -1,0 +1,23 @@
+- type: entity
+  id: GrogBarrel
+  parent: StorageTank
+  suffix: SoT, Empty
+  components:
+    - type: Sprite
+      sprite: _Aquila/EventContent/Atlas739/sot_grog_barrel.rsi
+      state: wood
+    - type: Transform
+      anchored: true
+
+- type: entity
+  parent: GrogBarrel
+  id: GrogBarrelFull
+  suffix: SoT, Full
+  components:
+    - type: SolutionContainerManager
+      solutions:
+        tank:
+          reagents:
+            - ReagentId: Grog
+              Quantity: 5000
+
