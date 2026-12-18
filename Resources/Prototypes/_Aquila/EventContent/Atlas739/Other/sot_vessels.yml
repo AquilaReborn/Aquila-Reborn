@@ -23,14 +23,14 @@
   price: 1500
   shuttlePath: /Maps/_Aquila/EventContent/Atlas739/SoT/Shuttles/Athena/Opolon.yml
 
-- type: sotVessel
-  id: SotAthenaMedium
-  side: Athena
-  name: sot-vessel-athena-medium-name
-  description: sot-vessel-athena-medium-desc
-  size: Medium
-  price: 3000
-  shuttlePath: /Maps/_Aquila/EventContent/Atlas739/Ships/athena_medium.yml
+# - type: sotVessel
+#   id: SotAthenaMedium
+#   side: Athena
+#   name: sot-vessel-athena-medium-name
+#   description: sot-vessel-athena-medium-desc
+#   size: Medium
+#   price: 3000
+#   shuttlePath: /Maps/_Aquila/EventContent/Atlas739/Ships/athena_medium.yml
 
 - type: sotVessel
   id: SotReapersSmall
@@ -41,11 +41,11 @@
   price: 1500
   shuttlePath: /Maps/_Aquila/EventContent/Atlas739/SoT/Shuttles/Reapers/Opolon.yml
 
-- type: sotVessel
-  id: SotReapersMedium
-  side: Reapers
-  name: sot-vessel-reapers-medium-name
-  description: sot-vessel-reapers-medium-desc
-  size: Medium
-  price: 3000
-  shuttlePath: /Maps/_Aquila/EventContent/Atlas739/Ships/reapers_medium.yml
+# - type: sotVessel
+#   id: SotReapersMedium
+#   side: Reapers
+#   name: sot-vessel-reapers-medium-name
+#   description: sot-vessel-reapers-medium-desc
+#   size: Medium
+#   price: 3000
+#   shuttlePath: /Maps/_Aquila/EventContent/Atlas739/Ships/reapers_medium.yml
