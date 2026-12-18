@@ -14,7 +14,7 @@
   - !type:PlantAdjustHealth
     amount: -5
   metabolisms:
-    Bloodstream:
+    Poison:
       effects:
       - !type:HealthChange
         damage:
@@ -29,7 +29,7 @@
       - !type:Emote
         emote: Scream
         probability: 0.2
-    Digestion:
+    Drink:
       effects:
       - !type:SatiateThirst
         factor: -4
@@ -44,7 +44,7 @@
   flavor: sweet
   color: "#a7def3"
   metabolisms:
-    Bloodstream:
+    Medicine:
       effects:
       - !type:AdjustReagent
         reagent: Histamine
@@ -64,7 +64,7 @@
         messages: ["ethyloxyephedrine-effect-feeling-awake"]
         type: Local
         probability: 0.1
-    Digestion:
+    Drink:
       effects:
       - !type:SatiateThirst
         factor: 2

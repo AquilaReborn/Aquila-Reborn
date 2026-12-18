@@ -7,7 +7,7 @@ using Robust.Shared.Audio.Midi;
 namespace Content.Client.Instruments;
 
 [RegisterComponent]
-public sealed partial class InstrumentComponent : SharedInstrumentComponent
+public sealed partial class InstrumentComponent : SharedInstrumentComponent // Aquila Change
 {
     public event Action? OnMidiPlaybackEnded;
 

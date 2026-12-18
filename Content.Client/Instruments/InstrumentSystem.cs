@@ -12,7 +12,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Instruments;
 
-public sealed partial class InstrumentSystem : SharedInstrumentSystem
+public sealed partial class InstrumentSystem : SharedInstrumentSystem // Aquila Change
 {
     [Dependency] private readonly IClientNetManager _netManager = default!;
     [Dependency] private readonly IMidiManager _midiManager = default!;
@@ -41,6 +41,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         SubscribeLocalEvent<InstrumentComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<InstrumentComponent, ComponentHandleState>(OnHandleState);
         SubscribeLocalEvent<ActiveInstrumentComponent, AfterAutoHandleStateEvent>(OnActiveInstrumentAfterHandleState);
+        InitializeAquilaMidiPool(); // Aquila Change
     }
 
     private bool _isUpdateQueued = false;
@@ -138,17 +139,20 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         instrument.SequenceDelay = 0;
         instrument.SequenceStartTick = 0;
-        instrument.Renderer = _midiManager.GetNewRenderer();
+        instrument.Renderer = AquilaAcquireMidiRenderer(); // Aquila Change
 
         if (instrument.Renderer != null)
         {
             instrument.Renderer.SendMidiEvent(RobustMidiEvent.SystemReset(instrument.Renderer.SequencerTick));
             UpdateRenderer(uid, instrument);
-            instrument.Renderer.OnMidiPlayerFinished += () =>
-            {
-                instrument.PlaybackEndedInvoke();
-                EndRenderer(uid, fromStateChange, instrument);
-            };
+            // Aquila Change start
+            // instrument.Renderer.OnMidiPlayerFinished += () =>
+            // {
+            //     instrument.PlaybackEndedInvoke();
+            //     EndRenderer(uid, fromStateChange, instrument);
+            // };
+            AquilaAttachMidiFinishedHandler(uid, fromStateChange, instrument);
+            // Aquila Change end
         }
 
         if (!fromStateChange)
@@ -227,9 +231,12 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             renderer.SystemReset();
             renderer.ClearAllEvents();
 
+            // Aquila Change start
             // We dispose of the synth two seconds from now to allow the last notes to stop from playing.
             // Don't use timers bound to the entity in case it is getting deleted.
-            Timer.Spawn(2000, () => { renderer.Dispose(); });
+            // Timer.Spawn(2000, () => { renderer.Dispose(); });
+            AquilaReleaseMidiRenderer(renderer, instrument);
+            // Aquila Change end
         }
 
         instrument.Renderer = null;
@@ -269,7 +276,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         SetMaster(uid, null);
         instrument.MidiEventBuffer.Clear();
-        instrument.Renderer.OnMidiEvent += instrument.MidiEventBuffer.Add;
+        AquilaSubscribeMidiEventBuffer(instrument); // Aquila Change
         return true;
 
     }
@@ -293,7 +300,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         SetMaster(uid, null);
         TrySetChannels(uid, data);
 
-        instrument.Renderer.OnMidiEvent += instrument.MidiEventBuffer.Add;
+        AquilaSubscribeMidiEventBuffer(instrument); // Aquila Change
         return true;
     }
 
