@@ -1,6 +1,8 @@
 using Content.Server.Antag.Components;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.Mind;
+using Content.Shared.Players;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Robust.Shared.Player;
@@ -10,6 +12,13 @@ namespace Content.Server.Antag;
 
 public sealed partial class AntagSelectionSystem
 {
+    private const int RankRuleMatch = 0;
+    private const int RankPrefRole = 1;
+    private const int RankFallbackRole = 2;
+    private const int RankPickedMindRole = 3;
+    private const int RankGhostMindRole = 4;
+    private const int RankNoMatch = int.MaxValue;
+
     /// <summary>
     /// Выдаёт игроку роль антагониста через уже запущенное правило, а если подходящего правила нет - запускает его из прототипа.
     /// </summary>
@@ -45,7 +54,7 @@ public sealed partial class AntagSelectionSystem
                 if (grantable.Contains(antag))
                     continue;
 
-                if (TryFindAntagDefinition(selection, antag, out _))
+                if (TryFindBestAntagDefinition(prototype.ID, selection, antag, out _, out _))
                     grantable.Add(antag);
             }
 
@@ -58,77 +67,65 @@ public sealed partial class AntagSelectionSystem
 
     private bool TryForceMakeAntagFromActiveRule(ICommonSession session, ProtoId<AntagPrototype> antag)
     {
+        Entity<AntagSelectionComponent>? bestRule = null;
+        AntagSelectionDefinition bestDefinition = default;
+        var bestRank = RankNoMatch;
+
         var query = EntityQueryEnumerator<AntagSelectionComponent>();
         while (query.MoveNext(out var rule, out var selection))
         {
             if (!HasComp<ActiveGameRuleComponent>(rule))
                 continue;
 
-            if (!TryFindExactAntagDefinition(selection, antag, out var definition)
-                && !TryFindAntagDefinition(selection, antag, out definition))
+            if (MetaData(rule).EntityPrototype?.ID is not { } ruleId
+                || !TryFindBestAntagDefinition(ruleId, selection, antag, out var definition, out var rank)
+                || rank >= RankGhostMindRole
+                || rank >= bestRank)
             {
                 continue;
             }
 
-            return TryMakeAntag((rule, selection), session, definition, ignoreSpawner: true, checkPref: false);
+            bestRank = rank;
+            bestRule = new Entity<AntagSelectionComponent>(rule, selection);
+            bestDefinition = definition;
         }
 
-        return false;
+        if (bestRule is not { } match)
+            return false;
+
+        MakeAntag(match, session, bestDefinition, ignoreSpawner: true);
+        return true;
     }
 
     private bool TryForceMakeAntagFromRulePrototype(ICommonSession session, ProtoId<AntagPrototype> antag)
     {
-        var exactFound = false;
+        string? bestRuleId = null;
+        var bestRank = RankNoMatch;
+
         foreach (var prototype in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
             if (!prototype.TryComp<AntagSelectionComponent>(out var selection, Factory)
-                || !TryFindExactAntagDefinition(selection, antag, out _))
+                || !TryFindBestAntagDefinition(prototype.ID, selection, antag, out _, out var rank)
+                || rank >= bestRank)
             {
                 continue;
             }
 
-            exactFound = true;
-            if (TryStartRuleAndMakeAntag(prototype.ID, session, antag, exactMatch: true))
-                return true;
+            bestRank = rank;
+            bestRuleId = prototype.ID;
         }
 
-        if (exactFound)
+        if (bestRuleId == null)
             return false;
 
-        foreach (var prototype in ProtoMan.EnumeratePrototypes<EntityPrototype>())
-        {
-            if (!prototype.TryComp<AntagSelectionComponent>(out var selection, Factory)
-                || !TryFindAntagDefinition(selection, antag, out _))
-            {
-                continue;
-            }
-
-            if (TryStartRuleAndMakeAntag(prototype.ID, session, antag, exactMatch: false))
-                return true;
-        }
-
-        return false;
+        return TryStartRuleAndMakeAntag(bestRuleId, session, antag);
     }
 
-    private bool TryStartRuleAndMakeAntag(
-        string rulePrototype,
-        ICommonSession session,
-        ProtoId<AntagPrototype> antag,
-        bool exactMatch)
+    private bool TryStartRuleAndMakeAntag(string rulePrototype, ICommonSession session, ProtoId<AntagPrototype> antag)
     {
         var rule = GameTicker.AddGameRule(rulePrototype);
-        if (!TryComp<AntagSelectionComponent>(rule, out var selection))
-        {
-            QueueDel(rule);
-            return false;
-        }
-
-        AntagSelectionDefinition definition;
-        var found = exactMatch
-            ? TryFindExactAntagDefinition(selection, antag, out definition)
-            : TryFindAntagDefinition(selection, antag, out definition);
-
-        if (!found)
+        if (!TryComp<AntagSelectionComponent>(rule, out var selection)
+            || !TryFindBestAntagDefinition(rulePrototype, selection, antag, out var definition, out _))
         {
             QueueDel(rule);
             return false;
@@ -136,9 +133,12 @@ public sealed partial class AntagSelectionSystem
 
         selection.AssignmentComplete = true;
         RemComp<LoadMapRuleComponent>(rule);
+        EnsureComp<DelayedStartRuleComponent>(rule);
         GameTicker.StartGameRule(rule);
 
-        if (!TryMakeAntag((rule, selection), session, definition, ignoreSpawner: true, checkPref: false))
+        MakeAntag((rule, selection), session, definition, ignoreSpawner: true);
+
+        if (!HasAntagRole(session.GetMind(), antag))
         {
             QueueDel(rule);
             return false;
@@ -147,48 +147,66 @@ public sealed partial class AntagSelectionSystem
         return true;
     }
 
-    private bool TryFindExactAntagDefinition(
+    private bool TryFindBestAntagDefinition(
+        string ruleId,
         AntagSelectionComponent selection,
         ProtoId<AntagPrototype> antag,
-        out AntagSelectionDefinition definition)
+        out AntagSelectionDefinition definition,
+        out int bestRank)
     {
+        definition = default;
+        bestRank = RankNoMatch;
+
         foreach (var candidate in selection.Definitions)
         {
-            if (!HasAntagMindRole(candidate, antag))
+            var rank = GetAntagMatchRank(ruleId, candidate, antag);
+            if (rank >= bestRank)
                 continue;
 
+            bestRank = rank;
             definition = candidate;
-            return true;
         }
 
-        definition = default;
-        return false;
+        return bestRank != RankNoMatch;
     }
 
-    private bool TryFindAntagDefinition(
-        AntagSelectionComponent selection,
-        ProtoId<AntagPrototype> antag,
-        out AntagSelectionDefinition definition)
+    private int GetAntagMatchRank(string ruleId, AntagSelectionDefinition definition, ProtoId<AntagPrototype> antag)
     {
-        foreach (var candidate in selection.Definitions)
+        if (ruleId == antag.Id)
+            return RankRuleMatch;
+
+        if (definition.PrefRoles.Contains(antag))
+            return RankPrefRole;
+
+        if (definition.FallbackRoles.Contains(antag))
+            return RankFallbackRole;
+
+        if (!HasAntagMindRole(definition, antag))
+            return RankNoMatch;
+
+        return definition.PickPlayer ? RankPickedMindRole : RankGhostMindRole;
+    }
+
+    private bool HasAntagRole(EntityUid? mindId, ProtoId<AntagPrototype> antag)
+    {
+        if (mindId is not { } mind
+            || !TryComp<MindComponent>(mind, out var mindComp)
+            || mindComp.MindRoleContainer == null)
         {
-            if (!AntagDefinitionMatches(candidate, antag))
-                continue;
-
-            definition = candidate;
-            return true;
+            return false;
         }
 
-        definition = default;
+        foreach (var roleEntity in mindComp.MindRoleContainer.ContainedEntities)
+        {
+            if (TryComp<MindRoleComponent>(roleEntity, out var role)
+                && role.AntagPrototype is { } roleAntag
+                && roleAntag == antag)
+            {
+                return true;
+            }
+        }
+
         return false;
-    }
-
-    private bool AntagDefinitionMatches(AntagSelectionDefinition definition, ProtoId<AntagPrototype> antag)
-    {
-        if (definition.PrefRoles.Contains(antag) || definition.FallbackRoles.Contains(antag))
-            return true;
-
-        return HasAntagMindRole(definition, antag);
     }
 
     private bool HasAntagMindRole(AntagSelectionDefinition definition, ProtoId<AntagPrototype> antag)

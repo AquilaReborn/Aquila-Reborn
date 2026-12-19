@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server._Aquila.Administration.AntagMenu.Systems;
+using Content.Server._Aquila.Administration.AntagMenu.Types;
 using Content.Server.Administration;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -32,7 +33,11 @@ public sealed class AdminAntagMenuEui : BaseEui
     private static readonly LocId ErrorObjectivePrototype = "admin-antag-menu-error-objective-prototype";
     private static readonly LocId ErrorAddObjective = "admin-antag-menu-error-add-objective";
     private static readonly LocId ErrorNoCounter = "admin-antag-menu-error-no-counter";
+    private static readonly LocId ErrorRoleInvalid = "admin-antag-menu-error-role-invalid";
+    private static readonly LocId ErrorRoleAlready = "admin-antag-menu-error-role-already";
+    private static readonly LocId ErrorRolePlayer = "admin-antag-menu-error-role-player";
     private static readonly LocId ErrorRolePrototype = "admin-antag-menu-error-role-prototype";
+    private static readonly LocId ErrorRoleFailed = "admin-antag-menu-error-role-failed";
     private static readonly LocId ErrorEmptyCustomObjective = "admin-antag-menu-error-empty-objective";
     private static readonly LocId ErrorNotCustom = "admin-antag-menu-error-not-custom";
     private static readonly EntProtoId CustomObjectivePrototype = "AdminCustomObjective";
@@ -501,14 +506,16 @@ public sealed class AdminAntagMenuEui : BaseEui
     private void GrantRole(NetEntity netMind, string antag)
     {
         if (GetMind(netMind) is not { } mind)
-            return;
-
-        if (!_prototypes.TryIndex<AntagPrototype>(antag, out _) || HasAntagRole(mind.Comp, antag))
-            return;
-
-        if (!_menu.TryGrantRole(mind, new ProtoId<AntagPrototype>(antag)))
         {
-            SendError(ErrorRolePrototype);
+            _sawmill.Warning($"Failed to grant antagonist role {antag} to mind {netMind}: mind not found");
+            return;
+        }
+
+        var result = _menu.TryGrantRole(mind, new ProtoId<AntagPrototype>(antag));
+        if (result != AdminAntagGrantResult.Success)
+        {
+            _sawmill.Warning($"Failed to grant antagonist role {antag} to mind {mind.Owner}: {result}");
+            SendError(GetRoleError(result));
             return;
         }
 
@@ -516,22 +523,17 @@ public sealed class AdminAntagMenuEui : BaseEui
             $"{Player:actor} granted antagonist role {antag} to the mind of {_mind.MindOwnerLoggingString(mind.Comp)}");
     }
 
-    private bool HasAntagRole(MindComponent mind, string antag)
+    private static LocId GetRoleError(AdminAntagGrantResult result)
     {
-        var container = mind.MindRoleContainer;
-        if (container == null)
-            return false;
-
-        foreach (var roleEntity in container.ContainedEntities)
+        return result switch
         {
-            if (_entity.TryGetComponent<MindRoleComponent>(roleEntity, out var role)
-                && role.AntagPrototype?.Id == antag)
-            {
-                return true;
-            }
-        }
-
-        return false;
+            AdminAntagGrantResult.InvalidPrototype => ErrorRoleInvalid,
+            AdminAntagGrantResult.AlreadyHasRole => ErrorRoleAlready,
+            AdminAntagGrantResult.PlayerUnavailable => ErrorRolePlayer,
+            AdminAntagGrantResult.NoRule => ErrorRolePrototype,
+            AdminAntagGrantResult.GrantFailed => ErrorRoleFailed,
+            _ => ErrorRoleFailed,
+        };
     }
 
     private void RemoveRole(NetEntity netMind, string antag)
