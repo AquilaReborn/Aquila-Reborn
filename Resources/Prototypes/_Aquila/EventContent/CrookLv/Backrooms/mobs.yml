@@ -104,7 +104,6 @@
     solution: bloodstream
     transferAmount: 1
   - type: DamageStateVisuals
-    rotate: true
     states:
       Alive:
         Base: alive
