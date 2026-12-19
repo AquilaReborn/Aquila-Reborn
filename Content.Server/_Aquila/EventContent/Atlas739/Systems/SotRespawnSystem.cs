@@ -89,7 +89,10 @@ public sealed class SotRespawnSystem : SharedSotRespawnSystem
 
         // Ghost action. The event is raised on the ghost (the action performer).
         SubscribeLocalEvent<GhostComponent, SotRespawnActionEvent>(OnRespawnAction);
-        SubscribeLocalEvent<GhostComponent, PlayerAttachedEvent>(OnGhostAttached);
+
+        // Broadcast, not <GhostComponent, PlayerAttachedEvent>: the engine allows only one system per directed
+        // subscription, and that pair is already taken by GhostGoLobbySystem (a second one crashes the server on start).
+        SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<SotBattleStartedEvent>(OnBattleStarted);
         SubscribeLocalEvent<SotBattleEndedEvent>(OnBattleEnded);
     }
@@ -288,6 +291,10 @@ public sealed class SotRespawnSystem : SharedSotRespawnSystem
 
         foreach (var bound in ent.Comp.Bound)
         {
+            // Name() на несуществующей сущности бросает исключение.
+            if (TerminatingOrDeleted(bound))
+                continue;
+
             args.PushMarkup(Loc.GetString(ExamineBoundText, ("name", Name(bound))));
         }
     }
@@ -300,7 +307,8 @@ public sealed class SotRespawnSystem : SharedSotRespawnSystem
     {
         foreach (var user in new List<EntityUid>(ent.Comp.Bound))
         {
-            if (!TryComp<SotRespawnBoundComponent>(user, out var bound))
+            // Игрок удаляется вместе с платформой (конец раунда, удалённый грид): о нём позаботится OnBoundShutdown.
+            if (TerminatingOrDeleted(user) || !TryComp<SotRespawnBoundComponent>(user, out var bound))
                 continue;
 
             var changed = false;
@@ -497,6 +505,7 @@ public sealed class SotRespawnSystem : SharedSotRespawnSystem
             || !_mind.TryGetMind(body, out _, out var mind)
             || mind.OwnedEntity != body
             || mind.VisitingEntity is not { } ghost
+            || TerminatingOrDeleted(ghost)
             || !HasComp<GhostComponent>(ghost))
         {
             return;
@@ -535,11 +544,18 @@ public sealed class SotRespawnSystem : SharedSotRespawnSystem
         bound.GhostAction = null;
     }
 
-    private void OnGhostAttached(Entity<GhostComponent> ent, ref PlayerAttachedEvent args)
+    /// <summary>
+    ///     Игрок подключился к сущности. Если это призрак привязанного погибшего игрока, выдаём ему действие воскрешения.
+    /// </summary>
+    private void OnPlayerAttached(PlayerAttachedEvent ev)
     {
-        if (!_mind.TryGetMind(ent.Owner, out _, out var mind)
+        var ghost = ev.Entity;
+        if (TerminatingOrDeleted(ghost) || !HasComp<GhostComponent>(ghost))
+            return;
+
+        if (!_mind.TryGetMind(ghost, out _, out var mind)
             || mind.VisitingEntity is not { } visiting
-            || visiting != ent.Owner
+            || visiting != ghost
             || mind.OwnedEntity is not { } body
             || !TryComp<SotRespawnBoundComponent>(body, out var bound)
             || bound.DiedAt == null)
@@ -547,7 +563,7 @@ public sealed class SotRespawnSystem : SharedSotRespawnSystem
             return;
         }
 
-        if (bound.Ghost != ent.Owner || bound.GhostAction is not { } action || TerminatingOrDeleted(action))
+        if (bound.Ghost != ghost || bound.GhostAction is not { } action || TerminatingOrDeleted(action))
             RemoveGhostAction(bound);
 
         TryGrantAction(body, bound);
@@ -585,6 +601,10 @@ public sealed class SotRespawnSystem : SharedSotRespawnSystem
     private void Respawn(EntityUid uid, SotRespawnBoundComponent bound)
     {
         bound.RespawnAt = null;
+
+        // Тело уже удаляется (гиб, конец раунда): воскрешать нечего, а перемещение удаляемой сущности бросит исключение.
+        if (TerminatingOrDeleted(uid))
+            return;
 
         // The pad is chosen at respawn time: after the battle ends this is already a static pad at base.
         if (!TryGetRespawnPad(uid, bound, out var pad))
