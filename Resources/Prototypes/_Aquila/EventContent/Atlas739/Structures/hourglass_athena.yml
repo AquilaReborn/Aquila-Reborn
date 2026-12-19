@@ -84,7 +84,7 @@
   parent: HourglassSoTBase
   id: HourglassAthenaBase
   name: песочные часы Афины
-  description: Странные часы, позволяющие сражаться против Служителей пламени. При уничтожении часов вы проиграете.
+  description: Песочные часы, позволяющие сражаться против Служителей пламени. При уничтожении часов вы проиграете.
   components:
   - type: Sprite
     state: athena

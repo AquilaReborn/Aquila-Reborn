@@ -80,8 +80,11 @@
   parent: BaseMaterialDoorNavMap
   id: SotDoorBase
   components:
+  - type: SotDoorDenyAnimation   # без него клиент падает при отказе в доступе (подробности в компоненте)
   - type: Door
     bumpOpen: true
+    denySound:
+      path: /Audio/Machines/airlock_deny.ogg
   - type: Anchorable
     flags:
     - None
