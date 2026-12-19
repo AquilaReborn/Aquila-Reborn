@@ -93,7 +93,6 @@
 - type: entity
   parent: SotDoorBase
   id: SotDoorAthena
-  name: wooden door
   suffix: SoT, Афина
   components:
   - type: Sprite
@@ -109,7 +108,6 @@
 - type: entity
   parent: SotDoorBase
   id: SotDoorReapers
-  name: metal door
   suffix: SoT, Жнецы
   components:
   - type: Sprite
@@ -130,7 +128,6 @@
 - type: entity
   parent: SotDoorBase
   id: SotDoorLeaderAthena
-  name: silver door
   suffix: SoT, Афина, Лидер
   components:
   - type: Sprite
@@ -141,7 +138,6 @@
 - type: entity
   parent: SotDoorBase
   id: SotDoorLeaderReapers
-  name: silver door
   suffix: SoT, Жнецы, Лидер
   components:
   - type: Sprite

@@ -33,8 +33,6 @@
 - type: entity
   parent: SotRespawnPadBase
   id: SotRespawnPadAthena
-  name: платформа воскрешения Афины
-  description: "Привяжитесь к ней: после смерти вас вернёт сюда целым и невредимым."
   suffix: SoT, Афина
   components:
   - type: Sprite
@@ -57,8 +55,6 @@
 - type: entity
   parent: SotRespawnPadBase
   id: SotRespawnPadReapers
-  name: платформа воскрешения Жнецов
-  description: "Привяжитесь к ней: после смерти вас вернёт сюда целым и невредимым."
   suffix: SoT, Жнецы
   components:
   - type: Sprite
@@ -142,8 +138,6 @@
 - type: entity
   parent: BaseMentalAction
   id: ActionSotRespawn
-  name: Воскреснуть на платформе
-  description: "Мгновенно вернуться к жизни на платформе воскрешения, к которой вы привязаны."
   components:
   - type: Action
     icon:

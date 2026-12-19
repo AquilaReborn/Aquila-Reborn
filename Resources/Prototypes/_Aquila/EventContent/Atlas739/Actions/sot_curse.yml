@@ -1,5 +1,5 @@
 # Работа выполнена Claude (Anthropic).
-# Проклятие SoT: два действия. Код: Content.*/_Aquila/EventContent/Atlas739/SotCurse*.cs
+# Проклятие SoT: два действия. Код: Content.*/_Aquila/EventContent/Atlas739/{Components,Systems}/SotCurse*.cs
 #
 # Названия и описания действий: Resources/Locale/ru-RU/_Aquila/EventContent/Atlas739/sot-curse.ftl (ent-ActionSotCurse, ent-ActionSotUncurse).
 #

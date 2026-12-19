@@ -1,6 +1,6 @@
 # Работа выполнена Claude (Anthropic).
 # Иконки должностей SoT (над головой персонажа и в лобби).
-# Спрайты лежат в Resources/Textures/Interface/Misc/job_icons.rsi (состояния
+# Спрайты лежат в Resources/Textures/_Aquila/EventContent/Atlas739/sot_job_icons.rsi (состояния
 # AthenaWarrior, AthenaLead, ReaperWarrior, ReaperLead, 8x8).
 - type: jobIcon
   parent: JobIcon

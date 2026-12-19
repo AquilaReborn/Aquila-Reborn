@@ -1,22 +1,22 @@
 - type: entity
-  id: SoTPineapple
   parent: FoodPineapple
+  id: SoTPineapple
   suffix: SoT, Лечит
   components:
   - type: SotHealOnEaten
     amount: 100
 
 - type: entity
-  id: SoTMango
   parent: FoodMango
+  id: SoTMango
   suffix: SoT, Лечит
   components:
   - type: SotHealOnEaten
     amount: 50
 
 - type: entity
-  id: SoTBanana
   parent: FoodBanana
+  id: SoTBanana
   suffix: SoT, Лечит
   components:
   - type: SotHealOnEaten
