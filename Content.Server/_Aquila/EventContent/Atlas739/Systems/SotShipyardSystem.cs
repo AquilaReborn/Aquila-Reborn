@@ -114,8 +114,11 @@ public sealed class SotShipyardSystem : SharedSotShipyardSystem
         SubscribeLocalEvent<SotPurchasedShipComponent, EntityTerminatingEvent>(OnShipTerminating);
         SubscribeLocalEvent<SotFactionComponent, MobStateChangedEvent>(OnFactionMobStateChanged);
         SubscribeLocalEvent<SotFactionComponent, EntParentChangedMessage>(OnFactionParentChanged);
-        SubscribeLocalEvent<ActorComponent, ComponentStartup>(OnActorStartup);
-        SubscribeLocalEvent<ActorComponent, ComponentShutdown>(OnActorShutdown);
+
+        // Широковещательные события, а не <ActorComponent, ComponentShutdown>: на эту пару уже подписан ActorSystem,
+        // а движок разрешает на одну направленную подписку только одну систему (вторая роняет сервер при запуске).
+        SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
+        SubscribeLocalEvent<PlayerDetachedEvent>(OnPlayerDetached);
     }
 
     private void OnDock(DockEvent args)
@@ -170,13 +173,19 @@ public sealed class SotShipyardSystem : SharedSotShipyardSystem
         ScheduleEvaluateForSide(comp.Side);
     }
 
-    private void OnActorStartup(EntityUid uid, ActorComponent comp, ref ComponentStartup args)
+    /// <summary>Игрок сел в тело члена фракции: число голосующих изменилось, пересчитываем голосование.</summary>
+    private void OnPlayerAttached(PlayerAttachedEvent ev)
     {
-        if (!TerminatingOrDeleted(uid) && TryComp<SotFactionComponent>(uid, out var faction))
-            ScheduleEvaluateForSide(faction.Side);
+        ScheduleEvaluateForPlayer(ev.Entity);
     }
 
-    private void OnActorShutdown(EntityUid uid, ActorComponent comp, ref ComponentShutdown args)
+    /// <summary>Игрок вышел из тела члена фракции (отключился или перешёл в призрака): число голосующих изменилось.</summary>
+    private void OnPlayerDetached(PlayerDetachedEvent ev)
+    {
+        ScheduleEvaluateForPlayer(ev.Entity);
+    }
+
+    private void ScheduleEvaluateForPlayer(EntityUid uid)
     {
         if (!TerminatingOrDeleted(uid) && TryComp<SotFactionComponent>(uid, out var faction))
             ScheduleEvaluateForSide(faction.Side);
