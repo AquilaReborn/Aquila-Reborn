@@ -40,12 +40,27 @@ admin-antag-menu-error-objective-prototype = That prototype is not an objective.
 admin-antag-menu-error-add-objective = The objective could not be assigned to this mind.
 admin-antag-menu-error-no-counter = This objective has no counter.
 admin-antag-menu-error-role-prototype = Failed to grant the role: no matching game rule was found.
+admin-antag-menu-error-role-invalid = Failed to grant the role: invalid antagonist prototype.
+admin-antag-menu-error-role-already = Failed to grant the role: the player already has this role.
+admin-antag-menu-error-role-player = Failed to grant the role: the player has no body, is not in the game or has no current mind.
+admin-antag-menu-error-role-failed = Failed to grant the role: the role was not applied.
 admin-antag-menu-error-empty-objective = Enter an objective title.
 admin-antag-menu-error-not-custom = This objective is not a custom one.
 
 objective-issuer-admin = Administrator
 ent-AdminCustomObjective = custom objective
     .desc = An objective added by an administrator.
+
+ent-MindRoleAdminGenericSoloAntagonist = Admin Role (Solo Antagonist)
+    .desc = { ent-BaseMindRoleAntag.desc }
+ent-MindRoleAdminGenericTeamAntagonist = Admin Role (Team Antagonist)
+    .desc = { ent-BaseMindRoleAntag.desc }
+ent-MindRoleAdminGenericFreeAgent = Admin Role (Free Agent)
+    .desc = { ent-BaseMindRoleAntag.desc }
+ent-MindRoleAdminGenericSiliconAntagonist = Admin Role (Silicon Antagonist)
+    .desc = { ent-BaseMindRoleAntag.desc }
+ent-AdminGenericAntagRule = Admin antagonist grant
+    .desc = Game rule for granting generic antagonist roles by an administrator.
 
 cmd-antagmenu-desc = Opens the antagonist menu.
 cmd-antagmenu-help = Usage: antagmenu

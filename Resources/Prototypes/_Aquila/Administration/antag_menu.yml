@@ -1,0 +1,54 @@
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleAdminGenericSoloAntagonist
+  components:
+  - type: MindRole
+    antag: true
+    antagPrototype: GenericAntagonist
+    roleType: SoloAntagonist
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleAdminGenericTeamAntagonist
+  components:
+  - type: MindRole
+    antag: true
+    antagPrototype: GenericTeamAntagonist
+    roleType: TeamAntagonist
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleAdminGenericFreeAgent
+  components:
+  - type: MindRole
+    antag: true
+    antagPrototype: GenericFreeAgent
+    roleType: FreeAgent
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleAdminGenericSiliconAntagonist
+  components:
+  - type: MindRole
+    antag: true
+    antagPrototype: GenericSiliconAntagonist
+    roleType: SiliconAntagonist
+
+- type: entity
+  parent: BaseGameRule
+  id: AdminGenericAntagRule
+  components:
+  - type: AntagSelection
+    definitions:
+    - prefRoles: [ GenericAntagonist ]
+      mindRoles:
+      - MindRoleAdminGenericSoloAntagonist
+    - prefRoles: [ GenericTeamAntagonist ]
+      mindRoles:
+      - MindRoleAdminGenericTeamAntagonist
+    - prefRoles: [ GenericFreeAgent ]
+      mindRoles:
+      - MindRoleAdminGenericFreeAgent
+    - prefRoles: [ GenericSiliconAntagonist ]
+      mindRoles:
+      - MindRoleAdminGenericSiliconAntagonist

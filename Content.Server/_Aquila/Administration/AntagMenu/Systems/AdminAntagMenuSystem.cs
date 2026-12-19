@@ -1,8 +1,11 @@
+using Content.Server._Aquila.Administration.AntagMenu.Types;
 using Content.Server.Antag;
 using Content.Shared._Aquila.Administration.AntagMenu.Components;
+using Content.Shared.Ghost;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Objectives.Systems;
+using Content.Shared.Players;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Robust.Server.Player;
@@ -26,23 +29,42 @@ public sealed class AdminAntagMenuSystem : EntitySystem
     /// </summary>
     /// <param name="mind">Разум игрока.</param>
     /// <param name="antag">Прототип антагониста.</param>
-    /// <returns>True, если роль выдана.</returns>
-    public bool TryGrantRole(Entity<MindComponent> mind, ProtoId<AntagPrototype> antag)
+    /// <returns>Результат выдачи роли.</returns>
+    public AdminAntagGrantResult TryGrantRole(Entity<MindComponent> mind, ProtoId<AntagPrototype> antag)
     {
-        if (!_prototypes.HasIndex(antag) || HasAntagRole(mind.Comp, antag.Id))
-            return false;
+        if (!_prototypes.HasIndex(antag))
+            return AdminAntagGrantResult.InvalidPrototype;
 
         if (mind.Comp.UserId is not { } userId
             || !_players.TryGetSessionById(userId, out var session)
             || session.AttachedEntity == null)
         {
-            return false;
+            return AdminAntagGrantResult.PlayerUnavailable;
         }
 
-        if (!_antag.TryForceMakeAntag(session, antag))
-            return false;
+        if (HasComp<GhostComponent>(session.AttachedEntity.Value))
+            return AdminAntagGrantResult.PlayerUnavailable;
 
-        return HasAntagRole(mind.Comp, antag.Id);
+        if (session.GetMind() is not { } currentMind
+            || !TryComp<MindComponent>(currentMind, out var currentMindComp))
+        {
+            return AdminAntagGrantResult.PlayerUnavailable;
+        }
+
+        if (HasAntagRole(currentMindComp, antag))
+            return AdminAntagGrantResult.AlreadyHasRole;
+
+        if (!_antag.TryForceMakeAntag(session, antag))
+            return AdminAntagGrantResult.NoRule;
+
+        if (session.GetMind() is not { } grantedMind
+            || !TryComp<MindComponent>(grantedMind, out var grantedMindComp)
+            || !HasAntagRole(grantedMindComp, antag))
+        {
+            return AdminAntagGrantResult.GrantFailed;
+        }
+
+        return AdminAntagGrantResult.Success;
     }
 
     /// <summary>
@@ -93,7 +115,7 @@ public sealed class AdminAntagMenuSystem : EntitySystem
         return result;
     }
 
-    private bool HasAntagRole(MindComponent mind, string antag)
+    private bool HasAntagRole(MindComponent mind, ProtoId<AntagPrototype> antag)
     {
         var container = mind.MindRoleContainer;
         if (container == null)
@@ -101,8 +123,12 @@ public sealed class AdminAntagMenuSystem : EntitySystem
 
         foreach (var roleEntity in container.ContainedEntities)
         {
-            if (TryComp<MindRoleComponent>(roleEntity, out var role) && role.AntagPrototype?.Id == antag)
+            if (TryComp<MindRoleComponent>(roleEntity, out var role)
+                && role.AntagPrototype is { } roleAntag
+                && roleAntag == antag)
+            {
                 return true;
+            }
         }
 
         return false;
