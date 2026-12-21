@@ -50,3 +50,58 @@ alerts-sneak-attack-desc = To a true shinobi, the first strike and the last stri
 
 alerts-loss-of-surprise-name = Loss Of Surprise
 alerts-loss-of-surprise-desc = Your intentions are known! It will take you a few moments to sneak attack again.
+
+# Aquila Change start
+cqc-fail-used = {CAPITALIZE(THE($manual))} cannot teach you anything anymore.
+
+# CQC
+martial-arts-combo-CQCSlam = a slam
+martial-arts-combo-CQCKick = a kick
+martial-arts-combo-CQCRestrain = a restraining hold
+martial-arts-combo-CQCPressure = a pressure strike
+martial-arts-combo-CQCConsecutive = a flurry of strikes
+martial-arts-combo-Restrain = a restraining hold
+martial-arts-combo-LegSweep = a leg sweep
+martial-arts-combo-NeckSnap = a neck snap
+
+# Capoeira
+martial-arts-combo-PushKick = a push kick
+martial-arts-combo-CircleKick = a circle kick
+martial-arts-combo-SweepKick = a sweep kick
+martial-arts-combo-SpinKick = a spin kick
+martial-arts-combo-KickUp = a kick up
+
+# Dragon Kung Fu
+martial-arts-combo-DragonClaw = a dragon claw
+martial-arts-combo-DragonTail = a dragon tail
+martial-arts-combo-DragonStrike = a dragon strike
+
+# Corporate Judo
+martial-arts-combo-JudoDiscombobulate = a discombobulating blow
+martial-arts-combo-JudoEyePoke = an eye poke
+martial-arts-combo-JudoThrow = a judo throw
+martial-arts-combo-JudoArmbar = an armbar
+martial-arts-combo-JudoWheelThrow = a wheel throw
+
+# Hell Rip
+martial-arts-combo-DropKick = a flying dropkick
+martial-arts-combo-HeadRip = a head rip
+martial-arts-combo-TearDown = a tear down
+martial-arts-combo-Slam = a hellish slam
+
+# Ninjutsu
+martial-arts-combo-BiteTheDust = a bite the dust
+martial-arts-combo-DirtyKill = a dirty kill
+martial-arts-combo-Assassinate = an assassination
+martial-arts-combo-NinjutsuTakedown = a ninjutsu takedown
+
+# Sleeping Carp
+martial-arts-combo-SleepingCarpGnashingTeeth = gnashing teeth
+martial-arts-combo-SleepingCarpKneeHaul = a knee haul
+martial-arts-combo-SleepingCarpCrashingWaves = crashing waves
+
+# Krav Maga action popup
+ent-actionlegsweep = leg sweep
+ent-actionneckchop = neck chop
+ent-actionlungpunch = lung punch
+# Aquila Change end

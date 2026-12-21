@@ -71,3 +71,58 @@ alerts-sneak-attack-desc = Для истинного синоби первая �
 
 alerts-loss-of-surprise-name = Потеря элемента неожиданности
 alerts-loss-of-surprise-desc = Ваши намерения раскрыты! Потребуется время, чтобы снова скрытно атаковать.
+
+# Aquila Change start
+cqc-fail-used = { CAPITALIZE($manual) } больше не может вас ничему научить.
+
+# CQC
+martial-arts-combo-CQCSlam = ударом о землю
+martial-arts-combo-CQCKick = пинком
+martial-arts-combo-CQCRestrain = удержанием
+martial-arts-combo-CQCPressure = давлением
+martial-arts-combo-CQCConsecutive = серией ударов
+martial-arts-combo-Restrain = удержанием
+martial-arts-combo-LegSweep = подсечкой
+martial-arts-combo-NeckSnap = переломом шеи
+
+# Capoeira
+martial-arts-combo-PushKick = толчковым ударом ногой
+martial-arts-combo-CircleKick = круговым ударом ногой
+martial-arts-combo-SweepKick = сметающим ударом
+martial-arts-combo-SpinKick = ударом с разворота
+martial-arts-combo-KickUp = ударом с подъёмом
+
+# Dragon Kung Fu
+martial-arts-combo-DragonClaw = когтем дракона
+martial-arts-combo-DragonTail = хвостом дракона
+martial-arts-combo-DragonStrike = ударом дракона
+
+# Corporate Judo
+martial-arts-combo-JudoDiscombobulate = оглушающим ударом
+martial-arts-combo-JudoEyePoke = тычком в глаза
+martial-arts-combo-JudoThrow = броском дзюдо
+martial-arts-combo-JudoArmbar = рычагом руки
+martial-arts-combo-JudoWheelThrow = броском колесом
+
+# Hell Rip
+martial-arts-combo-DropKick = ударом с разворота
+martial-arts-combo-HeadRip = отрывом головы
+martial-arts-combo-TearDown = срывом
+martial-arts-combo-Slam = адским ударом
+
+# Ninjutsu
+martial-arts-combo-BiteTheDust = броском в пыль
+martial-arts-combo-DirtyKill = грязным убийством
+martial-arts-combo-Assassinate = умерщвлением
+martial-arts-combo-NinjutsuTakedown = захватом ниндзюцу
+
+# Sleeping Carp
+martial-arts-combo-SleepingCarpGnashingTeeth = скрежетом зубов
+martial-arts-combo-SleepingCarpKneeHaul = киль-холом
+martial-arts-combo-SleepingCarpCrashingWaves = ударом разбивающих волн
+
+# Krav Maga action popup
+ent-actionlegsweep = подсечку
+ent-actionneckchop = удар по шее
+ent-actionlungpunch = удар по лёгким
+# Aquila Change end

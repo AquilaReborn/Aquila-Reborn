@@ -5,3 +5,7 @@ martial-arts-combo-MimejutsuSilentExecution = silent execution
 martial-arts-combo-MimejutsuMimechucks = mimechucks
 martial-arts-combo-MimejutsuSilencer = silencer
 martial-arts-combo-MimejutsuSilentPalm = silent palm
+
+# Aquila Change start
+martial-arts-combo-MimejutsuSilentPunch = a silent punch
+# Aquila Change end

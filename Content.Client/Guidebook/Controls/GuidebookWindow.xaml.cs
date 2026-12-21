@@ -45,6 +45,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         {
             HandleFilter();
         };
+        InitializeGuideSearchAquila(); // Aquila Change
     }
 
     public void HandleClick(string link)
@@ -52,6 +53,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         if (!_entries.TryGetValue(link, out var entry))
             return;
 
+        RevealGuideSearchAquila(entry); // Aquila Change
         if (Tree.TryGetIndexFromMetadata(entry, out var index))
         {
             Tree.ExpandParentEntries(index.Value);
@@ -161,6 +163,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
     {
         _entries = entries;
         RepopulateTree(rootEntries, forceRoot);
+        ResetGuideSearchAquila(); // Aquila Change
         ClearSelectedGuide();
 
         Split.State = SplitContainer.SplitState.Auto;

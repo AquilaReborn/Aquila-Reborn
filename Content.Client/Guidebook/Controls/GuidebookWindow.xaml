@@ -12,9 +12,29 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 Title="{Loc 'guidebook-window-title'}">
     <SplitContainer Orientation="Horizontal" HorizontalExpand="True" Name="Split">
         <!-- Guide select -->
-        <BoxContainer Orientation="Horizontal" Name="TreeBox">
+        <!-- Aquila Change: Orientation -->
+        <BoxContainer Orientation="Vertical" Name="TreeBox">
+            <!-- Aquila Change start -->
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="GuideSearchContainer">
+                <LineEdit Name="GuideSearchBar"
+                          PlaceHolder="{Loc 'guidebook-search-placeholder-text'}"
+                          HorizontalExpand="True"
+                          Margin="5 5 5 5"/>
+                <Label Name="GuideSearchEmptyLabel"
+                       HorizontalAlignment="Center"
+                       Text="{Loc 'guidebook-search-empty-text'}"
+                       Margin="5 0 5 5"
+                       Visible="False"/>
+            </BoxContainer>
+            <!-- Aquila Change end -->
+            <!-- Aquila Change start -->
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
+            <!-- Aquila Change end -->
             <fancyTree:FancyTree Name="Tree" VerticalExpand="True" HorizontalExpand="True" Access="Public"/>
             <cc:VSeparator StyleClasses="LowDivider" Margin="0 -2"/>
+            <!-- Aquila Change start -->
+            </BoxContainer>
+            <!-- Aquila Change end -->
         </BoxContainer>
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
             <BoxContainer Name="SearchContainer" Visible="False" HorizontalExpand="True">

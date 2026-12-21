@@ -1,8 +1,14 @@
 mimejutsu-success-learned = Вы освоили мимдзюцу. Мануал сгорает у вас в руках...
 
 # Mimejutsu
-martial-arts-combo-MimejutsuSilentExecution = бесшумная казнь
-martial-arts-combo-MimejutsuMimechucks = мимчаки
-martial-arts-combo-MimejutsuSilencer = глушитель
-martial-arts-combo-MimejutsuSilentPalm = бесшумная ладонь
+# Aquila Change start
+martial-arts-combo-MimejutsuSilentExecution = бесшумной казнью
+martial-arts-combo-MimejutsuMimechucks = мимчаками
+martial-arts-combo-MimejutsuSilencer = глушителем
+martial-arts-combo-MimejutsuSilentPalm = бесшумной ладонью
+# Aquila Change end
 martial-arts-combo-Silentpunch = бесшумный удар
+
+# Aquila Change start
+martial-arts-combo-MimejutsuSilentPunch = бесшумным ударом
+# Aquila Change end
