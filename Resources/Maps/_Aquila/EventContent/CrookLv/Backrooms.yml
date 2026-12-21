@@ -308702,58 +308702,6 @@ entities:
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
     - type: ExplosionAirtightGrid
-- proto: ActionCombatIndicatorToggle
-  entities:
-  - uid: 29888
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 29887
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 29887
-      attachedEntity: 29887
-  - uid: 29892
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 29891
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 29891
-      attachedEntity: 29891
-  - uid: 29894
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 29893
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 29893
-      attachedEntity: 29893
-  - uid: 67581
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 67580
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 67580
-      attachedEntity: 67580
-  - uid: 67583
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 67582
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 67582
-      attachedEntity: 67582
 - proto: Airlock
   entities:
   - uid: 45
@@ -660831,27 +660779,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 115.5,-12.5
-    - type: Actions
-      actions:
-      - 29888
-    - type: CombatIndicator
-      toggleActionEntity: 29888
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 29888
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
 - proto: WeaponTurretSyndicate
   entities:
   - uid: 67580
@@ -660859,53 +660786,11 @@ entities:
     - type: Transform
       parent: 1
       pos: -151.5,27.5
-    - type: Actions
-      actions:
-      - 67581
-    - type: CombatIndicator
-      toggleActionEntity: 67581
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 67581
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 67582
     components:
     - type: Transform
       parent: 1
       pos: -151.5,31.5
-    - type: Actions
-      actions:
-      - 67583
-    - type: CombatIndicator
-      toggleActionEntity: 67583
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 67583
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
 - proto: WeaponTurretSyndicateBroken
   entities:
   - uid: 29889
@@ -660926,54 +660811,12 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 117.5,45.5
-    - type: Actions
-      actions:
-      - 29892
-    - type: CombatIndicator
-      toggleActionEntity: 29892
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 29892
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 29893
     components:
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -115.5,-17.5
-    - type: Actions
-      actions:
-      - 29894
-    - type: CombatIndicator
-      toggleActionEntity: 29894
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 29894
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
 - proto: Window
   entities:
   - uid: 29895

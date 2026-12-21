@@ -19803,128 +19803,6 @@ entities:
         path: /Audio/Effects/alert.ogg
       enabled: True
     - type: ExplosionAirtightGrid
-- proto: ActionCombatIndicatorToggle
-  entities:
-  - uid: 2936
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2935
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2935
-      attachedEntity: 2935
-  - uid: 2938
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2937
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2937
-      attachedEntity: 2937
-  - uid: 2940
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2939
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2939
-      attachedEntity: 2939
-  - uid: 2942
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2941
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2941
-      attachedEntity: 2941
-  - uid: 2944
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2943
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2943
-      attachedEntity: 2943
-  - uid: 2946
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2945
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2945
-      attachedEntity: 2945
-  - uid: 2948
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2947
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2947
-      attachedEntity: 2947
-  - uid: 2950
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2949
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2949
-      attachedEntity: 2949
-  - uid: 2952
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2951
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2951
-      attachedEntity: 2951
-  - uid: 2954
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2953
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2953
-      attachedEntity: 2953
-  - uid: 2956
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2955
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2955
-      attachedEntity: 2955
-  - uid: 2958
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 2957
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 2957
-      attachedEntity: 2957
 - proto: Airlock
   entities:
   - uid: 16
@@ -35388,366 +35266,114 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -5.5,5.5
-    - type: Actions
-      actions:
-      - 2936
-    - type: CombatIndicator
-      toggleActionEntity: 2936
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
     - type: FTLSmashImmune
     - type: DeviceNetwork
       deviceLists:
       - 2959
       configurators:
       - invalid
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2936
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 2937
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 8.5,-8.5
-    - type: Actions
-      actions:
-      - 2938
-    - type: CombatIndicator
-      toggleActionEntity: 2938
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
     - type: FTLSmashImmune
     - type: DeviceNetwork
       deviceLists:
       - 2959
       configurators:
       - invalid
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2938
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 2939
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 3.5,26.5
-    - type: Actions
-      actions:
-      - 2940
-    - type: CombatIndicator
-      toggleActionEntity: 2940
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
     - type: DeviceNetwork
       deviceLists:
       - 2959
       configurators:
       - invalid
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2940
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 2941
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 11.5,-13.5
-    - type: Actions
-      actions:
-      - 2942
-    - type: CombatIndicator
-      toggleActionEntity: 2942
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
     - type: DeviceNetwork
       deviceLists:
       - 2959
       configurators:
       - invalid
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2942
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 2943
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 8.5,5.5
-    - type: Actions
-      actions:
-      - 2944
-    - type: CombatIndicator
-      toggleActionEntity: 2944
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
     - type: FTLSmashImmune
     - type: DeviceNetwork
       deviceLists:
       - 2959
       configurators:
       - invalid
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2944
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 2945
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -5.5,-8.5
-    - type: Actions
-      actions:
-      - 2946
-    - type: CombatIndicator
-      toggleActionEntity: 2946
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
     - type: FTLSmashImmune
     - type: DeviceNetwork
       deviceLists:
       - 2959
       configurators:
       - invalid
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2946
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 2947
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -8.5,-13.5
-    - type: Actions
-      actions:
-      - 2948
-    - type: CombatIndicator
-      toggleActionEntity: 2948
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
     - type: DeviceNetwork
       deviceLists:
       - 2959
       configurators:
       - invalid
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2948
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 2949
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -2.5,26.5
-    - type: Actions
-      actions:
-      - 2950
-    - type: CombatIndicator
-      toggleActionEntity: 2950
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
     - type: DeviceNetwork
       deviceLists:
       - 2959
       configurators:
       - invalid
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2950
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 2951
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -12.5,-19.5
-    - type: Actions
-      actions:
-      - 2952
-    - type: CombatIndicator
-      toggleActionEntity: 2952
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2952
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 2953
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 15.5,-14.5
-    - type: Actions
-      actions:
-      - 2954
-    - type: CombatIndicator
-      toggleActionEntity: 2954
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2954
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 2955
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -12.5,-14.5
-    - type: Actions
-      actions:
-      - 2956
-    - type: CombatIndicator
-      toggleActionEntity: 2956
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2956
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
   - uid: 2957
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 15.5,-19.5
-    - type: Actions
-      actions:
-      - 2958
-    - type: CombatIndicator
-      toggleActionEntity: 2958
-      activationSound: !type:SoundPathSpecifier
-        path: /Audio/_Goobstation/Effects/Parry/parry.ogg
-    - type: ContainerContainer
-      containers:
-        ballistic-ammo: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 2958
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
-    - type: StatusIcon
-    - type: Appearance
 ...
