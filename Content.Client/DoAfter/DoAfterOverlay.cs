@@ -77,6 +77,7 @@ public sealed partial class DoAfterOverlay : Overlay // Goob
         var enumerator = _entManager.AllEntityQueryEnumerator<ActiveDoAfterComponent, DoAfterComponent, SpriteComponent, TransformComponent>();
         while (enumerator.MoveNext(out var uid, out _, out var comp, out var sprite, out var xform))
         {
+            if (!sprite.Visible) continue; // Aquila Change
             if (xform.MapID != args.MapId)
                 continue;
 

@@ -1,0 +1,56 @@
+light_mode unshaded;
+
+uniform highp vec2 origin;
+uniform highp vec2 facing;
+uniform highp float aspect;
+uniform highp float halfAngle;
+uniform highp float edgeFeather;
+uniform highp float nearRadius;
+uniform highp float nearFeather;
+uniform highp float darkness;
+
+void fragment()
+{
+    highp vec2 screenUv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec2 p = (screenUv - origin) * vec2(aspect, 1.0);
+    highp float dist = length(p);
+    highp vec2 direction = dist > 0.000001 ? p / dist : facing;
+    highp float cosAngle = clamp(dot(direction, facing), -1.0, 1.0);
+    highp float angularDistance = acos(cosAngle);
+
+    highp float angularBlind = 0.0;
+    if (halfAngle < 3.141592653589793)
+    {
+        if (edgeFeather > 0.00001)
+        {
+            highp float inner = halfAngle - edgeFeather * 0.5;
+            highp float outer = halfAngle + edgeFeather * 0.5;
+            highp float angularT = clamp((angularDistance - inner) / max(outer - inner, 0.00001), 0.0, 1.0);
+            angularBlind = smoothstep(0.0, 1.0, angularT);
+        }
+        else
+        {
+            angularBlind = angularDistance >= halfAngle ? 1.0 : 0.0;
+        }
+    }
+
+    highp float nearBlind = 0.0;
+    if (nearFeather > 0.00001)
+    {
+        highp float nearInner = nearRadius - nearFeather * 0.5;
+        highp float nearOuter = nearRadius + nearFeather * 0.5;
+        highp float nearT = clamp((dist - nearInner) / max(nearOuter - nearInner, 0.00001), 0.0, 1.0);
+        nearBlind = smoothstep(0.0, 1.0, nearT);
+    }
+    else
+    {
+        nearBlind = dist >= nearRadius ? 1.0 : 0.0;
+    }
+
+    if (dist <= 0.000001)
+        nearBlind = 0.0;
+
+    highp float mask = angularBlind * nearBlind;
+    highp float alpha = clamp(darkness, 0.0, 1.0) * mask;
+    COLOR = vec4(0.0, 0.0, 0.0, alpha);
+}
