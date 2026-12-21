@@ -31,6 +31,8 @@
     DrinkMugRed: 2
     MortarAndPestle: 1
     HandheldJuicer: 1
+    KitchenDeepFryerFlatpack: 1 # Aquila Change
+    KitchenMeatGrinderFlatpack: 1 # Aquila Change
   contrabandInventory:
     CandyBowl: 1
     BarSpoon: 2

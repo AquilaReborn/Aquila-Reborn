@@ -1,0 +1,17 @@
+- type: entity
+  parent: BaseFlatpack
+  id: KitchenDeepFryerFlatpack
+  name: deep fryer flatpack
+  description: A flatpack used for constructing a deep fryer.
+  components:
+  - type: Flatpack
+    entity: KitchenDeepFryer
+
+- type: entity
+  parent: BaseFlatpack
+  id: KitchenMeatGrinderFlatpack
+  name: meat grinder flatpack
+  description: A flatpack used for constructing a meat grinder.
+  components:
+  - type: Flatpack
+    entity: KitchenMeatGrinder

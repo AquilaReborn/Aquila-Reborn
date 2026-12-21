@@ -41,6 +41,6 @@
           bounds: "-0.3,-0.16,0.3,0.16"
         density: 190
         mask:
-        - TabletopMachineMask
+        - MachineMask
         layer:
-        - TabletopMachineLayer
+        - MachineLayer
