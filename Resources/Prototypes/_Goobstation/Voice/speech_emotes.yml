@@ -192,14 +192,19 @@
   id: Wurble
   name: chat-emote-name-wurble
   category: Vocal
-  available: false
+  # Aquila Change start
+  available: true
+  # Aquila Change end
   icon: _Goobstation/Interface/Emotes/caw.png
+  # Aquila Change start
   whitelist:
     tags:
     - ShadowkinEmotes
     - HarpyEmotes
-    components:
-      - Vocal
+    - Synth
+    - ResomiEmotes
+    - HydrakinEmotes
+  # Aquila Change end
   blacklist:
     components:
     - BorgChassis

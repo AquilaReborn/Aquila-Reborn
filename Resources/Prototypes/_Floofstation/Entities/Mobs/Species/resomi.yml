@@ -68,6 +68,9 @@
     - FootstepSound
     - DoorBumpOpener
     - AnomalyHost
+    # Aquila Change start
+    - ResomiEmotes
+    # Aquila Change end
   - type: Hands
     handDisplacement:
       sizeMaps:

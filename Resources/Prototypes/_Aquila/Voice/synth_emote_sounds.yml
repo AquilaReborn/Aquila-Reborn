@@ -1,0 +1,66 @@
+- type: emoteSounds
+  id: UnisexSynth
+  params:
+    variation: 0.05
+  sounds:
+    Scream:
+      collection: SynthScreams
+    Beep:
+      path: /Audio/Machines/twobeep.ogg
+    Peep: { collection: AltBeeps }
+    Chime:
+      path: /Audio/Machines/chime.ogg
+    Buzz:
+      path: /Audio/Machines/buzz-sigh.ogg
+    Buzz-Two:
+      path: /Audio/Machines/buzz-two.ogg
+    Honk:
+      path: /Audio/Items/bikehorn.ogg
+    Ping:
+      path: /Audio/Effects/Cargo/ping.ogg
+    Boop:
+      path: /Audio/_EinsteinEngines/Voice/IPC/beep_500.ogg
+    Whirr:
+      collection: IPCWhirrs
+      params:
+        variation: 0
+    Hum: { collection: SynthHums }
+    Laugh:
+      path: /Audio/_EinsteinEngines/Voice/IPC/robot-laugh_3.ogg
+      params:
+        variation: 0.125
+    Sigh:
+      collection: SynthSighs
+    Crying:
+      collection: SynthCrying
+    Whistle:
+      collection: SynthWhistles
+    Growl:
+      collection: SynthGrowls
+    Sniff:
+      collection: SynthSniffs
+    Wurble:
+      collection: SynthWurbles
+    Rattle:
+      collection: SynthRattles
+    Shiver:
+      collection: SynthShivers
+
+- type: emoteSounds
+  id: SynthBodyEmotes
+  sounds:
+    Thump:
+      path: /Audio/Voice/Reptilian/reptilian_tailthump.ogg
+      params:
+        variation: 0.125
+    Clap:
+      collection: Claps
+    ClapSingle:
+      collection: ClapSingle
+    Snap: { collection: SynthSnaps }
+    Salute:
+      collection: Salutes
+    Crack:
+      collection: Cracks
+    Blink:
+      path: /Audio/_Starlight/Effects/Emotes/blink.ogg

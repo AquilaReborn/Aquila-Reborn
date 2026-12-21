@@ -23,6 +23,10 @@
     components:
     - Silicon
     - BorgChassis
+    # Aquila Change start
+    tags:
+    - Synth
+    # Aquila Change end
 
 - type: emote
   id: Whirr
@@ -35,6 +39,10 @@
     components:
     - Silicon
     - BorgChassis
+    # Aquila Change start
+    tags:
+    - Synth
+    # Aquila Change end
 
 - type: emote
   id: Mars

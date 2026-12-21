@@ -1,0 +1,88 @@
+- type: soundCollection
+  id: SynthSighs
+  files:
+  - /Audio/_Aquila/Voice/Synth/sigh_1.ogg
+  - /Audio/_Aquila/Voice/Synth/sigh_2.ogg
+  - /Audio/_Aquila/Voice/Synth/sigh_3.ogg
+  - /Audio/_Aquila/Voice/Synth/sigh_4.ogg
+  - /Audio/_Aquila/Voice/Synth/sigh_5.ogg
+
+- type: soundCollection
+  id: SynthCrying
+  files:
+  - /Audio/_Aquila/Voice/Synth/cry_1.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_2.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_3.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_4.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_5.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_6.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_7.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_8.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_9.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_10.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_11.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_12.ogg
+  - /Audio/_Aquila/Voice/Synth/cry_13.ogg
+
+- type: soundCollection
+  id: SynthWhistles
+  files:
+  - /Audio/_Aquila/Voice/Synth/whistle_1.ogg
+  - /Audio/_Aquila/Voice/Synth/whistle_2.ogg
+  - /Audio/_Aquila/Voice/Synth/whistle_3.ogg
+  - /Audio/_Aquila/Voice/Synth/whistle_4.ogg
+
+- type: soundCollection
+  id: SynthScreams
+  files:
+  - /Audio/_Aquila/Voice/Synth/scream_1.ogg
+  - /Audio/_Aquila/Voice/Synth/scream_2.ogg
+  - /Audio/_Aquila/Voice/Synth/scream_3.ogg
+  - /Audio/_Aquila/Voice/Synth/scream_4.ogg
+  - /Audio/_Aquila/Voice/Synth/scream_5.ogg
+
+- type: soundCollection
+  id: SynthGrowls
+  files:
+  - /Audio/_Aquila/Voice/Synth/growl_3.ogg
+  - /Audio/_Aquila/Voice/Synth/growl_4.ogg
+
+- type: soundCollection
+  id: SynthSniffs
+  files:
+  - /Audio/_Aquila/Voice/Synth/sniff_1.ogg
+  - /Audio/_Aquila/Voice/Synth/sniff_2.ogg
+  - /Audio/_Aquila/Voice/Synth/sniff_3.ogg
+
+- type: soundCollection
+  id: SynthWurbles
+  files:
+  - /Audio/_Aquila/Voice/Synth/wurble_1.ogg
+  - /Audio/_Aquila/Voice/Synth/wurble_2.ogg
+
+- type: soundCollection
+  id: SynthRattles
+  files:
+  - /Audio/_Aquila/Voice/Synth/rattle_1.ogg
+  - /Audio/_Aquila/Voice/Synth/rattle_2.ogg
+  - /Audio/_Aquila/Voice/Synth/rattle_3.ogg
+  - /Audio/_Aquila/Voice/Synth/rattle_4.ogg
+  - /Audio/_Aquila/Voice/Synth/rattle_5.ogg
+
+- type: soundCollection
+  id: SynthSnaps
+  files:
+  - /Audio/_Aquila/Voice/Synth/snap_1.ogg
+
+- type: soundCollection
+  id: SynthShivers
+  files:
+  - /Audio/_Aquila/Voice/Synth/shiver_1.ogg
+  - /Audio/_Aquila/Voice/Synth/shiver_2.ogg
+  - /Audio/_Aquila/Voice/Synth/shiver_3.ogg
+  - /Audio/_Aquila/Voice/Synth/shiver_4.ogg
+
+- type: soundCollection
+  id: SynthDefibs
+  files:
+  - /Audio/_Aquila/Voice/Synth/defib_1.ogg

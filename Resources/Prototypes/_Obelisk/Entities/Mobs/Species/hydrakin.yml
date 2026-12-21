@@ -121,6 +121,15 @@
   - type: TypingIndicator
     proto: robot
   - type: Hydrakin
+  # Aquila Change start
+  - type: Tag
+    tags:
+    - CanPilot
+    - FootstepSound
+    - DoorBumpOpener
+    - AnomalyHost
+    - HydrakinEmotes
+  # Aquila Change end
 
 - type: entity
   parent: BaseSpeciesDummy

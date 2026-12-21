@@ -31,7 +31,7 @@ public sealed class CombatIndicatorSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<CombatModeComponent, ComponentStartup>(OnCombatModeStartup);
-        SubscribeLocalEvent<CombatModeComponent, MindAddedMessage>(OnCombatModeMindAdded);
+        SubscribeLocalEvent<MindContainerComponent, MindAddedMessage>(OnMindAdded);
         SubscribeLocalEvent<CombatIndicatorComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<CombatIndicatorComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<CombatIndicatorComponent, CombatIndicatorToggleActionEvent>(OnToggleAction);
@@ -88,15 +88,18 @@ public sealed class CombatIndicatorSystem : EntitySystem
         EnsureIndicator(ent);
     }
 
-    private void OnCombatModeMindAdded(Entity<CombatModeComponent> ent, ref MindAddedMessage args)
+    private void OnMindAdded(Entity<MindContainerComponent> ent, ref MindAddedMessage args)
     {
+        if (!ent.Comp.HasMind)
+            return;
+
+        if (!HasComp<CombatModeComponent>(ent.Owner))
+            return;
+
         if (!HasComp<ActionsComponent>(ent))
             return;
 
-        if (!HasMind(ent))
-            return;
-
-        EnsureIndicator(ent);
+        EnsureIndicator(ent.Owner);
     }
 
     private void OnStartup(Entity<CombatIndicatorComponent> ent, ref ComponentStartup args)

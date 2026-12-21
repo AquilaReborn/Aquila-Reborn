@@ -7,6 +7,9 @@
   whitelist:
     tags:
     - ReptilianEmotes
+    # Aquila Change start
+    - Synth
+    # Aquila Change end
   chatTriggers:
     - rattles
     - rattle

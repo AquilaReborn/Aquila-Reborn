@@ -6,3 +6,9 @@
 
 - type: Tag
   id: ToyMagazine
+
+- type: Tag
+  id: ResomiEmotes
+
+- type: Tag
+  id: HydrakinEmotes

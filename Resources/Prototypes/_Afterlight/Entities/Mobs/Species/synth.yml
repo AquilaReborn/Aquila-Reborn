@@ -36,15 +36,22 @@
   - type: Speech
     speechVerb: Robotic
     speechSounds: Borg
+    # Aquila Change start
+    allowedEmotes: ['Sigh', 'Whistle', 'Crying', 'Growl', 'Rattle', 'Wurble', 'Snap']
+    # Aquila Change end
   - type: TypingIndicator
     proto: robot
   - type: Vocal
     sounds:
-      Male: UnisexSilicon
-      Female: UnisexSilicon
-      Unsexed: UnisexSilicon
+      # Aquila Change start
+      Male: UnisexSynth
+      Female: UnisexSynth
+      Unsexed: UnisexSynth
+      # Aquila Change end
   - type: BodyEmotes
-    soundsId: ReptilianBodyEmotes
+    # Aquila Change start
+    soundsId: SynthBodyEmotes
+    # Aquila Change end
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: Synth
@@ -146,6 +153,9 @@
   - type: SynthShock
     batteryChargeMultiplier: 10.8
     cellularDamageMultiplier: 0.2
+  # Aquila Change start
+  - type: SynthDefibReviveSound
+  # Aquila Change end
   - type: SiliconZombie
   - type: BlockInjection
     blockPatches: true
