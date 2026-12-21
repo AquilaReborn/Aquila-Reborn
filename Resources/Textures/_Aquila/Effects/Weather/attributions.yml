@@ -1,3 +1,4 @@
 - files: [ "ash_drift_light.png", "ash_cloud.png", "ash_cloud_heavy.png", "ash_flakes.png" ]
   license: "CC-BY-SA-3.0"
   copyright: "Procedurally generated for Aquila"
+  source: "NA"

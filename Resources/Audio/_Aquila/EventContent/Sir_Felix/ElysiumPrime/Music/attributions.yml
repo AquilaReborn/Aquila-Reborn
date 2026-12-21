@@ -6,8 +6,8 @@
 
 - files: ["Hopefully_Dead.ogg"]
   license: "CC-BY-ND-3.0"
-  copyright: "LuckyIdiots"
-  source: "Discord @idiot_1212"
+  copyright: "LuckyIdiots (Discord: @idiot_1212)"
+  source: "NA"
 
 - files:
     - "X4TheJourneyBegins.ogg"
@@ -31,12 +31,8 @@
 
 - files: ["Dire_Situation.ogg"]
   license: "CC-BY-4.0"
-  copyright: "Dire Situation – GoodShowOldChap (aka ahtelyahwat / Rick O'Shea)"
-  license_original: "CC0-1.0"
-  sample:
-    description: "Generative glitch radio loop – Rmshh"
-    license: "CC-BY-4.0"
-    source: "https://freesound.org/s/744013/"
+  copyright: "Dire Situation - GoodShowOldChap (aka ahtelyahwat / Rick O'Shea). Sample: Generative glitch radio loop - Rmshh, CC-BY-4.0, https://freesound.org/s/744013/ (original sample license: CC0-1.0)"
+  source: "NA"
 
 - files: ["Time_Is_Running_Out.ogg"]
   license: "CC-BY-4.0"
