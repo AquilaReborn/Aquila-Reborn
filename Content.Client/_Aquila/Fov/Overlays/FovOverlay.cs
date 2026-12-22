@@ -3,6 +3,7 @@ using Content.Client._Aquila.Fov.Systems;
 using Content.Shared._Aquila.Fov.Components;
 using Content.Shared._Aquila.Fov.Helpers;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Storage.Components;
 using Robust.Client.ComponentTrees;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -97,8 +98,11 @@ public sealed class FovOverlay : Overlay
 
         if (_containerSystem.IsEntityOrParentInContainer(player.Value))
         {
-            RestoreHidden();
-            return false;
+            if (!_entityManager.HasComponent<InsideEntityStorageComponent>(player.Value))
+            {
+                RestoreHidden();
+                return false;
+            }
         }
 
         return true;
@@ -175,6 +179,7 @@ public sealed class FovOverlay : Overlay
             Viewer = new Entity<FovComponent?>(player.Value, fov),
             LocalPlayer = player.Value,
             MapId = args.MapId,
+            ViewerInStorage = _entityManager.HasComponent<InsideEntityStorageComponent>(player.Value),
         };
 
         _spriteTreeSystem.QueryAabb(ref state, HideCallback, args.MapId, args.WorldBounds, true);
@@ -205,8 +210,11 @@ public sealed class FovOverlay : Overlay
         if (mobXform.MapID != state.MapId)
             return;
 
-        if (!_fovSystem.IsInBlindZone(state.Viewer, mob))
-            return;
+        if (!state.ViewerInStorage)
+        {
+            if (!_fovSystem.IsInBlindZone(state.Viewer, mob))
+                return;
+        }
 
         HideTree(mob, state.LocalPlayer, state.MapId);
     }
@@ -311,6 +319,16 @@ public sealed class FovOverlay : Overlay
         if (!_xformQuery.TryGetComponent(player.Value, out TransformComponent? xform))
             return;
 
+        if (_entityManager.HasComponent<InsideEntityStorageComponent>(player.Value))
+        {
+            var storageDarkness = FovGeometry.NormalizeDarkness(fov.Darkness);
+            if (storageDarkness <= 0f)
+                return;
+
+            args.WorldHandle.DrawRect(args.WorldBounds, Color.Black.WithAlpha(storageDarkness));
+            return;
+        }
+
         if (!EnsureShader(fov, out ShaderInstance? shader) || shader == null)
             return;
 
@@ -379,5 +397,6 @@ public sealed class FovOverlay : Overlay
         public Entity<FovComponent?> Viewer;
         public EntityUid LocalPlayer;
         public MapId MapId;
+        public bool ViewerInStorage;
     }
 }

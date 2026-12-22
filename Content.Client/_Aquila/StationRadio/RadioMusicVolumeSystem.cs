@@ -1,135 +1,163 @@
+using System.Numerics;
+using Content.Client._Aquila.StationRadio.Components;
 using Content.Goobstation.Shared.StationRadio.Components;
 using Content.Shared._Aquila.CCVars;
+using Robust.Client.Player;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
+using Robust.Shared.Map;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Systems;
+using Robust.Shared.Player;
 
 namespace Content.Client._Aquila.StationRadio;
 
 public sealed class RadioMusicVolumeSystem : EntitySystem
 {
-    private const float MinGain = 0.0001f;
+    [Dependency] private readonly Robust.Client.Audio.AudioSystem _audioSystem = default!;
+    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
+    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    [Dependency] private readonly SharedPhysicsSystem _physicsSystem = default!;
+    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
 
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-
-    private EntityQuery<VinylPlayerComponent> _playerQuery;
-    private EntityQuery<StationRadioReceiverComponent> _receiverQuery;
-    private readonly Dictionary<EntityUid, float> _baseVolumes = new();
-    private float _volumeOffset;
+    private EntityQuery<PhysicsComponent> _physicsQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        _playerQuery = GetEntityQuery<VinylPlayerComponent>();
-        _receiverQuery = GetEntityQuery<StationRadioReceiverComponent>();
-
-        SubscribeLocalEvent<AudioComponent, MapInitEvent>(OnAudioMapInit);
-        SubscribeLocalEvent<AudioComponent, EntParentChangedMessage>(OnAudioParentChanged);
-        SubscribeLocalEvent<AudioComponent, EntityTerminatingEvent>(OnAudioTerminating);
-
-        Subs.CVar(_cfg, AquilaCVars.RadioMusicVolume, OnVolumeChanged, true);
+        _physicsQuery = GetEntityQuery<PhysicsComponent>();
+        _audioSystem.ProcessStreamOverride += OnProcessStreamOverride;
+        SubscribeLocalEvent<LocalPlayerAttachedEvent>(OnLocalPlayerAttached);
+        Subs.CVar(_configurationManager, AquilaCVars.RadioMusicVolume, OnVolumeChanged, true);
     }
 
-    private void OnAudioMapInit(Entity<AudioComponent> ent, ref MapInitEvent args)
+    public override void Shutdown()
     {
-        UpdateBaseVolume(ent);
+        _audioSystem.ProcessStreamOverride -= OnProcessStreamOverride;
+        base.Shutdown();
     }
 
-    private void OnAudioParentChanged(Entity<AudioComponent> ent, ref EntParentChangedMessage args)
+    private void OnLocalPlayerAttached(LocalPlayerAttachedEvent args)
     {
-        UpdateBaseVolume(ent);
-    }
-
-    private void UpdateBaseVolume(Entity<AudioComponent> ent)
-    {
-        var parent = Transform(ent).ParentUid;
-        if (!IsRadio(parent))
-        {
-            _baseVolumes.Remove(ent.Owner);
-            return;
-        }
-
-        if (!_baseVolumes.ContainsKey(ent.Owner))
-            _baseVolumes[ent.Owner] = GetBaseVolume(parent, ent.Comp);
-
-        if (!float.IsNegativeInfinity(ent.Comp.Params.Volume))
-            Apply(ent);
-    }
-
-    private void OnAudioTerminating(Entity<AudioComponent> ent, ref EntityTerminatingEvent args)
-    {
-        _baseVolumes.Remove(ent.Owner);
+        ApplyVolumeOffset(args.Entity);
     }
 
     private void OnVolumeChanged(float value)
     {
-        _volumeOffset = SharedAudioSystem.GainToVolume(Math.Max(value, MinGain));
-
-        var query = EntityQueryEnumerator<AudioComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var audio, out var xform))
-        {
-            if (!IsRadio(xform.ParentUid))
-                continue;
-
-            if (float.IsNegativeInfinity(audio.Params.Volume))
-                continue;
-
-            _baseVolumes.TryAdd(uid, GetBaseVolume(xform.ParentUid, audio));
-            Apply(new Entity<AudioComponent>(uid, audio));
-        }
-    }
-
-    public override void FrameUpdate(float frameTime)
-    {
-        base.FrameUpdate(frameTime);
-
-        if (MathHelper.CloseTo(_volumeOffset, 0f))
+        if (_playerManager.LocalEntity is not { } player)
             return;
 
-        var query = EntityQueryEnumerator<AudioComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var audio, out var xform))
+        ApplyVolumeOffset(player);
+    }
+
+    #region Helpers
+
+    private void ApplyVolumeOffset(EntityUid player)
+    {
+        var component = EnsureComp<RadioMusicVolumeComponent>(player);
+        component.VolumeOffset = SharedAudioSystem.GainToVolume(_configurationManager.GetCVar(AquilaCVars.RadioMusicVolume));
+    }
+
+    private void OnProcessStreamOverride(EntityUid uid, AudioComponent component, TransformComponent xform, MapCoordinates listener)
+    {
+        if (!component.Started)
         {
-            if (!IsRadio(xform.ParentUid))
-                continue;
+            component.Started = true;
+            component.StartPlaying();
+        }
 
-            if (float.IsNegativeInfinity(audio.Params.Volume))
-                continue;
-
-            if (!_baseVolumes.TryGetValue(uid, out var baseVolume))
+        if (component.Global)
+        {
+            if (xform.MapID != MapId.Nullspace && listener.MapId != xform.MapID)
             {
-                baseVolume = GetBaseVolume(xform.ParentUid, audio);
-                _baseVolumes[uid] = baseVolume;
+                component.Gain = 0f;
+                return;
             }
 
-            var target = baseVolume + _volumeOffset;
-            if (!MathHelper.CloseTo(audio.Params.Volume, target))
-                _audio.SetVolume(uid, target, audio);
+            component.Volume = GetStreamVolume(component, xform);
+            return;
+        }
+
+        if (listener.MapId != xform.MapID)
+        {
+            component.Gain = 0f;
+            return;
+        }
+
+        var parentUid = xform.ParentUid;
+        Vector2 worldPos;
+        component.Volume = GetStreamVolume(component, xform);
+
+        if ((component.Flags & AudioFlags.GridAudio) != 0x0)
+        {
+            worldPos = _mapSystem.GetGridPosition(parentUid);
+        }
+        else
+        {
+            worldPos = _transformSystem.GetWorldPosition(uid);
+        }
+
+        var delta = worldPos - listener.Position;
+        var distance = delta.Length();
+
+        if (_audioSystem.GetAudioDistance(distance) > component.MaxDistance)
+        {
+            component.Gain = 0f;
+            return;
+        }
+
+        if (distance > 0f && distance < 0.01f)
+        {
+            worldPos = listener.Position;
+            delta = Vector2.Zero;
+            distance = 0f;
+        }
+
+        if ((component.Flags & AudioFlags.NoOcclusion) == AudioFlags.NoOcclusion)
+        {
+            component.Occlusion = 0f;
+        }
+        else
+        {
+            component.Occlusion = _audioSystem.GetOcclusion(listener, delta, distance, parentUid);
+        }
+
+        component.Position = worldPos;
+
+        if (_physicsQuery.TryGetComponent(parentUid, out var physicsComp))
+        {
+            component.Velocity = _physicsSystem.GetMapLinearVelocity(parentUid, physicsComp);
         }
     }
 
-    private void Apply(Entity<AudioComponent> ent)
+    private float GetStreamVolume(AudioComponent component, TransformComponent xform)
     {
-        if (!_baseVolumes.TryGetValue(ent.Owner, out var baseVolume))
-            return;
+        var volume = component.Params.Volume;
+        if (float.IsNegativeInfinity(volume))
+            return volume;
 
-        _audio.SetVolume(ent.Owner, baseVolume + _volumeOffset, ent.Comp);
-    }
+        if (!IsRadio(xform.ParentUid))
+            return volume;
 
-    private float GetBaseVolume(EntityUid parent, AudioComponent audio)
-    {
-        if (!float.IsNegativeInfinity(audio.Params.Volume))
-            return audio.Params.Volume;
+        if (_playerManager.LocalEntity is not { } player)
+            return volume;
 
-        if (_receiverQuery.TryComp(parent, out var receiver))
-            return receiver.DefaultParams.Volume;
+        if (!TryComp<RadioMusicVolumeComponent>(player, out var radioVolume))
+            return volume;
 
-        return audio.Params.Volume;
+        return volume + radioVolume.VolumeOffset;
     }
 
     private bool IsRadio(EntityUid parent)
     {
-        return _playerQuery.HasComp(parent) || _receiverQuery.HasComp(parent);
+        if (HasComp<VinylPlayerComponent>(parent))
+            return true;
+
+        return HasComp<StationRadioReceiverComponent>(parent);
     }
+
+    #endregion
 }
