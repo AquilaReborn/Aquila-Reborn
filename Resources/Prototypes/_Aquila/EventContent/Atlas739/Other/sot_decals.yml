@@ -1,0 +1,11 @@
+- type: decal
+  id: SoTDecalAthena
+  sprite:
+    sprite: _Aquila/EventContent/Atlas739/decals.rsi
+    state: athena
+
+- type: decal
+  id: SoTDecalReapers
+  sprite:
+    sprite: _Aquila/EventContent/Atlas739/decals.rsi
+    state: reapers

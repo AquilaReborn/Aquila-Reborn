@@ -10,7 +10,7 @@
   parent: HourglassSoTBase
   id: HourglassReapersBase
   name: песочные часы Жнецов
-  description: Странные часы, позволяющие сражаться против Стражей сокровищ. При уничтожении часов вы проиграете.
+  description: Песочные часы, позволяющие сражаться против Стражей сокровищ. При уничтожении часов вы проиграете.
   components:
   - type: Sprite
     state: reapers
