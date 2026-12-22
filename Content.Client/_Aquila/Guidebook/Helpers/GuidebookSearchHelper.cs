@@ -118,12 +118,12 @@ public static class GuidebookSearchHelper
             return false;
 
         var targetLength = target.Length;
-        Span<int> previous;
-        Span<int> current;
+        Span<int> previous = new int[0];
+        Span<int> current = new int[0];
         if (targetLength <= 128)
         {
-            previous = stackalloc int[targetLength + 1];
-            current = stackalloc int[targetLength + 1];
+            previous = new int[targetLength + 1];
+            current = new int[targetLength + 1];
         }
         else
         {

@@ -341,6 +341,36 @@
     neck: ClothingNeckAmberFocusTrinket
 # La_Muerto
 
+# REAGENTS START
+# НВГшки реагентов не имбовая тема. В них видно все наихуевейшим образом + неснимаемы.
+# Будут выдаваться всем игрунам, что учавствовали в разработке или проходили до конца ивент по OT.
+
+- type: loadout
+  id: PersonalLoadoutReagentGoggles
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 4209332f-9779-4256-88b2-ce0ad0b2919b
+    - 9e81ec22-666d-475d-988d-e153774f26cf
+    - e3ebba33-e4df-4672-b89e-1ff76a39f12b
+    - e6512798-ab5c-4e57-a411-bd9a8e4ffcf7
+  equipment:
+    eyes: SkullImplantedNVGs
+# REAGENTS END
+
+# Biboran wielders (Bibsa & a108_440)
+- type: loadout
+  id: PersonalLoadoutBiboran
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 4209332f-9779-4256-88b2-ce0ad0b2919b
+    - 0eeba5fb-f1de-439b-a29b-57ee73505c05
+  storage:
+    back:
+    - ToyRubberDuck
+# Biboran wielders (Bibsa & a108_440)
+
 # Ckey
 # something
 # Ckey

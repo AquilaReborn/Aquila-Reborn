@@ -106,3 +106,8 @@ ent-VinylDiskWarriorsHonk = виниловая пластинка "Warriors Honk
     .desc = { ent-BaseVinylDisk.desc }
 ent-VinylDiskWayStations = виниловая пластинка "Waystations"
     .desc = { ent-BaseVinylDisk.desc }
+
+# CD
+
+ent-CdDiskBiboran = CD диск (биборан)
+    .desc = И был Бог, и был Сатана, и были люди, и были нелюди, и был Александр Гаврилович Абдуллов
