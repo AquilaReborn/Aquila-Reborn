@@ -1,0 +1,24 @@
+- type: entity
+  parent: Bible
+  name: biboran
+  description: I killed, killing, and will keep killing.
+  id: BibleBiboran
+  components:
+  - type: Sprite
+    sprite: _Aquila/PersonalLoadouts/Biboran/biboran.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _Aquila/PersonalLoadouts/Biboran/biboran.rsi
+
+- type: entity
+  parent: BaseCdDisk
+  name: cd disk (biboran)
+  id: CdDiskBiboran
+  components:
+  - type: Sprite
+    sprite: _Aquila/PersonalLoadouts/Biboran/cds.rsi
+    state: icon
+  - type: Vinyl
+    song:
+      path: /Audio/_Aquila/Vinyls/biboran.ogg

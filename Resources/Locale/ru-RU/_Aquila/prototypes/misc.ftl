@@ -122,3 +122,6 @@ ent-SurgeryStepExtractForeignBody = Извлечь инородное тело
     .desc = { ent-SurgeryStepBase.desc }
 ent-SurgeryStepRepairBrain = Восстановить мозг
     .desc = { ent-SurgeryStepBase.desc }
+
+ent-BibleBiboran = биборан
+    .desc = Правильно ставить ударение на бибОран
