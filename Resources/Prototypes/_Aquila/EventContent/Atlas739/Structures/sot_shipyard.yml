@@ -1,0 +1,108 @@
+# Работа выполнена Claude (Anthropic).
+# ==========================================================
+# Верфь SoT: консоли покупки кораблей и стыковочные шлюзы для купленных кораблей.
+#
+# Как это работает:
+#   1) Консоль верфи (SotShipyardConsole*) стоит в магазине базы фракции. Платит она с общего счёта фракции
+#      (SotAthenaCargo / SotReapersCargo), того же, что и консоль закупок. Станция грида, на котором стоит консоль,
+#      должна иметь этот счёт (см. sot_shop.yml, станции SotStationAthena/Reapers).
+#   2) Купленный корабль стыкуется ТОЛЬКО со шлюзом верфи (SotShipyardDock*) своей стороны на том же гриде.
+#      Если шлюз занят, покупка запрещена. Шлюз ставится на краю базы там, где рядом свободный космос для корабля.
+#   3) Лидер (доступ SotFactionLeader) покупает, продаёт и пересоздаёт сразу, остальные запускают голосование
+#      (нужно большинство живых членов фракции на гриде консоли, но не раньше чем через minVoteTime, по умолчанию 5 с).
+#      Лимита на число кораблей нет: каждому кораблю при покупке выбирается свободный ID из пула shipIds консоли,
+#      он записывается в ShuttleLink песочных часов корабля. Размер пула = максимум кораблей фракции.
+#      Продать корабль можно, где бы он ни был (если на борту нет живых и он не в бою), пересоздать только в доке.
+#   4) Каталог кораблей: Other/sot_vessels.yml (там же описание, как добавить корабль).
+#   5) Спрайты консоли: у Афины свои состояния из sot_shipyard_console.rsi, у Жнецов - из sot_shop_console.rsi
+#      (при желании замените состояния в Sprite на свои).
+# ==========================================================
+
+# ---------- Консоли верфи ----------
+
+- type: entity
+  abstract: true
+  parent: BaseComputer
+  id: SotShipyardConsoleBase
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - map: [ "computerLayerBody" ]
+      sprite: _Aquila/EventContent/Atlas739/sot_shipyard_console.rsi
+      state: athena_computer
+    - map: [ "computerLayerKeyboard" ]
+      state: generic_keyboard
+    - map: [ "computerLayerScreen" ]
+      sprite: _Aquila/EventContent/Atlas739/sot_shipyard_console.rsi
+      state: athena_screen
+    - map: [ "computerLayerKeys" ]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: ActivatableUI
+    key: enum.SotShipyardUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.SotShipyardUiKey.Key:
+        type: SotShipyardBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: AccessReader
+    access: []                          # доступ проверяет код: пользоваться может только своя фракция
+  - type: ApcPowerReceiver
+    needsPower: false                   # true - как обычная консоль, нужно питание
+
+- type: entity
+  parent: SotShipyardConsoleBase
+  id: SotShipyardConsoleAthena
+  components:
+  - type: SotShipyardConsole
+    side: Athena
+    account: SotAthenaCargo
+    shipIds: [ athena1, athena2, athena3 ]   # пул ID кораблей (ID песочных часов), игрок выбирает при покупке
+  - type: PointLight
+    color: "#4060ff"
+
+- type: entity
+  parent: SotShipyardConsoleBase
+  id: SotShipyardConsoleReapers
+  components:
+  - type: SotShipyardConsole
+    side: Reapers
+    account: SotReapersCargo
+    shipIds: [ reapers1, reapers2, reapers3 ]
+  - type: Sprite
+    layers:
+    - map: [ "computerLayerBody" ]
+      sprite: _Aquila/EventContent/Atlas739/sot_shop_console.rsi
+      state: reapers_computer
+    - map: [ "computerLayerKeyboard" ]
+      state: generic_keyboard
+    - map: [ "computerLayerScreen" ]
+      sprite: _Aquila/EventContent/Atlas739/sot_shop_console.rsi
+      state: reapers_screen
+    - map: [ "computerLayerKeys" ]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: PointLight
+    color: "#ff3a20"
+
+# ---------- Стыковочные шлюзы верфи ----------
+# Ставятся на грид базы. Это фракционные стыковочные шлюзы (sot_doors.yml): открываются только своей фракции,
+# неразрушимы и не открепляются. Один шлюз верфи на сторону на грид.
+
+- type: entity
+  parent: SotAirlockShuttleAthena
+  id: SotShipyardDockAthena
+  components:
+  - type: SotShipyardDock
+    side: Athena
+
+- type: entity
+  parent: SotAirlockShuttleReapers
+  id: SotShipyardDockReapers
+  components:
+  - type: SotShipyardDock
+    side: Reapers

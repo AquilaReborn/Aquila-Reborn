@@ -1,0 +1,14 @@
+# Работа выполнена Claude (Anthropic).
+# Маркер зоны проклятия SoT. Ставится в маппинге на плитку (как AtmosFix-маркеры); название и описание: sot-curse.ftl.
+# Действие "Проклясть" срабатывает только в зоне, образованной такими маркерами (см. SotCurseCaster.zoneRule).
+
+- type: entity
+  parent: MarkerBase
+  id: SotCurseZoneMarker
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _Aquila/EventContent/Atlas739/sot_markers.rsi
+      state: curse
+      shader: unshaded
+  - type: SotCurseZone

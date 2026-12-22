@@ -1,0 +1,149 @@
+# Работа выполнена Claude (Anthropic).
+# ==========================================================
+# Двери и стыковочные шлюзы баз SoT с доступом по фракции.
+#
+#   Стыковочные шлюзы (для кораблей и базы):  SotAirlockShuttleAthena / SotAirlockShuttleReapers
+#       Открываются только для своей фракции. Доступ хранится в электронике двери (SotDoorElectronics*),
+#       как у обычных шлюзов, поэтому его можно сменить дверным конфигуратором.
+#   Обычные двери:   SotDoorAthena (деревянная) / SotDoorReapers (металлическая)
+#       Без питания, открываются кликом или касанием, только для своей фракции.
+#   Двери лидера (серебряные):  SotDoorLeaderAthena / SotDoorLeaderReapers
+#       Открываются только лидером своей фракции (одновременно SotAthena и SotFactionLeader, или SotReaper и SotFactionLeader).
+#
+# Все двери и шлюзы неразрушимы: урон их не ломает, их нельзя открутить, сдвинуть (открепить) и удалить РСД.
+# У дверей для этого нет компонентов здоровья и строительства вовсе, у шлюзов порог разрушения убран
+# (шлюз остаётся обычным шлюзом, поэтому разобрать его по схеме строительства инструментами всё же можно).
+#
+# Доступы SoT: Other/sot_access.yml. Текстуры-заготовки (перерисуйте под себя):
+#   _Aquila/EventContent/Atlas739/sot_door_athena.rsi, sot_door_reapers.rsi, sot_door_leader.rsi,
+#   sot_dock_athena.rsi, sot_dock_reapers.rsi
+# ==========================================================
+
+# ---------- Электроника доступа для стыковочных шлюзов ----------
+
+- type: entity
+  parent: DoorElectronics
+  id: SotDoorElectronicsAthena
+  suffix: SoT, Афина, Locked
+  components:
+  - type: AccessReader
+    access: [[ "SotAthena" ]]
+
+- type: entity
+  parent: DoorElectronics
+  id: SotDoorElectronicsReapers
+  suffix: SoT, Жнецы, Locked
+  components:
+  - type: AccessReader
+    access: [[ "SotReaper" ]]
+
+# ---------- Стыковочные шлюзы ----------
+# Не ломаются от урона (thresholds пустой) и не открепляются (Anchorable None): открепление сломало бы стыковку.
+
+- type: entity
+  parent: AirlockShuttle
+  id: SotAirlockShuttleAthena
+  suffix: SoT, Афина, Docking
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/Atlas739/sot_dock_athena.rsi
+  - type: ContainerFill
+    containers:
+      board: [ SotDoorElectronicsAthena ]
+  - type: Destructible
+    thresholds: []
+  - type: Anchorable
+    flags:
+    - None
+
+- type: entity
+  parent: AirlockShuttle
+  id: SotAirlockShuttleReapers
+  suffix: SoT, Жнецы, Docking
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/Atlas739/sot_dock_reapers.rsi
+  - type: ContainerFill
+    containers:
+      board: [ SotDoorElectronicsReapers ]
+  - type: Destructible
+    thresholds: []
+  - type: Anchorable
+    flags:
+    - None
+
+# ---------- Базовая неразрушимая дверь ----------
+# Основа без компонентов здоровья и строительства: не ломается, не разбирается.
+
+- type: entity
+  abstract: true
+  parent: BaseMaterialDoorNavMap
+  id: SotDoorBase
+  components:
+  - type: SotDoorDenyAnimation   # без него клиент падает при отказе в доступе (подробности в компоненте)
+  - type: Door
+    bumpOpen: true
+    denySound:
+      path: /Audio/Machines/airlock_deny.ogg
+  - type: Anchorable
+    flags:
+    - None
+  - type: RCDDeconstructable
+    deconstructable: false
+
+# ---------- Обычные двери ----------
+
+- type: entity
+  parent: SotDoorBase
+  id: SotDoorAthena
+  suffix: SoT, Афина
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/Atlas739/sot_door_athena.rsi
+  - type: Door
+    openSound:
+      path: /Audio/Effects/door_open.ogg
+    closeSound:
+      path: /Audio/Effects/door_close.ogg
+  - type: AccessReader
+    access: [[ "SotAthena" ]]
+
+- type: entity
+  parent: SotDoorBase
+  id: SotDoorReapers
+  suffix: SoT, Жнецы
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/Atlas739/sot_door_reapers.rsi
+  - type: DoorAutoOrient
+  - type: Door
+    openingAnimationTime: 0.6
+    closingAnimationTime: 0.6
+    openSound:
+      path: /Audio/Machines/airlock_open.ogg
+    closeSound:
+      path: /Audio/Machines/airlock_close.ogg
+  - type: AccessReader
+    access: [[ "SotReaper" ]]
+
+# ---------- Двери лидера (серебряные) ----------
+
+- type: entity
+  parent: SotDoorBase
+  id: SotDoorLeaderAthena
+  suffix: SoT, Афина, Лидер
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/Atlas739/sot_door_leader.rsi
+  - type: AccessReader
+    access: [[ "SotAthena", "SotFactionLeader" ]]
+
+- type: entity
+  parent: SotDoorBase
+  id: SotDoorLeaderReapers
+  suffix: SoT, Жнецы, Лидер
+  components:
+  - type: Sprite
+    sprite: _Aquila/EventContent/Atlas739/sot_door_leader.rsi
+  - type: AccessReader
+    access: [[ "SotReaper", "SotFactionLeader" ]]

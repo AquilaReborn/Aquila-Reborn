@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Заглушки: перекрашенные default/gold из Objects/Misc/id_cards.rsi (tgstation d917f4c2a088419d5c3aec7656b7ff8cebd1822e). Заменить финальными спрайтами.",
+  "copyright": "Base placeholders repainted from default/gold in Objects/Misc/id_cards.rsi (tgstation d917f4c2a088419d5c3aec7656b7ff8cebd1822e); SoT repaint by GromPlay739.",
   "size": {
     "x": 32,
     "y": 32

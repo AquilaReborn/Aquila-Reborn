@@ -1,0 +1,33 @@
+# Работа выполнена Claude (Anthropic).
+# ==========================================================
+# Каталог кораблей верфи SoT. У каждой фракции свой список (поле side), категорий нет, только размер.
+#
+# Как добавить корабль:
+#   1) Сделайте карту корабля (грид) с ВНЕШНИМ стыковочным шлюзом (AirlockShuttle) и песочными часами SoT
+#      (например HourglassAthena) с ShuttleLink id. Положите в Resources/Maps/_Aquila/EventContent/Atlas739/SoT/Shuttles/.
+#      ID песочных часов на карте можно оставить любым: при покупке игрок выбирает ID из пула консоли (shipIds),
+#      и он перезаписывает ShuttleLink на корабле.
+#   2) Добавьте сюда прототип sotVessel: side, name/description (ключи локализации в sot-shipyard.ftl),
+#      size (Small | Medium | Large), price (кредиты) и shuttlePath (путь к карте, обязательно с ведущим "/").
+#
+# ВНИМАНИЕ: карты кораблей по путям ниже должны существовать. Если карты нет, покупка вернёт деньги
+# и напишет в лог ошибку загрузки. Стартовый баланс станций фракций 3000 кр. (sot_shop.yml), цены подберите сами.
+# ==========================================================
+
+- type: sotVessel
+  id: SotAthenaSmall
+  side: Athena
+  name: sot-vessel-athena-small-name
+  description: sot-vessel-athena-small-desc
+  size: Small
+  price: 1500
+  shuttlePath: /Maps/_Aquila/EventContent/Atlas739/SoT/Shuttles/Athena/Opolon.yml
+
+- type: sotVessel
+  id: SotReapersSmall
+  side: Reapers
+  name: sot-vessel-reapers-small-name
+  description: sot-vessel-reapers-small-desc
+  size: Small
+  price: 1500
+  shuttlePath: /Maps/_Aquila/EventContent/Atlas739/SoT/Shuttles/Reapers/Opolon.yml

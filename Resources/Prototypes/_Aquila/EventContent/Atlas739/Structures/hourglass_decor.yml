@@ -1,0 +1,19 @@
+- type: entity
+  parent: HourglassSoTBase
+  id: HourglassAthenaDecor
+  suffix: SoT
+  name: песочные часы Афины
+  description: Песочные часы, позволяющие сражаться против Служителей пламени. Это макет.
+  components:
+  - type: Sprite
+    state: athena
+
+- type: entity
+  parent: HourglassSoTBase
+  id: HourglassReapersDecor
+  suffix: SoT
+  name: песочные часы Жнецов
+  description: Песочные часы, позволяющие сражаться против Стражей сокровищ. Это макет.
+  components:
+  - type: Sprite
+    state: reapers
