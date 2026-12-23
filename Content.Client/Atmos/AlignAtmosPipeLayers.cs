@@ -15,7 +15,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using System.Numerics;
-using static Robust.Client.Placement.PlacementManager;
+using static Robust.Client.Placement.PlacementSystem; // Aquila Change
 
 namespace Content.Client.Atmos;
 
@@ -44,7 +44,7 @@ public sealed class AlignAtmosPipeLayers : SnapgridCenter
     private const float GuideRadius = 0.1f;
     private const float GuideOffset = 0.21875f;
 
-    public AlignAtmosPipeLayers(PlacementManager pMan) : base(pMan)
+    public AlignAtmosPipeLayers(PlacementSystem pMan) : base(pMan) // Aquila Change
     {
         IoCManager.InjectDependencies(this);
 

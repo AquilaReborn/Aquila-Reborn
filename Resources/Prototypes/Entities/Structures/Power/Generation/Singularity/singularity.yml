@@ -80,38 +80,39 @@
       tags:
       - GhostOnlyWarp
   - type: Sprite
-    sprite: Structures/Power/Generation/Singularity/singularity_1.rsi
+    sprite: _Aquila/Structures/Power/Generation/Singularity/singularity.rsi # Aquila Change
     layers:
     - map: [ "VisualLevel" ]
       state: singularity_1
+      scale: 0.15,0.15 # Aquila Change
       shader: unshaded
   - type: GenericVisualizer
     visuals:
       enum.SingularityAppearanceKeys.Singularity:
        VisualLevel:
           1:
-            sprite: Structures/Power/Generation/Singularity/singularity_1.rsi
+            sprite: _Aquila/Structures/Power/Generation/Singularity/singularity.rsi # Aquila Change
             state: singularity_1
-            scale: 1.0,1.0
+            scale: 0.15,0.15 # Aquila Change
           2:
-            sprite: Structures/Power/Generation/Singularity/singularity_2.rsi
+            sprite: _Aquila/Structures/Power/Generation/Singularity/singularity.rsi # Aquila Change
             state: singularity_2
-            scale: 1.0,1.0
+            scale: 0.45,0.45 # Aquila Change
           3:
-            sprite: Structures/Power/Generation/Singularity/singularity_3.rsi
+            sprite: _Aquila/Structures/Power/Generation/Singularity/singularity.rsi # Aquila Change
             state: singularity_3
-            scale: 1.0,1.0
+            scale: 0.75,0.75 # Aquila Change
           4:
-            sprite: Structures/Power/Generation/Singularity/singularity_4.rsi
+            sprite: _Aquila/Structures/Power/Generation/Singularity/singularity.rsi # Aquila Change
             state: singularity_4
-            scale: 1.0,1.0
+            scale: 1.05,1.05 # Aquila Change
           5:
-            sprite: Structures/Power/Generation/Singularity/singularity_5.rsi
+            sprite: _Aquila/Structures/Power/Generation/Singularity/singularity.rsi # Aquila Change
             state: singularity_5
-            scale: 1.5,1.5
+            scale: 2.025,2.025 # Aquila Change
           6:
-            sprite: Structures/Power/Generation/Singularity/singularity_6.rsi
+            sprite: _Aquila/Structures/Power/Generation/Singularity/singularity.rsi # Aquila Change
             state: singularity_6
-            scale: .9,.9
+            scale: 1.485,1.485 # Aquila Change
   - type: SupermatterImmune # Goobstation
   - type: ContainmentFieldIgnore # goob

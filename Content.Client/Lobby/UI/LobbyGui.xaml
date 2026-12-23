@@ -44,6 +44,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                             <CheckBox Name="AutoRecordReplay" Access="Public" VerticalAlignment="Center"
                                       Text="{Loc 'aquila-lobby-auto-record-replay'}"
                                       ToolTip="{Loc 'aquila-lobby-auto-record-replay-tooltip'}" />
+                            <!-- Aquila Change -->
+                            <Button Name="UserIdButton" Access="Public" Text="{Loc 'user-id-button'}" />
                         </BoxContainer>
                     </BoxContainer>
                 </Control>

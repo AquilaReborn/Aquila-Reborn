@@ -25,6 +25,7 @@ namespace Content.Client.Lobby.UI
             LobbyBackground.SetMarkup(Loc.GetString("lobby-state-background-no-background-text")); // Goobstation
 
             InitializeGoob(); // Goob
+            InitializeAquilaUserId(); // Aquila Change
 
             CollapseButton.OnPressed += _ => TogglePanel(false);
             ExpandButton.OnPressed += _ => TogglePanel(true);

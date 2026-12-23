@@ -45,10 +45,10 @@ public abstract class SharedFovSystem : EntitySystem
         if (target == viewer.Owner)
             return false;
 
-        if (!TryComp<TransformComponent>(viewer.Owner, out var viewerXform))
+        if (!TryComp(viewer.Owner, out TransformComponent? viewerXform))
             return false;
 
-        if (!TryComp<TransformComponent>(target, out var targetXform))
+        if (!TryComp(target, out TransformComponent? targetXform))
             return false;
 
         if (viewerXform.MapID != targetXform.MapID)
@@ -224,7 +224,7 @@ public abstract class SharedFovSystem : EntitySystem
                 return true;
             }
 
-            if (!TryComp<TransformComponent>(current, out var xform))
+            if (!TryComp(current, out TransformComponent? xform))
                 return false;
 
             current = xform.ParentUid;

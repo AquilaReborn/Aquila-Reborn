@@ -179,7 +179,7 @@ public sealed partial class SwitchableOverlayComponentTogglerSystem : EntitySyst
     {
         foreach (var entry in registry.Values)
         {
-            if (!EntityManager.HasComponent(target, entry.Component.GetType()))
+            if (!HasComp(target, entry.Component.GetType()))
                 return false;
         }
 
@@ -212,7 +212,7 @@ public sealed partial class SwitchableOverlayComponentTogglerSystem : EntitySyst
 
     private bool TryGetSwitchableOverlay(EntityUid uid, out SwitchableVisionOverlayComponent overlay)
     {
-        foreach (var component in EntityManager.GetComponents(uid))
+        foreach (var component in AllComps(uid))
         {
             if (component is SwitchableVisionOverlayComponent switchable)
             {
