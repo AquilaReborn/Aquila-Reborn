@@ -178,7 +178,7 @@
   description: "A suit that protects against radiation. The label reads, 'Made with lead. Please do not consume insulation.'"
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Suits/rad.rsi
+    sprite: _Aquila/Clothing/OuterClothing/Suits/rad.rsi # Aquila Change
   - type: Armor
     coverage:
     - Chest
@@ -194,7 +194,7 @@
         Heat: 0.85
         Radiation: 0.01
   - type: Clothing
-    sprite: Clothing/OuterClothing/Suits/rad.rsi
+    sprite: _Aquila/Clothing/OuterClothing/Suits/rad.rsi # Aquila Change
   - type: ZombificationResistance # Goobstation - Zombies
     zombificationResistanceCoefficient: 0.50
   - type: GroupExamine

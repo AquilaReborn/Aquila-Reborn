@@ -186,9 +186,9 @@
   description: A hood of the hazmat suit, designed for protection from high radioactivity.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hoods/rad.rsi
+    sprite: _Aquila/Clothing/Head/Hoods/rad.rsi # Aquila Change
   - type: Clothing
-    sprite: Clothing/Head/Hoods/rad.rsi
+    sprite: _Aquila/Clothing/Head/Hoods/rad.rsi # Aquila Change
   - type: Armor
     coverage:
     - Head
