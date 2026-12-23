@@ -1008,30 +1008,6 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -5.5,-2.5
       parent: 1
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 130
-    components:
-    - type: Transform
-      pos: -0.65042365,0.72675455
-      parent: 1
-  - uid: 131
-    components:
-    - type: Transform
-      pos: -0.52338564,0.6228485
-      parent: 1
-  - uid: 132
-    components:
-    - type: Transform
-      pos: -0.38479936,0.49585235
-      parent: 1
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 133
-    components:
-    - type: Transform
-      pos: 1.5317518,0.54203284
-      parent: 1
 - proto: OxygenCanister
   entities:
   - uid: 134

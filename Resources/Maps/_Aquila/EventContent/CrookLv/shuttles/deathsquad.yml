@@ -1846,38 +1846,6 @@ entities:
       parent: 1
     - type: Label
       currentLabel: Шаттл "Спаситель"
-- proto: AquilaMapBaseMachine
-  entities:
-  - uid: 270
-    components:
-    - type: Transform
-      pos: -5.5,-4.5
-      parent: 1
-  - uid: 271
-    components:
-    - type: Transform
-      pos: -5.5,-3.5
-      parent: 1
-  - uid: 272
-    components:
-    - type: Transform
-      pos: -5.5,-2.5
-      parent: 1
-  - uid: 273
-    components:
-    - type: Transform
-      pos: 6.5,-4.5
-      parent: 1
-  - uid: 274
-    components:
-    - type: Transform
-      pos: 6.5,-3.5
-      parent: 1
-  - uid: 275
-    components:
-    - type: Transform
-      pos: 6.5,-2.5
-      parent: 1
 - proto: JetpackBlackFilled
   entities:
   - uid: 276

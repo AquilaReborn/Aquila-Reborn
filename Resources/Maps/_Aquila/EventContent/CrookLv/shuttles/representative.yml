@@ -399,13 +399,6 @@ entities:
     - type: Transform
       pos: -3.9614277,4.7377863
       parent: 1
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 20
-    components:
-    - type: Transform
-      pos: -4.2860165,4.590294
-      parent: 1
 - proto: CableApcExtension
   entities:
   - uid: 21
@@ -876,13 +869,6 @@ entities:
     - type: Transform
       pos: -5.5,1.5
       parent: 1
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 105
-    components:
-    - type: Transform
-      pos: -5.514189,1.9217536
-      parent: 1
 - proto: GeneratorBasic15kW
   entities:
   - uid: 106
@@ -971,18 +957,6 @@ entities:
     components:
     - type: Transform
       pos: 1.5,-3.5
-      parent: 1
-- proto: AquilaMapBaseMachine
-  entities:
-  - uid: 120
-    components:
-    - type: Transform
-      pos: 3.5,1.5
-      parent: 1
-  - uid: 121
-    components:
-    - type: Transform
-      pos: 3.5,2.5
       parent: 1
 - proto: KitchenMicrowave
   entities:

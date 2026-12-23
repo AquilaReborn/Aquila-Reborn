@@ -968,14 +968,6 @@ entities:
     - type: Transform
       pos: -0.5,4.5
       parent: 1
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 159
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: 0.51137114,-0.40650654
-      parent: 1
 - proto: TableReinforced
   entities:
   - uid: 99

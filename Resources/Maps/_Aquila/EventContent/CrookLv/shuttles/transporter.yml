@@ -1599,7 +1599,6 @@ entities:
           - 198
           - 197
           - 196
-          - 194
           - 195
           - 199
         paper_label: !type:ContainerSlot
@@ -2338,15 +2337,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 2.5,2.5
       parent: 1
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 194
-    components:
-    - type: Transform
-      parent: 193
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
 - proto: WindoorSecure
   entities:
   - uid: 317

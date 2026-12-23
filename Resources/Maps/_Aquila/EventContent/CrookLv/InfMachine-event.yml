@@ -4372,12 +4372,6 @@ entities:
     - type: Transform
       pos: -27.5,38.5
       parent: 2
-- proto: ActionToggleLight
-  entities:
-  - uid: 23
-    components:
-    - type: Transform
-      parent: 22
 - proto: AirCanister
   entities:
   - uid: 24
@@ -35952,55 +35946,6 @@ entities:
           ents:
           - 6118
           - 6119
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 22
-    components:
-    - type: Transform
-      pos: -21.523691,-48.452362
-      parent: 2
-    - type: UnpoweredFlashlight
-      toggleActionEntity: 23
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          showEnts: False
-          occludes: True
-          ent: null
-        toggleable-clothing: !type:ContainerSlot
-          showEnts: False
-          occludes: True
-          ent: null
-        storagebase: !type:Container
-          showEnts: False
-          occludes: True
-          ents: []
-        actions: !type:Container
-          showEnts: False
-          occludes: True
-          ents:
-          - 23
-    - type: GroupExamine
-      group:
-      - hoverMessage: ""
-        contextText: verb-examine-group-other
-        icon: /Textures/Interface/examine-star.png
-        components:
-        - Armor
-        - ClothingSpeedModifier
-        entries:
-        - message: >-
-            Обеспечивает следующую защиту:
-
-            - [color=yellow]Shock[/color] урон снижается на [color=lightblue]30%[/color].
-
-            - [color=yellow]Caustic[/color] урон снижается на [color=lightblue]30%[/color].
-
-            - [color=orange]Урон от взрыва[/color] [color=white]содержимому[/color] уменьшен на [color=lightblue]10%[/color].
-          priority: 0
-          component: Armor
-        title: null
-    - type: ActionsContainer
 - proto: ClothingHandsTacticalMaidGloves
   entities:
   - uid: 6123
@@ -36029,56 +35974,6 @@ entities:
     - type: Transform
       pos: -17.89067,26.99502
       parent: 2
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 6131
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: 54.68255,-10.491792
-      parent: 2
-    - type: CollisionWake
-      enabled: False
-    - type: GroupExamine
-      group:
-      - hoverMessage: ""
-        contextText: verb-examine-group-other
-        icon: /Textures/Interface/examine-star.png
-        components:
-        - Armor
-        - ClothingSpeedModifier
-        entries:
-        - message: Понижает вашу скорость на [color=yellow]25%[/color].
-          priority: 0
-          component: ClothingSpeedModifier
-        - message: >-
-            Обеспечивает следующую защиту:
-
-            - [color=yellow]Blunt[/color] урон снижается на [color=lightblue]45%[/color].
-
-            - [color=yellow]Slash[/color] урон снижается на [color=lightblue]45%[/color].
-
-            - [color=yellow]Piercing[/color] урон снижается на [color=lightblue]5%[/color].
-
-            - [color=yellow]Caustic[/color] урон снижается на [color=lightblue]90%[/color].
-
-            - [color=yellow]Heat[/color] урон снижается на [color=lightblue]70%[/color].
-
-            - [color=yellow]Cold[/color] урон снижается на [color=lightblue]55%[/color].
-
-            - [color=yellow]Radiation[/color] урон снижается на [color=lightblue]70%[/color].
-
-            - [color=yellow]Shock[/color] урон снижается на [color=lightblue]50%[/color].
-
-            - [color=deepskyblue]Stamina[/color] урон снижается на [color=lightblue]15%[/color].
-
-            [color=lightblue]Понижает шанс заражения на 25%[/color]
-
-            - [color=orange]Урон от взрыва[/color] уменьшен на [color=lightblue]90%[/color].
-          priority: 0
-          component: Armor
-        title: null
-    - type: Conveyed
 - proto: ClothingUniformJumpskirtTacticalMaid
   entities:
   - uid: 6132
@@ -36523,7 +36418,6 @@ entities:
           occludes: True
           ents:
           - 6121
-          - 6122
         paper_label: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -36696,13 +36590,6 @@ entities:
     - type: Transform
       pos: 21.5,-36.5
       parent: 2
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 6226
-    components:
-    - type: Transform
-      pos: 3.7456641,25.18597
-      parent: 2
 - proto: CyberPen
   entities:
   - uid: 6227
@@ -36786,13 +36673,6 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 0.16361183,25.670809
       parent: 2
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 6240
-    components:
-    - type: Transform
-      pos: 5.3372917,25.559837
-      parent: 2
 - proto: DurandHarness
   entities:
   - uid: 6241
@@ -36849,39 +36729,6 @@ entities:
     - type: Transform
       pos: -35.5,-17.5
       parent: 2
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 6251
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -51.677986,11.479018
-      parent: 2
-    - type: CollisionWake
-      enabled: False
-    - type: Conveyed
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 6252
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -50.609238,11.507134
-      parent: 2
-    - type: CollisionWake
-      enabled: False
-    - type: Conveyed
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 6253
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -52.957676,11.479018
-      parent: 2
-    - type: CollisionWake
-      enabled: False
-    - type: Conveyed
 - proto: FoodBanana
   entities:
   - uid: 6254
@@ -36963,13 +36810,6 @@ entities:
     components:
     - type: Transform
       pos: 30.648605,19.69867
-      parent: 2
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 6269
-    components:
-    - type: Transform
-      pos: -46.52066,14.6682205
       parent: 2
 - proto: FrezonCanister
   entities:
@@ -39693,13 +39533,6 @@ entities:
     components:
     - type: Transform
       pos: 0.016935289,25.086523
-      parent: 2
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 6661
-    components:
-    - type: Transform
-      pos: 19.518202,16.364147
       parent: 2
 - proto: Paper
   entities:
@@ -46978,20 +46811,6 @@ entities:
     - type: CollisionWake
       enabled: False
     - type: Conveyed
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 7920
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -29.913393,-31.918703
-      parent: 2
-  - uid: 7921
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -15.443491,-55.51405
-      parent: 2
 - proto: RipleyHarness
   entities:
   - uid: 7922
@@ -48529,17 +48348,6 @@ entities:
     - type: Transform
       pos: 13.872154,-11.383007
       parent: 2
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 12698
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 0.5,70.5
-      parent: 2
-    missingComponents:
-    - Gun
-    - GunSignalControl
 - proto: SpaceHeaterEnabled
   entities:
   - uid: 8206
@@ -48551,20 +48359,6 @@ entities:
     components:
     - type: Transform
       pos: -10.5,-11.5
-      parent: 2
-- proto: AquilaMapBaseStructure
-  entities:
-  - uid: 12762
-    components:
-    - type: Transform
-      pos: -0.5,48.5
-      parent: 2
-- proto: AquilaMapBaseStructure
-  entities:
-  - uid: 12761
-    components:
-    - type: Transform
-      pos: -3.5,49.5
       parent: 2
 - proto: SpawnMobCarp
   entities:
@@ -49140,44 +48934,6 @@ entities:
     - type: Transform
       pos: -1.5,46.5
       parent: 2
-- proto: AquilaMapBaseStructure
-  entities:
-  - uid: 8284
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -32.5,-12.5
-      parent: 2
-  - uid: 8285
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -38.5,-12.5
-      parent: 2
-- proto: AquilaMapBaseStructure
-  entities:
-  - uid: 8286
-    components:
-    - type: Transform
-      pos: -38.5,-26.5
-      parent: 2
-  - uid: 8287
-    components:
-    - type: Transform
-      pos: -32.5,-26.5
-      parent: 2
-  - uid: 8288
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -40.5,-24.5
-      parent: 2
-  - uid: 8289
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -38.5,-8.5
-      parent: 2
 - proto: SubstationBasic
   entities:
   - uid: 8290
@@ -49496,15 +49252,6 @@ entities:
     - type: Transform
       pos: 49.5,15.5
       parent: 2
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 6122
-    components:
-    - type: Transform
-      parent: 6120
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
 - proto: SyndicateWhistle
   entities:
   - uid: 6119

@@ -2327,40 +2327,6 @@ entities:
       canCollide: False
     - type: InsideEntityStorage
       storage: 324
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 342
-    components:
-    - type: Transform
-      parent: 340
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 340
-  - uid: 350
-    components:
-    - type: Transform
-      parent: 348
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 348
-  - uid: 358
-    components:
-    - type: Transform
-      parent: 356
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 356
-  - uid: 366
-    components:
-    - type: Transform
-      parent: 364
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 364
 - proto: ClothingShoesBootsJackFilled
   entities:
   - uid: 376
@@ -4353,7 +4319,6 @@ entities:
           occludes: True
           ents:
           - 344
-          - 342
           - 341
           - 347
           - 343
@@ -4379,7 +4344,6 @@ entities:
           occludes: True
           ents:
           - 353
-          - 350
           - 352
           - 351
           - 355
@@ -4402,7 +4366,6 @@ entities:
           - 362
           - 361
           - 357
-          - 358
   - uid: 364
     components:
     - type: Transform
@@ -4420,7 +4383,6 @@ entities:
           - 371
           - 367
           - 365
-          - 366
 - proto: NitrogenTankFilled
   entities:
   - uid: 346
@@ -4646,20 +4608,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: 1.5,8.5
       parent: 1
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 687
-    components:
-    - type: Transform
-      parent: 686
-    - type: Physics
-      canCollide: False
-  - uid: 689
-    components:
-    - type: Transform
-      parent: 688
-    - type: Physics
-      canCollide: False
 - proto: PoweredlightRed
   entities:
   - uid: 690
@@ -5011,17 +4959,7 @@ entities:
       pos: -0.5,8.5
       parent: 1
     - type: DeviceLinkSource
-      linkedPorts:
-        688:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - Trigger
-        686:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - Trigger
+      linkedPorts: {}
     - type: Fixtures
       fixtures: {}
   - uid: 748
@@ -5170,48 +5108,6 @@ entities:
     - type: Transform
       pos: -2.5,-14.5
       parent: 1
-- proto: AquilaMapBaseItem
-  entities:
-  - uid: 686
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 4.5,9.5
-      parent: 1
-    - type: ContainerContainer
-      containers:
-        machine_board: !type:Container
-          showEnts: False
-          occludes: True
-          ents: []
-        machine_parts: !type:Container
-          showEnts: False
-          occludes: True
-          ents: []
-        cell_slot: !type:ContainerSlot
-          showEnts: False
-          occludes: True
-          ent: 687
-  - uid: 688
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -3.5,9.5
-      parent: 1
-    - type: ContainerContainer
-      containers:
-        machine_board: !type:Container
-          showEnts: False
-          occludes: True
-          ents: []
-        machine_parts: !type:Container
-          showEnts: False
-          occludes: True
-          ents: []
-        cell_slot: !type:ContainerSlot
-          showEnts: False
-          occludes: True
-          ent: 689
 - proto: Catwalk
   entities:
   - uid: 758
