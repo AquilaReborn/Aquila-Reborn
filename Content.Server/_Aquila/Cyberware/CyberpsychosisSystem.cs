@@ -86,7 +86,7 @@ public sealed class CyberpsychosisSystem : SharedCyberpsychosisSystem
     }
 
     /// <summary>
-    /// Глушит приступы на время и обрывает начавшийся приступ ярости.
+    /// Глушит приступы на время.
     /// </summary>
     public void Suppress(Entity<CyberpsychosisComponent?> ent, TimeSpan time)
     {
@@ -102,7 +102,6 @@ public sealed class CyberpsychosisSystem : SharedCyberpsychosisSystem
 
         ent.Comp.Suppressed = true;
         Dirty(ent.Owner, ent.Comp);
-        RemCompDeferred<CyberpsychosisRampageComponent>(ent);
         ShowMessage(ent, SuppressedMessage);
     }
 
@@ -142,7 +141,6 @@ public sealed class CyberpsychosisSystem : SharedCyberpsychosisSystem
             return;
 
         RemCompDeferred<CyberpsychosisComponent>(uid);
-        RemCompDeferred<CyberpsychosisRampageComponent>(uid);
         ShowMessage(uid, CuredMessage);
         _adminLog.Add(LogType.Action, LogImpact.Medium, $"{ToPrettyString(uid):player} was cured of cyberpsychosis");
 

@@ -1,7 +1,7 @@
 namespace Content.Server._Aquila.Psychosis.Components;
 
 /// <summary>
-/// Тот, кому мерещатся воображаемые друзья или кто носит в себе энграммы.
+/// Тот, кому мерещатся воображаемые друзья.
 /// </summary>
 [RegisterComponent, AutoGenerateComponentPause, Access(typeof(ImaginaryFriendSystem))]
 public sealed partial class ImaginaryFriendOwnerComponent : Component

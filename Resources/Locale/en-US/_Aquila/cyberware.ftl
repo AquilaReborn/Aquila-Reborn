@@ -83,22 +83,6 @@ entity-effect-guidebook-bleed-out =
 
 cyberpsychosis-breakdown-enter = Something inside you snaps. The world turns red, and the people around you no longer look like people. You are a cyberpsycho: the hardware is in control, and the crew and security are free to stop you by any means.
 cyberpsychosis-breakdown-examine = [color=red]{CAPITALIZE(SUBJECT($target))} stares straight through you with empty, unblinking eyes, and the implants under {POSS-ADJ($target)} skin flicker and spark. Something is very wrong with {OBJECT($target)}.[/color]
-cyberpsychosis-breakdown-rampage = Your body no longer obeys you. Your hands reach for a weapon on their own!
-
-cyberpsychosis-breakdown-warcry-1 = You are all... you are all the same! Stay back!
-cyberpsychosis-breakdown-warcry-2 = I can see what you really are!
-cyberpsychosis-breakdown-warcry-3 = Target acquired. Eliminate.
-cyberpsychosis-breakdown-warcry-4 = Stop it! Stop looking at me!
-
-cyberpsychosis-breakdown-paranoia-1 = They are watching me. All of them.
-cyberpsychosis-breakdown-paranoia-2 = That is not your face. Take it off!
-cyberpsychosis-breakdown-paranoia-3 = Who sent you?
-cyberpsychosis-breakdown-paranoia-4 = I can hear you whispering behind my back.
-
-cyberpsychosis-breakdown-machine-1 = Error... error... rebooting...
-cyberpsychosis-breakdown-machine-2 = Flesh is weak. Steel is forever.
-cyberpsychosis-breakdown-machine-3 = I cannot feel my hands anymore. Only the signal.
-cyberpsychosis-breakdown-machine-4 = Noise... so much noise in my head...
 
 ## Cyberpsychosis treatment
 

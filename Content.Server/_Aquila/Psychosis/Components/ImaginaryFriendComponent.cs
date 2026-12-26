@@ -9,7 +9,7 @@ namespace Content.Server._Aquila.Psychosis.Components;
 public sealed partial class ImaginaryFriendComponent : Component
 {
     /// <summary>
-    /// Тот, кому мерещится друг. Пусто, пока энграмма заперта в чипе.
+    /// Тот, кому мерещится друг.
     /// </summary>
     [ViewVariables]
     public new EntityUid? Owner;
@@ -39,7 +39,7 @@ public sealed partial class ImaginaryFriendComponent : Component
     public LocId AppearedMessage = "imaginary-friend-appeared";
 
     /// <summary>
-    /// Глушит ли друга галоперидол и лечит ли его нейролептин. Энграммам лекарства не страшны.
+    /// Глушит ли друга галоперидол и лечит ли его нейролептин.
     /// </summary>
     [DataField]
     public bool AffectedByMedicine = true;

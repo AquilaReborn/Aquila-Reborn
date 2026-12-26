@@ -150,43 +150,11 @@
     sounds:
       collection: Paracusia
   episodes:
-  - weight: 5
-    effects:
-    - !type:ForceSay
-      messages:
-      - cyberpsychosis-breakdown-warcry-1
-      - cyberpsychosis-breakdown-warcry-2
-      - cyberpsychosis-breakdown-warcry-3
-      - cyberpsychosis-breakdown-warcry-4
-    - !type:PopupMessage
-      messages:
-      - cyberpsychosis-breakdown-rampage
-      visualType: LargeCaution
-    - !type:CyberpsychosisRampage
-      duration: 20
-      components:
-      - type: HTN
-        rootTask:
-          task: SimpleHumanoidHostileCompound
   - weight: 2
     effects:
-    - !type:ForceSay
-      messages:
-      - cyberpsychosis-breakdown-paranoia-1
-      - cyberpsychosis-breakdown-paranoia-2
-      - cyberpsychosis-breakdown-paranoia-3
-      - cyberpsychosis-breakdown-paranoia-4
     - !type:Jitter
       amplitude: 6
       time: 3
-  - weight: 1
-    effects:
-    - !type:ForceSay
-      messages:
-      - cyberpsychosis-breakdown-machine-1
-      - cyberpsychosis-breakdown-machine-2
-      - cyberpsychosis-breakdown-machine-3
-      - cyberpsychosis-breakdown-machine-4
   - weight: 1
     effects:
     - !type:Emote

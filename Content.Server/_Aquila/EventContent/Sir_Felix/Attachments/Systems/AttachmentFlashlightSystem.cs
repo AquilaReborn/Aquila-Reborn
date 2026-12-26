@@ -152,7 +152,6 @@ namespace Content.Server._Aquila.EventContent.Sir_Felix.Attachments.Systems
             {
                 return;
             }
-            var chargeFraction = _battery.GetChargeLevel(battery.Value.AsNullable());
             if (!TryComp<HandheldLightComponent>(uid.Owner, out var handheld))
             {
                 return;

@@ -1,13 +1,11 @@
 using Content.Goobstation.Shared.Vehicles;
 using Content.Server.NPC.HTN;
 using Content.Shared.Buckle.Components;
-using Content.Shared.Mobs.Systems;
 
 namespace Content.Goobstation.Server.Aquila.Vehicles;
 
 public sealed partial class VehicleAiControlSystem : EntitySystem
 {
-    [Dependency] private MobStateSystem _mobState = default!;
 
     public override void Initialize()
     {

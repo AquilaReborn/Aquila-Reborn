@@ -19,7 +19,7 @@ using Robust.Shared.Timing;
 namespace Content.Server._Aquila.Psychosis;
 
 /// <summary>
-/// Воображаемые друзья и энграммы: призрачные спутники, которых видит и слышит только их хозяин.
+/// Воображаемые друзья: призрачные спутники, которых видит и слышит только их хозяин.
 /// Спутники одного хозяина смотрят его глазами, поэтому видят и слышат друг друга.
 /// </summary>
 public sealed class ImaginaryFriendSystem : EntitySystem
@@ -131,7 +131,7 @@ public sealed class ImaginaryFriendSystem : EntitySystem
     }
 
     /// <summary>
-    /// Есть ли у существа воображаемый друг, которого лечат лекарства. Энграммы не считаются.
+    /// Есть ли у существа воображаемый друг, которого лечат лекарства.
     /// </summary>
     public bool HasImaginaryFriend(EntityUid owner)
     {
@@ -148,7 +148,7 @@ public sealed class ImaginaryFriendSystem : EntitySystem
     }
 
     /// <summary>
-    /// Убирает у существа всех воображаемых друзей, которых лечат лекарства. Энграммы остаются.
+    /// Убирает у существа всех воображаемых друзей, которых лечат лекарства.
     /// </summary>
     public void Cure(EntityUid owner)
     {

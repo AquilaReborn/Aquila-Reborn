@@ -87,22 +87,6 @@ entity-effect-guidebook-bleed-out =
 
 cyberpsychosis-breakdown-enter = Что-то внутри щёлкает и ломается. Мир заливает красным, а люди вокруг больше не похожи на людей. Вы киберпсихопат: железо управляет вами, и экипаж со службой безопасности вправе остановить вас любой ценой.
 cyberpsychosis-breakdown-examine = [color=red]Пустой немигающий взгляд смотрит сквозь вас, а импланты под кожей мерцают и искрят. Похоже, этот человек совсем не в себе.[/color]
-cyberpsychosis-breakdown-rampage = Тело больше не слушается. Руки сами тянутся к оружию!
-
-cyberpsychosis-breakdown-warcry-1 = Вы все... вы все одинаковые! Не подходите!
-cyberpsychosis-breakdown-warcry-2 = Я вижу, кто вы на самом деле!
-cyberpsychosis-breakdown-warcry-3 = Цель обнаружена. Устранить.
-cyberpsychosis-breakdown-warcry-4 = Хватит! Хватит смотреть на меня!
-
-cyberpsychosis-breakdown-paranoia-1 = Они следят за мной. Все они.
-cyberpsychosis-breakdown-paranoia-2 = Это не ваше лицо. Снимите его!
-cyberpsychosis-breakdown-paranoia-3 = Кто вас прислал?
-cyberpsychosis-breakdown-paranoia-4 = Я слышу, как вы шепчетесь у меня за спиной.
-
-cyberpsychosis-breakdown-machine-1 = Ошибка... ошибка... перезагрузка...
-cyberpsychosis-breakdown-machine-2 = Мясо слабое. Железо вечно.
-cyberpsychosis-breakdown-machine-3 = Я больше не чувствую своих рук. Только сигнал.
-cyberpsychosis-breakdown-machine-4 = Шум... в голове столько шума...
 
 ent-CyberpsychosisDisguiseOperative = враждебный оперативник
     .desc = { "" }

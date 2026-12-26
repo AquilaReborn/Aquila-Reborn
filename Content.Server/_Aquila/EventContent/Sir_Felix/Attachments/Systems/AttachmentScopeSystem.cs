@@ -28,7 +28,7 @@ namespace Content.Server._Aquila.EventContent.Sir_Felix.Attachments.Systems
                 return;
             attachmentComponent.Weapon = args.Weapon;
             var eyeoff = EnsureComp<EyeCursorOffsetComponent>(args.Weapon);
-            var wield = EnsureComp<CursorOffsetRequiresWieldComponent>(args.Weapon);
+            EnsureComp<CursorOffsetRequiresWieldComponent>(args.Weapon);
             eyeoff.MaxOffset = component.MaxOffset;
             eyeoff.PvsIncrease = component.PvsIncrease;
             eyeoff.OffsetSpeed = component.OffsetSpeed;

@@ -21,7 +21,7 @@ public sealed class WOUParasiteHostSystem : EntitySystem
     {
         base.Update(frameTime);
         var query = EntityQueryEnumerator<WOUParasiteModeComponent, GuardianComponent>();
-        while (query.MoveNext(out var parasite, out _, out var guardian))
+        while (query.MoveNext(out _, out _, out var guardian))
         {
             if (guardian.Host is not { } host || !Exists(host)) continue;
             if (!HasComp<RemoteHoloParasiteHostComponent>(host)) continue;
