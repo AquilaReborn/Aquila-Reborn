@@ -18,7 +18,7 @@ public sealed partial class Loadout : IEquatable<Loadout>
     {
         if (ReferenceEquals(null, other)) return false;
         if (ReferenceEquals(this, other)) return true;
-        return Prototype.Equals(other.Prototype);
+        return Prototype.Equals(other.Prototype) && ReplaceOld == other.ReplaceOld; // Aquila Change
     }
 
     public override bool Equals(object? obj)
@@ -28,6 +28,6 @@ public sealed partial class Loadout : IEquatable<Loadout>
 
     public override int GetHashCode()
     {
-        return Prototype.GetHashCode();
+        return HashCode.Combine(Prototype, ReplaceOld); // Aquila Change
     }
 }

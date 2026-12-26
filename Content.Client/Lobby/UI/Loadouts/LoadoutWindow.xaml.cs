@@ -91,6 +91,7 @@ public sealed partial class LoadoutWindow : FancyWindow
                 {
                     OnLoadoutUnpressed?.Invoke(group, args);
                 };
+                AttachPersonalReplaceEvents(group, container); // Aquila Change
             }
         }
     }

@@ -1260,6 +1260,7 @@ namespace Content.Client.Lobby.UI
                 ReloadPreview();
             };
 
+            _loadoutWindow.OnReplaceToggled += (group, proto, replace) => SetPersonalLoadoutReplace(roleLoadout, group, proto, replace); // Aquila Change
             JobOverride = jobProto;
             ReloadPreview();
 

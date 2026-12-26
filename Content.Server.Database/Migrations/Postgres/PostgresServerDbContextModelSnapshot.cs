@@ -1185,6 +1185,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("integer")
                         .HasColumnName("profile_loadout_group_id");
 
+                    b.Property<bool?>("ReplaceOld")
+                        .HasColumnType("boolean")
+                        .HasColumnName("replace_old");
+
                     b.HasKey("Id")
                         .HasName("PK_profile_loadout");
 

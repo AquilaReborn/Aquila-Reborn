@@ -252,6 +252,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
                 OnLoadoutUnpressed?.Invoke(proto.ID);
         };
 
+        SetupPersonalReplaceUI(proto, cont, loadout, enabled, collection); // Aquila Change
         return cont;
     }
 }

@@ -259,6 +259,7 @@ namespace Content.Server.Database
                         groupLoadouts.Add(new Loadout()
                         {
                             Prototype = profLoadout.LoadoutName,
+                            ReplaceOld = profLoadout.ReplaceOld, // Aquila Change
                         });
                     }
                 }
@@ -369,6 +370,7 @@ namespace Content.Server.Database
                         profileGroup.Loadouts.Add(new ProfileLoadout()
                         {
                             LoadoutName = loadout.Prototype,
+                            ReplaceOld = loadout.ReplaceOld, // Aquila Change
                         });
                     }
 

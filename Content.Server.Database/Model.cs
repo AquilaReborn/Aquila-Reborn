@@ -582,6 +582,13 @@ namespace Content.Server.Database
         /// </summary>
         public string LoadoutName { get; set; } = string.Empty;
 
+        // Aquila Change start PersonalLoadoutReplace
+        /// <summary>
+        /// Удалять ли старую вещь при замене в персональном лоадауте. Null означает значение по умолчанию из прототипа.
+        /// </summary>
+        public bool? ReplaceOld { get; set; }
+        // Aquila Change end PersonalLoadoutReplace
+
         /*
          * Insert extra data here like custom descriptions or colors or whatever.
          */

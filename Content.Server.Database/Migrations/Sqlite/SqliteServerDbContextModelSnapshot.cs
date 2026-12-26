@@ -1120,6 +1120,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("profile_loadout_group_id");
 
+                    b.Property<bool?>("ReplaceOld")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("replace_old");
+
                     b.HasKey("Id")
                         .HasName("PK_profile_loadout");
 

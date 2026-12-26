@@ -9,9 +9,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Aquila.PersonalLoadouts;
 
 /// <summary>
-/// Выдаёт личные вещи из лоадаута. Личная вещь занимает слот, а то, что в нём было,
-/// убирается в рюкзак или в руки, а не падает на пол. Если у лоадаута указан
-/// <see cref="LoadoutPrototype.Replace"/>, старая вещь без содержимого удаляется.
+/// Выдаёт личные вещи из лоадаута. Личная вещь занимает слот, а старая вещь удаляется,
+/// если выбрано удаление, иначе убирается в рюкзак или руки, а не падает на пол.
+/// Вещь с содержимым не удаляется. Если игрок не переопределил поведение в профиле,
+/// значение по умолчанию берётся из <see cref="LoadoutPrototype.Replace"/>.
 /// Вещи из зависимых слотов (карманы, ID) после замены возвращаются на место.
 /// </summary>
 public sealed class PersonalLoadoutSystem : EntitySystem
@@ -41,10 +42,12 @@ public sealed class PersonalLoadoutSystem : EntitySystem
             if (!_prototype.Resolve(item.Prototype, out var proto))
                 continue;
 
-            if (_prototype.Resolve(proto.StartingGear, out var startingGear))
-                Equip(uid, proto.ID, startingGear, proto.Replace);
+            var replace = item.ReplaceOld ?? proto.Replace;
 
-            Equip(uid, proto.ID, proto, proto.Replace);
+            if (_prototype.Resolve(proto.StartingGear, out var startingGear))
+                Equip(uid, proto.ID, startingGear, replace);
+
+            Equip(uid, proto.ID, proto, replace);
         }
     }
 
