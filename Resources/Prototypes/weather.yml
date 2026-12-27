@@ -117,9 +117,13 @@
 
 - type: weather
   id: SnowfallLight
-  sprite:
-    sprite: /Textures/Effects/weather.rsi
-    state: snowfall_light
+  # Aquila Change start
+  # sprite:
+  #   sprite: /Textures/Effects/weather.rsi
+  #   state: snowfall_light
+  sprite: /Textures/_Aquila/Effects/Weather/snowfall_light.png
+  # Aquila Change end
+  scrollSpeed: -0.4, -0.75 # Aquila Change
   sound:
     path: /Audio/Effects/Weather/snowstorm_weak.ogg
     params:
@@ -128,9 +132,14 @@
 
 - type: weather
   id: SnowfallMedium
-  sprite:
-    sprite: /Textures/Effects/weather.rsi
-    state: snowfall_med
+  # Aquila Change start
+  # sprite:
+  #   sprite: /Textures/Effects/weather.rsi
+  #   state: snowfall_med
+  sprite: /Textures/_Aquila/Effects/Weather/snowfall_medium.png
+  # Aquila Change end
+  scrollSpeed: -0.8, -1.4 # Aquila Change
+  foregroundSprite: /Textures/_Aquila/Effects/Weather/snowfall_flakes.png # Aquila Change
   sound:
     path: /Audio/Effects/Weather/snowstorm_weak.ogg
     params:
@@ -139,9 +148,14 @@
 
 - type: weather
   id: SnowfallHeavy
-  sprite:
-    sprite: /Textures/Effects/weather.rsi
-    state: snowfall_heavy
+  # Aquila Change start
+  # sprite:
+  #   sprite: /Textures/Effects/weather.rsi
+  #   state: snowfall_heavy
+  sprite: /Textures/_Aquila/Effects/Weather/snowfall_heavy.png
+  # Aquila Change end
+  scrollSpeed: -1.25, -2.0 # Aquila Change
+  foregroundSprite: /Textures/_Aquila/Effects/Weather/snowfall_heavy_flakes.png # Aquila Change
   sound:
     path: /Audio/Effects/Weather/snowstorm.ogg
     params:
@@ -151,9 +165,14 @@
 ## goobstation
 - type: weather
   id: SnowfallMagic
-  sprite:
-    sprite: /Textures/Effects/weather.rsi
-    state: snowfall_magic
+  # Aquila Change start
+  # sprite:
+  #   sprite: /Textures/Effects/weather.rsi
+  #   state: snowfall_magic
+  sprite: /Textures/_Aquila/Effects/Weather/snowfall_magic.png
+  # Aquila Change end
+  scrollSpeed: -0.55, -0.95 # Aquila Change
+  foregroundSprite: /Textures/_Aquila/Effects/Weather/snowfall_magic_sparkles.png # Aquila Change
   sound:
     path: /Audio/Effects/Weather/snowstorm.ogg
     params:

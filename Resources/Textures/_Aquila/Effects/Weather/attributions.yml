@@ -2,3 +2,7 @@
   license: "CC-BY-SA-3.0"
   copyright: "Procedurally generated for Aquila"
   source: "NA"
+- files: [ "snowfall_light.png", "snowfall_medium.png", "snowfall_flakes.png", "snowfall_heavy.png", "snowfall_heavy_flakes.png", "snowfall_magic.png", "snowfall_magic_sparkles.png" ]
+  license: "CC-BY-SA-3.0"
+  copyright: "Procedurally generated for Aquila"
+  source: "NA"
