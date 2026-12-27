@@ -10,10 +10,10 @@ public sealed partial class BoxingEarClapPerformedEvent : EntityEventArgs
     public TimeSpan SlowDownTime = TimeSpan.FromSeconds(5);
 
     [DataField]
-    public float WalkSpeedModifier = 0.6f;
+    public float WalkSpeedModifier = 0.4f;
 
     [DataField]
-    public float SprintSpeedModifier = 0.6f;
+    public float SprintSpeedModifier = 0.4f;
 
     [DataField]
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/Weapons/genhit2.ogg");

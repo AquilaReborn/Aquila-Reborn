@@ -9,5 +9,5 @@ public sealed partial class BoxingGuardComponent : Component
     public float DamageMultiplier = 0.6f;
 
     [DataField]
-    public float StaminaResistance = 0.8f;
+    public float StaminaResistance = 0.7f;
 }
