@@ -9,6 +9,11 @@
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chessboard.rsi
     state: chessboard
+  - type: ChessClock
+  - type: UserInterface
+    interfaces:
+      enum.ChessClockUiKey.Key:
+        type: ChessClockBoundUserInterface
   - type: TabletopGame
     boardName: tabletop-chess-board-name
     size: 338, 274

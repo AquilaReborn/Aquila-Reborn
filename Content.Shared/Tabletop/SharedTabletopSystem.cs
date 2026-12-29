@@ -4,17 +4,22 @@ using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Tabletop.Components;
 using Content.Shared.Tabletop.Events;
+using Robust.Shared.GameStates;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+using Robust.Shared.Timing;
 
 namespace Content.Shared.Tabletop
 {
     public abstract class SharedTabletopSystem : EntitySystem
     {
         [Dependency] protected readonly ActionBlockerSystem ActionBlockerSystem = default!;
+        [Dependency] protected readonly SharedHandsSystem Hands = default!;
         [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
         [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
         [Dependency] private readonly SharedMapSystem _mapSystem = default!;
@@ -100,12 +105,12 @@ namespace Content.Shared.Tabletop
         protected bool CanSeeTable(EntityUid playerEntity, EntityUid? table)
         {
             // Table may have been deleted, hence TryComp
-            if (!TryComp(table, out MetaDataComponent? meta)
-                || meta.EntityLifeStage >= EntityLifeStage.Terminating
-                || (meta.Flags & MetaDataFlags.InContainer) == MetaDataFlags.InContainer)
-            {
+            if (!TryComp(table, out MetaDataComponent? meta) || meta.EntityLifeStage >= EntityLifeStage.Terminating)
                 return false;
-            }
+
+            // Hands are containers too. Only the holder can play a board that's in a container.
+            if ((meta.Flags & MetaDataFlags.InContainer) != 0 && !Hands.IsHolding(playerEntity, table))
+                return false;
 
             return _interactionSystem.InRangeUnobstructed(playerEntity, table.Value) && ActionBlockerSystem.CanInteract(playerEntity, table);
         }
@@ -121,5 +126,172 @@ namespace Content.Shared.Tabletop
             return TryComp(playerEntity, out HandsComponent? hands) && hands.Hands.Count > 0;
         }
         #endregion
+    }
+
+    public abstract class SharedChessClockSystem : EntitySystem
+    {
+        [Dependency] protected readonly IGameTiming Timing = default!;
+
+        public const int MinSeconds = 10;
+        public const int MaxSeconds = 99 * 60 + 59;
+
+        public override void Initialize()
+        {
+            base.Initialize();
+            SubscribeLocalEvent<ChessClockComponent, ChessClockMessage>(OnClockMessage);
+        }
+
+        public static TimeSpan Remaining(ChessClockComponent clock, ChessClockSide side, TimeSpan now)
+        {
+            if (clock.ActiveSide == side && clock.EndTime is { } end)
+                return end > now ? end - now : TimeSpan.Zero;
+
+            return side == ChessClockSide.White ? clock.WhiteRemaining : clock.BlackRemaining;
+        }
+
+        private void OnClockMessage(Entity<ChessClockComponent> ent, ref ChessClockMessage args)
+        {
+            if (args.UiKey is not ChessClockUiKey.Key)
+                return;
+
+            var clock = ent.Comp;
+            var now = Timing.CurTime;
+            if (args.Action == ChessClockAction.Reset)
+            {
+                Reset(ent, clock.InitialTime);
+                return;
+            }
+
+            // A message can arrive on the flag tick before the server update.
+            if (TryExpire(ent, now) || clock.WhiteRemaining <= TimeSpan.Zero || clock.BlackRemaining <= TimeSpan.Zero)
+                return;
+
+            switch (args.Action)
+            {
+                case ChessClockAction.PressWhite:
+                    Start(ent, ChessClockSide.Black, now);
+                    break;
+                case ChessClockAction.PressBlack:
+                    Start(ent, ChessClockSide.White, now);
+                    break;
+                case ChessClockAction.Pause when clock.EndTime != null:
+                    Stop(clock, now);
+                    Dirty(ent);
+                    break;
+                case ChessClockAction.Resume when clock.EndTime == null && clock.ActiveSide is { } side:
+                    Start(ent, side, now);
+                    break;
+                case ChessClockAction.SetTime when clock.EndTime == null && args.Seconds is >= MinSeconds and <= MaxSeconds:
+                    Reset(ent, TimeSpan.FromSeconds(args.Seconds));
+                    break;
+            }
+        }
+
+        private void Start(Entity<ChessClockComponent> ent, ChessClockSide side, TimeSpan now)
+        {
+            var clock = ent.Comp;
+            if (clock.EndTime != null && clock.ActiveSide == side)
+                return;
+
+            Stop(clock, now);
+            clock.ActiveSide = side;
+            clock.EndTime = now + Remaining(clock, side, now);
+            Dirty(ent);
+        }
+
+        private static void Stop(ChessClockComponent clock, TimeSpan now)
+        {
+            if (clock.EndTime == null || clock.ActiveSide is not { } side)
+                return;
+
+            var remaining = Remaining(clock, side, now);
+            if (side == ChessClockSide.White)
+                clock.WhiteRemaining = remaining;
+            else
+                clock.BlackRemaining = remaining;
+
+            clock.EndTime = null;
+        }
+
+        private void Reset(Entity<ChessClockComponent> ent, TimeSpan time)
+        {
+            var clock = ent.Comp;
+            clock.InitialTime = time;
+            clock.WhiteRemaining = clock.BlackRemaining = time;
+            clock.ActiveSide = null;
+            clock.EndTime = null;
+            Dirty(ent);
+        }
+
+        protected bool TryExpire(Entity<ChessClockComponent> ent, TimeSpan now)
+        {
+            if (ent.Comp.EndTime is not { } end || end > now)
+                return false;
+
+            Stop(ent.Comp, now);
+            Dirty(ent);
+            return true;
+        }
+    }
+}
+
+namespace Content.Shared.Tabletop.Components
+{
+    [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
+    [Access(typeof(SharedChessClockSystem))]
+    public sealed partial class ChessClockComponent : Component
+    {
+        private static readonly TimeSpan DefaultTime = TimeSpan.FromMinutes(5);
+
+        [DataField, AutoNetworkedField]
+        public TimeSpan InitialTime = DefaultTime;
+
+        // Balances at the last button press. While running, EndTime determines the active balance.
+        [DataField, AutoNetworkedField]
+        public TimeSpan WhiteRemaining = DefaultTime;
+
+        [DataField, AutoNetworkedField]
+        public TimeSpan BlackRemaining = DefaultTime;
+
+        /// <summary>Retained on pause and flag fall. Null before the first press.</summary>
+        [DataField, AutoNetworkedField]
+        public ChessClockSide? ActiveSide;
+
+        [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField, AutoNetworkedField]
+        public TimeSpan? EndTime;
+    }
+
+    [Serializable, NetSerializable]
+    public enum ChessClockSide : byte
+    {
+        White,
+        Black,
+    }
+}
+
+namespace Content.Shared.Tabletop.Events
+{
+    [Serializable, NetSerializable]
+    public enum ChessClockUiKey : byte
+    {
+        Key,
+    }
+
+    [Serializable, NetSerializable]
+    public enum ChessClockAction : byte
+    {
+        PressWhite,
+        PressBlack,
+        Pause,
+        Resume,
+        Reset,
+        SetTime,
+    }
+
+    [Serializable, NetSerializable]
+    public sealed class ChessClockMessage(ChessClockAction action, int seconds = 0) : BoundUserInterfaceMessage
+    {
+        public ChessClockAction Action { get; } = action;
+        public int Seconds { get; } = seconds;
     }
 }

@@ -2,6 +2,7 @@
 
 using System.Numerics;
 using Content.Server.Tabletop.Components;
+using Content.Shared.Tabletop.Components;
 using Content.Shared.Tabletop.Events;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
@@ -10,6 +11,8 @@ namespace Content.Server.Tabletop
 {
     public sealed partial class TabletopSystem
     {
+        [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+
         /// <summary>
         ///     Ensures that a <see cref="TabletopSession"/> exists on a <see cref="TabletopGameComponent"/>.
         ///     Creates it and sets it up if it doesn't.
@@ -70,7 +73,9 @@ namespace Content.Server.Tabletop
         /// <param name="uid">The UID of the tabletop game entity.</param>
         public void OpenSessionFor(ICommonSession player, EntityUid uid)
         {
-            if (!TryComp(uid, out TabletopGameComponent? tabletop) || player.AttachedEntity is not {Valid: true} attachedEntity)
+            if (!TryComp(uid, out TabletopGameComponent? tabletop)
+                || player.AttachedEntity is not { Valid: true } attachedEntity
+                || !CanSeeTable(attachedEntity, uid))
                 return;
 
             // Make sure we have a session, and add the player to it if not added already.
@@ -90,6 +95,9 @@ namespace Content.Server.Tabletop
 
             session.Players[player] = new TabletopSessionPlayerData { Camera = camera };
 
+            if (HasComp<ChessClockComponent>(uid))
+                _ui.OpenUi(uid, ChessClockUiKey.Key, attachedEntity);
+
             // Tell the gamer to open a viewport for the tabletop game
             RaiseNetworkEvent(new TabletopPlayEvent(GetNetEntity(uid), GetNetEntity(camera), Loc.GetString(tabletop.BoardName), tabletop.Size), player.Channel);
         }
@@ -100,7 +108,8 @@ namespace Content.Server.Tabletop
         /// <param name="player">The player in question.</param>
         /// <param name="uid">The UID of the tabletop game entity.</param>
         /// <param name="removeGamerComponent">Whether to remove the <see cref="TabletopGamerComponent"/> from the player's attached entity.</param>
-        public void CloseSessionFor(ICommonSession player, EntityUid uid, bool removeGamerComponent = true)
+        /// <param name="actor">The previous actor when the player has already detached.</param>
+        public void CloseSessionFor(ICommonSession player, EntityUid uid, bool removeGamerComponent = true, EntityUid? actor = null)
         {
             if (!TryComp(uid, out TabletopGameComponent? tabletop) || tabletop.Session is not { } session)
                 return;
@@ -108,13 +117,18 @@ namespace Content.Server.Tabletop
             if (!session.Players.TryGetValue(player, out var data))
                 return;
 
-            if(removeGamerComponent && player.AttachedEntity is {} attachedEntity && TryComp(attachedEntity, out TabletopGamerComponent? gamer))
+            actor ??= player.AttachedEntity;
+            if (HasComp<ChessClockComponent>(uid))
+                _ui.CloseUi(uid, ChessClockUiKey.Key, actor);
+
+            if (removeGamerComponent && actor is { } actorUid &&
+                TryComp(actorUid, out TabletopGamerComponent? gamer) && gamer.Tabletop == uid)
             {
                 // We invalidate this to prevent an infinite feedback from removing the component.
                 gamer.Tabletop = EntityUid.Invalid;
 
                 // You stop being a gamer.......
-                RemComp<TabletopGamerComponent>(attachedEntity);
+                RemComp<TabletopGamerComponent>(actorUid);
             }
 
             session.Players.Remove(player);
@@ -138,7 +152,7 @@ namespace Content.Server.Tabletop
             var session = tabletop.Session!;
 
             // Spawn an empty entity at the coordinates
-            var camera = EntityManager.SpawnEntity(null, session.Position.Offset(offset));
+            var camera = Spawn(null, session.Position.Offset(offset));
 
             // Add an eye component and disable FOV
             var eyeComponent = EnsureComp<EyeComponent>(camera);
