@@ -328,6 +328,16 @@
     - 228f4ddb-0c8e-47e0-9c8b-7ac17f57e885
   equipment:
     jumpsuit: ClothingUniformJumpsuitBlackDivision
+
+- type: loadout
+  id: PersonalLoadoutShemeBlueShark
+  effects:
+  - !type:PersonalLoadoutEffect
+    users:
+    - 228f4ddb-0c8e-47e0-9c8b-7ac17f57e885
+  storage:
+    back:
+    - PlushieSharkBlue
 # sheme
 
 # La_Muerto
