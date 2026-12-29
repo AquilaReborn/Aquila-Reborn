@@ -32,6 +32,7 @@ public sealed class CombatIndicatorSystem : EntitySystem
 
         SubscribeLocalEvent<CombatModeComponent, ComponentStartup>(OnCombatModeStartup);
         SubscribeLocalEvent<MindContainerComponent, MindAddedMessage>(OnMindAdded);
+        SubscribeLocalEvent<MindContainerComponent, PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<CombatIndicatorComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<CombatIndicatorComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<CombatIndicatorComponent, CombatIndicatorToggleActionEvent>(OnToggleAction);
@@ -79,10 +80,7 @@ public sealed class CombatIndicatorSystem : EntitySystem
 
     private void OnCombatModeStartup(Entity<CombatModeComponent> ent, ref ComponentStartup args)
     {
-        if (!HasComp<ActionsComponent>(ent))
-            return;
-
-        if (!HasMind(ent))
+        if (!CanShowIndicator(ent))
             return;
 
         EnsureIndicator(ent);
@@ -93,13 +91,21 @@ public sealed class CombatIndicatorSystem : EntitySystem
         if (!ent.Comp.HasMind)
             return;
 
-        if (!HasComp<CombatModeComponent>(ent.Owner))
-            return;
-
-        if (!HasComp<ActionsComponent>(ent))
+        if (!CanShowIndicator(ent.Owner))
             return;
 
         EnsureIndicator(ent.Owner);
+    }
+
+    private void OnPlayerAttached(EntityUid uid, MindContainerComponent mindContainer, ref PlayerAttachedEvent args)
+    {
+        if (!mindContainer.HasMind)
+            return;
+
+        if (!CanShowIndicator(uid))
+            return;
+
+        EnsureIndicator(uid);
     }
 
     private void OnStartup(Entity<CombatIndicatorComponent> ent, ref ComponentStartup args)
@@ -111,7 +117,13 @@ public sealed class CombatIndicatorSystem : EntitySystem
 
     private void OnShutdown(Entity<CombatIndicatorComponent> ent, ref ComponentShutdown args)
     {
-        _actions.RemoveAction(ent.Owner, ent.Comp.ToggleActionEntity);
+        if (ent.Comp.ToggleActionEntity is { } action && TryComp<ActionComponent>(action, out var actionComp))
+        {
+            _actions.RemoveAction(ent.Owner, action);
+
+            if (actionComp.Container == ent.Owner)
+                QueueDel(action);
+        }
 
         if (args.LifeStage < EntityLifeStage.Terminating)
             _appearance.RemoveData(ent.Owner, CombatIndicatorVisuals.Active);
@@ -157,7 +169,7 @@ public sealed class CombatIndicatorSystem : EntitySystem
 
     private void OnPlayerDetached(Entity<CombatIndicatorComponent> ent, ref PlayerDetachedEvent args)
     {
-        SetActive(ent.AsNullable(), false);
+        RemComp<CombatIndicatorComponent>(ent);
     }
 
     private void OnMindRemoved(Entity<CombatIndicatorComponent> ent, ref MindRemovedMessage args)
@@ -178,11 +190,38 @@ public sealed class CombatIndicatorSystem : EntitySystem
 
     private void EnsureToggleAction(Entity<CombatIndicatorComponent> ent)
     {
-        if (!HasMind(ent))
+        if (!CanShowIndicator(ent.Owner))
             return;
+
+        if (ent.Comp.ToggleActionEntity is { } existing && TryComp<ActionComponent>(existing, out var existingAction))
+        {
+            if (existingAction.AttachedEntity == ent.Owner)
+                return;
+
+            if (existingAction.Container != ent.Owner)
+                ent.Comp.ToggleActionEntity = null;
+        }
+        else
+        {
+            ent.Comp.ToggleActionEntity = null;
+        }
 
         _actions.AddAction(ent.Owner, ref ent.Comp.ToggleActionEntity, ent.Comp.ToggleAction);
         DirtyField(ent.Owner, ent.Comp, nameof(CombatIndicatorComponent.ToggleActionEntity));
+    }
+
+    private bool CanShowIndicator(EntityUid uid)
+    {
+        if (!HasComp<ActorComponent>(uid))
+            return false;
+
+        if (!HasComp<CombatModeComponent>(uid))
+            return false;
+
+        if (!HasComp<ActionsComponent>(uid))
+            return false;
+
+        return HasMind(uid);
     }
 
     private bool HasMind(EntityUid uid)
