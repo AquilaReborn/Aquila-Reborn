@@ -9,9 +9,9 @@
   description: A worn manual on the sweet science. Reading it teaches you how to throw combinations and keep your guard up.
   components:
   - type: Sprite
-    sprite: _Goobstation/Objects/Misc/martial_arts.rsi
+    sprite: _Aquila/Objects/Misc/boxing_manual.rsi
     layers:
-    - state: capoeira
+    - state: icon
   - type: Item
     size: Small
   - type: StaticPrice
