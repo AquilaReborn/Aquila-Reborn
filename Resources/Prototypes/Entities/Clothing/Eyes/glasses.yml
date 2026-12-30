@@ -64,8 +64,9 @@
     sprite: Clothing/Eyes/Glasses/meson.rsi
   - type: Clothing
     sprite: Clothing/Eyes/Glasses/meson.rsi
-  # Goob - EyeProtection removed, mesons are T-ray scanners now
   - type: IdentityBlocker
+    # Aquilla - EyeProtection возвращено, мезоны теперь защищают от сварки
+  - type: EyeProtection
     coverage: EYES
   - type: Tag
     tags:
