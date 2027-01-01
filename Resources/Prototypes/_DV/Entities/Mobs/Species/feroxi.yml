@@ -155,6 +155,7 @@
             sprite: _Goobstation/Mobs/Species/Feroxi/displacement.rsi
             state: head # Aquila Change end
     # Goob-Feroxi-Resprite-End
+  - type: MomentumSteering # corvaxgoob
 
 - type: entity
   parent: MobHumanDummy

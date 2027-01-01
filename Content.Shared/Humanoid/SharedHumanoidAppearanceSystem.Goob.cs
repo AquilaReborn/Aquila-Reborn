@@ -22,6 +22,7 @@ public abstract partial class SharedHumanoidAppearanceSystem
         targetHumanoid.Age = sourceHumanoid.Age;
         targetHumanoid.Height = sourceHumanoid.Height;
         targetHumanoid.Width = sourceHumanoid.Width;
+        ApplySpriteScale(target, targetHumanoid); // Aquila Change
         targetHumanoid.Gender = sourceHumanoid.Gender;
         SetSex(target, sourceHumanoid.Sex, false, targetHumanoid);
 

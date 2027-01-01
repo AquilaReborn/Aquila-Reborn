@@ -8,12 +8,16 @@ using Content.Shared.Climbing.Components;
 using Content.Shared.Climbing.Events;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Maps;
+using Content.Shared.Movement.Pulling.Components; // CorvaxGoob
+using Content.Shared.Movement.Pulling.Systems; // CorvaxGoob
 using Content.Shared.Physics;
 using Content.Shared.Popups;
+using Content.Shared.Pulling.Events; // CorvaxGoob
 using Content.Shared.Stealth;
 using Content.Shared.StepTrigger.Systems;
 using Content.Shared.Stealth.Components;
 using Robust.Shared.Audio;
+using Robust.Shared.Timing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -35,6 +39,7 @@ namespace Content.Goobstation.Shared.FloorGoblin;
 
 public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
 {
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedMapSystem _map = default!;
@@ -47,6 +52,7 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private TileSystem _tile = default!;
     [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private PullingSystem _pulling = default!; // CorvaxGoob
 
     public override void Initialize()
     {
@@ -55,12 +61,33 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
         SubscribeLocalEvent<CrawlUnderFloorComponent, ToggleCrawlingStateEvent>(OnAbilityToggle);
         SubscribeLocalEvent<CrawlUnderFloorComponent, AttemptClimbEvent>(OnAttemptClimb);
         SubscribeLocalEvent<MapGridComponent, TileChangedEvent>(OnTileChanged);
+        SubscribeLocalEvent<CollisionChangeEvent>(OnObstacleCollisionChanged);
+        SubscribeLocalEvent<CollisionLayerChangeEvent>(OnObstacleCollisionLayerChanged);
         SubscribeLocalEvent<CrawlUnderFloorComponent, MoveEvent>(OnMove);
         SubscribeLocalEvent<CrawlUnderFloorComponent, PreventCollideEvent>(OnPreventCollision);
         SubscribeLocalEvent<CrawlUnderFloorComponent, AttackAttemptEvent>(OnAttemptAttack);
+        SubscribeLocalEvent<CrawlUnderFloorComponent, StartPullAttemptEvent>(OnAttemptPull); // CorvaxGoob
         SubscribeLocalEvent<AttackAttemptEvent>(OnAnyAttackAttempt);
         SubscribeLocalEvent<CrawlUnderFloorComponent, StepTriggerAttemptEvent>(OnStepTriggerAttempt);
         SubscribeLocalEvent<CrawlUnderFloorComponent, HeavyAttackTargetAttemptEvent>(OnHeavyAttackTargetAttempt);
+    }
+
+    // CorvaxGoob
+    private void OnAttemptPull(EntityUid uid, CrawlUnderFloorComponent comp, StartPullAttemptEvent args)
+    {
+        if (IsHidden(uid, comp) && !IsOnSubfloor(uid))
+            args.Cancel();
+    }
+
+    // CorvaxGoob
+    private void StopPullingIfActive(EntityUid uid)
+    {
+        if (TryComp<PullerComponent>(uid, out var puller)
+            && puller.Pulling is { } pulled
+            && TryComp<PullableComponent>(pulled, out var pullable))
+        {
+            _pulling.TryStopPull(pulled, pullable, uid);
+        }
     }
 
     private void OnMapInit(EntityUid uid, CrawlUnderFloorComponent component, MapInitEvent args)
@@ -116,8 +143,6 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
 
         args.Handled = result;
     }
-
-
     private void OnAttemptClimb(EntityUid uid, CrawlUnderFloorComponent component, ref AttemptClimbEvent args)
     {
         if (component.Enabled)
@@ -133,6 +158,36 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
                 continue;
 
             ProcessCrawlStateChange(uid, comp, true);
+        }
+    }
+
+    private void OnObstacleCollisionLayerChanged(ref CollisionLayerChangeEvent args)
+    {
+        RefreshSubfloorCrawlersAt(args.Body);
+    }
+
+    private void OnObstacleCollisionChanged(ref CollisionChangeEvent args)
+    {
+        RefreshSubfloorCrawlersAt(args.BodyUid);
+    }
+
+    private void RefreshSubfloorCrawlersAt(EntityUid obstacleUid)
+    {
+        if (!TryComp<TransformComponent>(obstacleUid, out var obstacleXform) || _transform.GetGrid(obstacleXform.Coordinates) is not { } gridUid)
+            return;
+
+        if (!TryComp<MapGridComponent>(gridUid, out var grid))
+            return;
+
+        var obstacleTile = _map.TileIndicesFor((gridUid, grid), obstacleXform.Coordinates);
+        var query = EntityQueryEnumerator<CrawlUnderFloorComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var comp, out var xform))
+        {
+            if (!comp.Enabled || _transform.GetGrid(xform.Coordinates) != gridUid)
+                continue;
+
+            if (_map.TileIndicesFor((gridUid, grid), xform.Coordinates) == obstacleTile)
+                ProcessCrawlStateChange(uid, comp, false);
         }
     }
 
@@ -236,19 +291,9 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
         component.ChangedFixtureLayers.Clear();
         return true;
     }
-
-
     public bool IsOnCollidingTile(EntityUid uid)
     {
-        // If we're under the floor, don't consider any tiles as colliding
-        if (TryComp<CrawlUnderFloorComponent>(uid, out var crawlComp) &&
-            crawlComp.Enabled &&
-            !IsOnSubfloor(uid))
-        {
-            return false;
-        }
-
-        // Standard collision check for tiles
+        // Always block exiting sneak mode if the current tile has an impassable obstacle (e.g. welded airlock or window)
         if (!TryGetCurrentTile(uid, out var tileRef, out _) || tileRef.Tile.IsEmpty)
             return false;
 
@@ -262,6 +307,9 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
         if (tileRef.Tile.IsEmpty)
             return false;
         var tileDef = (ContentTileDefinition) _tileManager[tileRef.Tile.TypeId];
+        // Do not treat tiles blocked by windows or walls as open subfloor exits
+        if (_turf.IsTileBlocked(tileRef, CollisionGroup.Impassable))
+            return false;
         return tileDef.IsSubFloor;
     }
 
@@ -292,8 +340,11 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
         else if (movedOutOfCover)
             SetStealth(uid, false);
 
-        if (movedOutOfCover)
+        if (movedOutOfCover && _timing.CurTime >= comp.NextDuendeSound)
+        {
+            comp.NextDuendeSound = _timing.CurTime + TimeSpan.FromSeconds(2.0);
             PlayDuendeSound(uid, causedByTileChange ? 1f : 0.3f);
+        }
     }
 
     private static int GetOrCacheBase<TKey>(List<(TKey, int)> list, TKey key, int current)
@@ -357,10 +408,13 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
         // Evil hud overlay hiding shitcode that hijacks StealthComponent
         if (enabled)
         {
+            StopPullingIfActive(uid); // CorvaxGoob
+
             var stealth = EnsureComp<StealthComponent>(uid);
             if (!stealth.Enabled)
             {
                 _stealth.SetEnabled(uid, true);
+                _stealth.SetVisibility(uid, -1f, stealth); // CorvaxGoob
                 Dirty(uid, stealth);
             }
         }
@@ -368,6 +422,7 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
         {
             if (TryComp<StealthComponent>(uid, out var stealth) && stealth.Enabled)
             {
+                _stealth.SetVisibility(uid, 1f, stealth); // CorvaxGoob
                 _stealth.SetEnabled(uid, false);
                 Dirty(uid, stealth);
             }
@@ -410,3 +465,4 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
         return true;
     }
 }
+

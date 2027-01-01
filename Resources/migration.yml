@@ -1128,6 +1128,7 @@ EnergyChemDispenser: ChemDispenser
 ButtonFrameExit: null
 TurnstileGenpopEnter: EnergyGateGenpopEnter
 TurnstileGenpopLeave: EnergyGateGenpopLeave
+Turnstile: EnergyGate
 BlastDoorOpenCentralCommand: BlastDoorOpen
 FloorChromiteChasm: FloorChasmEntity
 RMCPlatformHybrisaEdge: null
@@ -1135,6 +1136,7 @@ RMCPlatformHybrisaEdgeCornerSmall: null
 RMCPlatformHybrisaThree: null
 RMCPlatformHybrisaThreeCorner: null
 RMCPlatformHybrisaThreeStairAlt: null
+RMCPlatformSandstoneStairLeft: null
 # Aquila Change end
 
 # 2026-10-31 Goob - MODsuit refactor

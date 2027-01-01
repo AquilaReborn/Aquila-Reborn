@@ -98,6 +98,17 @@ public abstract partial class SharedMartialArtsSystem
 
     private void OnMapInit(Entity<KravMagaComponent> ent, ref MapInitEvent args)
     {
+        // CorvaxGoob start
+        if (TryComp<MartialArtsKnowledgeComponent>(ent, out var knowledge) && knowledge.MartialArtsForm == MartialArtsForms.CorporateJudo && !HasComp<SystemGrantedJudoComponent>(ent)) // Aquila Change
+        {
+            RestoreCorporateJudoDamage(ent, knowledge);
+            ent.Comp.HadCorporateJudoSuppressed = true;
+
+            RemComp<MartialArtsKnowledgeComponent>(ent);
+            RemComp<CanPerformComboComponent>(ent);
+        }
+        // CorvaxGoob end
+
         if ((HasComp<MartialArtsKnowledgeComponent>(ent) && !HasComp<SystemGrantedJudoComponent>(ent)) || HasComp<ChangelingComponent>(ent)) // Aquila Change
             return;
 
@@ -115,5 +126,30 @@ public abstract partial class SharedMartialArtsSystem
         {
             _actions.RemoveAction(action);
         }
+
+        // CorvaxGoob start
+        if (!ent.Comp.HadCorporateJudoSuppressed)
+            return;
+
+        ent.Comp.HadCorporateJudoSuppressed = false;
+
+        if (!_netManager.IsServer || TerminatingOrDeleted(ent))
+            return;
+
+        if (HasComp<ChangelingComponent>(ent) || HasComp<CanPerformComboComponent>(ent) || HasComp<MartialArtsKnowledgeComponent>(ent))
+            return;
+
+        if (_inventory.TryGetContainerSlotEnumerator(ent.Owner, out var slotEnumerator))
+        {
+            while (slotEnumerator.MoveNext(out var slot))
+            {
+                if (slot.ContainedEntity is { } item && TryComp<GrantCorporateJudoComponent>(item, out var grantComp))
+                {
+                    GrantMartialArt(grantComp, ent);
+                    break;
+                }
+            }
+        }
+        // CorvaxGoob end
     }
 }

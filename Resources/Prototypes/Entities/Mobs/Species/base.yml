@@ -273,7 +273,7 @@
   - type: Sprinter # Goobstation
   - type: MindControllable # Goobstation
   - type: VisibleContraband # Goobstation
-  - type: MomentumSteering # Goobstation - No steer
+#  - type: MomentumSteering # Goobstation - No steer # commented by corvaxgoob
   - type: PreCritical # Aquila Change
   - type: MobThresholds # Aquila Change
     thresholds: # Aquila Change

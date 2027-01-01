@@ -204,6 +204,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         // RaiseMarkingsChanged(target); // Goob
         // Aquila Change end
         ApplyAppearance(target, sourceHumanoid, false); // Aquila Change
+        // _scaleVisuals.SetSpriteScale(target, new Vector2(targetHumanoid.Width, targetHumanoid.Height)); // Aquila Change
     }
 
     /// <summary>
@@ -297,6 +298,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         }
 
         humanoid.Species = species;
+        _scaleVisuals.SetSpriteScale(uid, new Vector2(prototype.DefaultWidth, prototype.DefaultHeight));
         humanoid.MarkingSet.EnsureSpecies(species, humanoid.SkinColor, _markingManager);
         var oldMarkings = humanoid.MarkingSet.GetForwardEnumerator().ToList();
         humanoid.MarkingSet = new(oldMarkings, prototype.MarkingPoints, _markingManager, _proto);
@@ -437,6 +439,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
 
         var species = _proto.Index(humanoid.Species);
         humanoid.Height = Math.Clamp(height, species.MinHeight, species.MaxHeight);
+        ApplySpriteScale(uid, humanoid); // Aquila Change
 
         if (sync)
             Dirty(uid, humanoid);
@@ -456,6 +459,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
 
         var species = _proto.Index(humanoid.Species);
         humanoid.Width = Math.Clamp(width, species.MinWidth, species.MaxWidth);
+        ApplySpriteScale(uid, humanoid); // Aquila Change
 
         if (sync)
             Dirty(uid, humanoid);

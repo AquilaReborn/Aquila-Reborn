@@ -309,7 +309,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             if (TryProccessCollectiveMindMessage(source, message, out var modMessage, out var channel))
             {
                 // Goob - Fix (malformed markup throws)
-                modMessage = FormattedMessage.RemoveMarkupPermissive(modMessage); // Sanitize it so markup cannot be shown.
+                modMessage = FormattedMessage.EscapeText(FormattedMessage.RemoveMarkupPermissive(modMessage)); // Sanitize and escape so markup cannot be injected.
 
                 if (collective != null && collective.RespectAccents)
                 {
@@ -854,7 +854,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         var wrappedMessage = Loc.GetString("chat-manager-entity-me-wrap-message",
             ("entityName", name),
             ("entity", ent),
-            ("message", FormattedMessage.RemoveMarkupPermissive(action))); // Goob - Fix (malformed markup throws)
+            ("message", FormattedMessage.EscapeText(FormattedMessage.RemoveMarkupPermissive(action)))); // Escape markup after permissive strip to prevent tag/cmdlink injection
 
         if (checkEmote && !TryEmoteChatInput(source, action))
             return;
