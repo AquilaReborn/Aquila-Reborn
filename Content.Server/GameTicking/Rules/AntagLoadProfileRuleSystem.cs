@@ -7,6 +7,7 @@ using Content.Server.Preferences.Managers;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
+using Content.Shared.Sprite; // Aquila Change
 using Robust.Shared.Prototypes;
 using System.Numerics; // Goobstation
 
@@ -18,6 +19,7 @@ public sealed class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoadProfile
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IServerPreferencesManager _prefs = default!;
     [Dependency] private readonly SharedHumanoidAppearanceSystem _sharedHumanoid = default!; // Goobstation
+    [Dependency] private readonly SharedScaleVisualsSystem _scaleVisuals = default!; // Aquila Change
 
     public override void Initialize()
     {
@@ -59,6 +61,7 @@ public sealed class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoadProfile
         {
             var maxScale = new Vector2(species.MaxWidth, species.MaxHeight);
             _sharedHumanoid.SetScale(args.Entity.Value, maxScale, true, humanoid);
+            _scaleVisuals.SetSpriteScale(args.Entity.Value, new Vector2(humanoid.Width, humanoid.Height)); // Aquila Change
         }
         // Goobstation end
     }

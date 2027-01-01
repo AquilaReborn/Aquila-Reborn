@@ -1,5 +1,6 @@
 using Content.Client._Aquila.Instruments;
 using Robust.Client.Audio.Midi;
+using Robust.Shared.ContentPack;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
@@ -8,6 +9,8 @@ namespace Content.Client.Instruments;
 
 public sealed partial class InstrumentSystem
 {
+    [Dependency] private readonly IResourceManager _resourceManager = default!;
+
     private const int AquilaMaxIdleMidiRenderers = 4;
     private const byte AquilaDefaultMidiBank = 1;
     private const byte AquilaDefaultMidiProgram = 1;
@@ -22,7 +25,7 @@ public sealed partial class InstrumentSystem
 
     private void OnAquilaLocalPlayerAttached(LocalPlayerAttachedEvent args)
     {
-        if (!_midiManager.IsAvailable)
+        if (!AquilaCanUseMidi())
             return;
 
         var pool = AquilaEnsureMidiRendererPool();
@@ -63,6 +66,9 @@ public sealed partial class InstrumentSystem
 
     private IMidiRenderer? AquilaAcquireMidiRenderer()
     {
+        if (!AquilaCanUseMidi())
+            return null;
+
         var pool = AquilaEnsureMidiRendererPool();
         while (pool.IdleRenderers.Count > 0)
         {
@@ -75,6 +81,14 @@ public sealed partial class InstrumentSystem
         }
 
         return _midiManager.GetNewRenderer();
+    }
+
+    private bool AquilaCanUseMidi()
+    {
+        if (_resourceManager.UserData is VirtualWritableDirProvider)
+            return false;
+
+        return _midiManager.IsAvailable;
     }
 
     private void AquilaAttachMidiFinishedHandler(EntityUid uid, bool fromStateChange, InstrumentComponent instrument)

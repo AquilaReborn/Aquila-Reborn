@@ -85,7 +85,7 @@ namespace Content.Server.Cargo.Systems
 
             var stationUid = _station.GetOwningStation(ent);
 
-            if (!TryGetOrderDatabase(stationUid, out var orderDatabase))
+            if (!OnSameMap(ent.Owner, stationUid) || !TryGetOrderDatabase(stationUid, out var orderDatabase))
                 return;
 
             if (!_protoMan.TryIndex(slip.Product, out var product))
@@ -204,7 +204,8 @@ namespace Content.Server.Cargo.Systems
             var station = _station.GetOwningStation(uid);
 
             // No station to deduct from.
-            if (!TryComp(station, out StationBankAccountComponent? bank) ||
+            if (!OnSameMap(uid, station) ||
+                !TryComp(station, out StationBankAccountComponent? bank) ||
                 !TryComp(station, out StationDataComponent? stationData) ||
                 !TryGetOrderDatabase(station, out var orderDatabase))
             {
@@ -400,6 +401,14 @@ namespace Content.Server.Cargo.Systems
             }
         }
 
+        private bool OnSameMap(EntityUid uid, EntityUid? station)
+        {
+            if (station is null || _station.GetLargestGrid(station.Value) is not { } stationGrid)
+                return false;
+
+            return Transform(stationGrid).MapID == Transform(uid).MapID;
+        }
+
         private void OnRemoveOrderMessage(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleRemoveOrderMessage args)
         {
             var station = _station.GetOwningStation(uid);
@@ -407,7 +416,7 @@ namespace Content.Server.Cargo.Systems
             if (component.Mode != CargoOrderConsoleMode.DirectOrder)
                 return;
 
-            if (!TryGetOrderDatabase(station, out var orderDatabase))
+            if (!OnSameMap(uid, station) || !TryGetOrderDatabase(station, out var orderDatabase))
                 return;
 
             RemoveOrder(station.Value, component.Account, args.OrderId, orderDatabase);
@@ -435,9 +444,9 @@ namespace Content.Server.Cargo.Systems
                 ("unit", unitCost), // Aquila Change
                 ("amount", args.Amount),
                 ("cost", unitCost * args.Amount + (args.SecuredDelivery ? component.SecureOrderCost : 0)), // CorvaxGoob-CargoFeatures-Start : доп.цена // Aquila Change
-                ("orderer", requester),
-                ("destination", args.DeliveryDestination ?? Loc.GetString("cargo-console-paper-delivery-destination-default")),
-                ("note", args.Note ?? Loc.GetString("cargo-console-paper-note-default")))); // CorvaxGoob-CargoFeatures-End
+                ("orderer", FormattedMessage.EscapeText(requester)),
+                ("destination", FormattedMessage.EscapeText(args.DeliveryDestination ?? Loc.GetString("cargo-console-paper-delivery-destination-default"))),
+                ("note", FormattedMessage.EscapeText(args.Note ?? Loc.GetString("cargo-console-paper-note-default"))))); // CorvaxGoob-CargoFeatures-End
             _paperSystem.SetContent((label, paper), msg.ToMarkup());
 
             var slip = EnsureComp<CargoSlipComponent>(label);
@@ -465,7 +474,7 @@ namespace Content.Server.Cargo.Systems
 
             var stationUid = _station.GetOwningStation(uid);
 
-            if (!TryGetOrderDatabase(stationUid, out var orderDatabase))
+            if (!OnSameMap(uid, stationUid) || !TryGetOrderDatabase(stationUid, out var orderDatabase))
                 return;
 
             if (!TryComp<StationBankAccountComponent>(stationUid, out var bank))
@@ -872,12 +881,12 @@ namespace Content.Server.Cargo.Systems
                             ("orderNumber", order.OrderId),
                             ("itemName", itemName),
                             ("orderQuantity", order.OrderQuantity),
-                            ("requester", order.Requester),
-                            ("destination", string.IsNullOrWhiteSpace(order.DeliveryDestination) ? Loc.GetString("cargo-console-paper-delivery-destination-default") : order.DeliveryDestination), // CorvaxGoob-CargoFeatures
-                            ("note", string.IsNullOrWhiteSpace(order.Note) ? Loc.GetString("cargo-console-paper-note-default") : order.Note), // CorvaxGoob-CargoFeatures
+                            ("requester", FormattedMessage.EscapeText(order.Requester ?? string.Empty)),
+                            ("destination", string.IsNullOrWhiteSpace(order.DeliveryDestination) ? Loc.GetString("cargo-console-paper-delivery-destination-default") : FormattedMessage.EscapeText(order.DeliveryDestination)), // CorvaxGoob-CargoFeatures
+                            ("note", string.IsNullOrWhiteSpace(order.Note) ? Loc.GetString("cargo-console-paper-note-default") : FormattedMessage.EscapeText(order.Note)), // CorvaxGoob-CargoFeatures
                             ("account", Loc.GetString(accountProto.Name)),
                             ("accountcode", Loc.GetString(accountProto.Code)),
-                            ("approver", string.IsNullOrWhiteSpace(order.Approver) ? Loc.GetString("cargo-console-paper-approver-default") : order.Approver)));
+                            ("approver", string.IsNullOrWhiteSpace(order.Approver) ? Loc.GetString("cargo-console-paper-approver-default") : FormattedMessage.EscapeText(order.Approver))));
 
                     // attempt to attach the label to the item
                     if (TryComp<PaperLabelComponent>(item, out var label))

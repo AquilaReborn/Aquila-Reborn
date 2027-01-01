@@ -1,3 +1,4 @@
+using System.Numerics;
 using Robust.Shared.GameObjects.Components.Localization;
 
 namespace Content.Shared.Humanoid;
@@ -25,6 +26,7 @@ public abstract partial class SharedHumanoidAppearanceSystem
         targetHumanoid.Age = appearance.Age;
         targetHumanoid.Height = appearance.Height;
         targetHumanoid.Width = appearance.Width;
+        ApplySpriteScale(target, targetHumanoid);
         SetSex(target, appearance.Sex, false, targetHumanoid);
 
         if (copyCustomBaseLayers)
@@ -39,5 +41,13 @@ public abstract partial class SharedHumanoidAppearanceSystem
         _identity.QueueIdentityUpdate(target);
         Dirty(target, targetHumanoid);
         RaiseMarkingsChanged(target);
+    }
+
+    private void ApplySpriteScale(EntityUid uid, HumanoidAppearanceComponent humanoid)
+    {
+        var species = _proto.Index(humanoid.Species);
+        var height = Math.Clamp(humanoid.Height, species.MinHeight, species.MaxHeight);
+        var width = Math.Clamp(humanoid.Width, species.MinWidth, species.MaxWidth);
+        _scaleVisuals.SetSpriteScale(uid, new Vector2(width, height));
     }
 }

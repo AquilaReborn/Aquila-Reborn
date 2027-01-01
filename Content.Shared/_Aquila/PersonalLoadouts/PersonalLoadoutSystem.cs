@@ -95,7 +95,7 @@ public sealed class PersonalLoadoutSystem : EntitySystem
             return;
         }
 
-        if (!_inventory.CanEquip(uid, uid, item, slot, out var reason, slotDefinition))
+        if (!_inventory.CanEquip(uid, uid, item, slot, out var reason, slotDefinition, assumeEmpty: true))
         {
             Log.Error($"Personal loadout {loadoutId}: {ToPrettyString(item)} cannot be equipped into slot '{slot}' of {ToPrettyString(uid)}: {Loc.GetString(reason)}");
             Stash(uid, item);

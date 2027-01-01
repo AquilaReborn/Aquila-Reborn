@@ -1,3 +1,5 @@
+ent-BaseModsuitModule = модуль MOD
+    .desc = Модуль для модульного скафандра.
 ent-ModsuitModuleStorageCompact = компактный модуль хранения MOD
     .desc = Набор встроенных отсеков и специальных карманов по всей поверхности скафандра: удобно для всякой мелочи.
 ent-ModsuitModuleStorageLarge = модуль хранения MOD

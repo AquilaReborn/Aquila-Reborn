@@ -130,6 +130,7 @@
     - AnomalyHost
     - HydrakinEmotes
   # Aquila Change end
+  - type: MomentumSteering # corvaxgoob
 
 - type: entity
   parent: BaseSpeciesDummy
