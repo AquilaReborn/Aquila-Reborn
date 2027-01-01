@@ -4,12 +4,43 @@ SPDX-License-Identifier: MIT
 
 <DefaultWindow xmlns="https://spacestation14.io"
             xmlns:viewport="clr-namespace:Content.Client.Viewport">
-    <viewport:ScalingViewport Name="ScalingVp" MouseFilter="Stop" RenderScaleMode="CeilInt">
-        <Button Name="FlipButton"
-                Text="{ Loc 'tabletop-chess-flip' }"
-                MinSize="60 30"
-                MaxSize="60 30"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Top" />
-    </viewport:ScalingViewport>
+    <BoxContainer Orientation="Vertical" SeparationOverride="0">
+        <viewport:ScalingViewport Name="ScalingVp" MouseFilter="Stop" RenderScaleMode="CeilInt" VerticalExpand="True">
+            <Button Name="FlipButton"
+                    Text="{ Loc 'tabletop-chess-flip' }"
+                    MinSize="60 30"
+                    MaxSize="60 30"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top" />
+        </viewport:ScalingViewport>
+        <BoxContainer Name="ClockPanel" Visible="False" Orientation="Vertical" HorizontalExpand="True"
+                      Margin="0 6 0 0" SeparationOverride="4">
+            <BoxContainer SeparationOverride="6">
+                <ContainerButton Name="WhiteButton" StyleClasses="button" HorizontalExpand="True"
+                                 ToolTip="{Loc 'tabletop-clock-press-white'}">
+                    <BoxContainer HorizontalAlignment="Center" SeparationOverride="12">
+                        <Label Text="{Loc 'tabletop-clock-white'}" VerticalAlignment="Center" />
+                        <Label Name="WhiteTime" StyleClasses="LabelBig" />
+                    </BoxContainer>
+                </ContainerButton>
+                <ContainerButton Name="BlackButton" StyleClasses="button" HorizontalExpand="True"
+                                 ToolTip="{Loc 'tabletop-clock-press-black'}">
+                    <BoxContainer HorizontalAlignment="Center" SeparationOverride="12">
+                        <Label Text="{Loc 'tabletop-clock-black'}" VerticalAlignment="Center" />
+                        <Label Name="BlackTime" StyleClasses="LabelBig" />
+                    </BoxContainer>
+                </ContainerButton>
+            </BoxContainer>
+            <BoxContainer SeparationOverride="4">
+                <BoxContainer Name="ClockControls" HorizontalExpand="True" SeparationOverride="4">
+                    <Label Name="Status" HorizontalExpand="True" VerticalAlignment="Center" />
+                    <Button Name="PauseButton" />
+                    <Button Name="ResetButton" Text="{Loc 'tabletop-clock-reset'}" />
+                </BoxContainer>
+                <BoxContainer Name="Presets" Visible="False" HorizontalExpand="True" SeparationOverride="2" />
+                <Button Name="SettingsButton" Text="{Loc 'tabletop-clock-settings'}" ToggleMode="True"
+                        ToolTip="{Loc 'tabletop-clock-settings-hint'}" />
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
 </DefaultWindow>

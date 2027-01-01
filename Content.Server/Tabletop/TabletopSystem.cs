@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Hands.Systems;
 using Content.Server.Popups;
 using Content.Server.Tabletop.Components;
 using Content.Shared.CCVar;
@@ -26,7 +25,6 @@ namespace Content.Server.Tabletop
     {
         [Dependency] private readonly SharedMapSystem _map = default!;
         [Dependency] private readonly EyeSystem _eye = default!;
-        [Dependency] private readonly HandsSystem _hands = default!;
         [Dependency] private readonly ViewSubscriberSystem _viewSubscriberSystem = default!;
         [Dependency] private readonly PopupSystem _popupSystem = default!;
         [Dependency] private readonly IChatManager _chat = default!;
@@ -90,7 +88,7 @@ namespace Content.Server.Tabletop
             if (component.Session is not { } session)
                 return;
 
-            if (!_hands.TryGetActiveItem(args.User, out var handEnt)) // Aquila Change
+            if (!Hands.TryGetActiveItem(args.User, out var handEnt)) // Aquila Change
                 return;
 
             if (!TryComp<ItemComponent>(handEnt, out var item))
@@ -98,7 +96,7 @@ namespace Content.Server.Tabletop
             // Skye hotfix to prevent people from infinitely spawning mice on the board games and crashing server.
             if (component.HologramsSpawned > component.MaximumHologramsAllowed)
             {
-                _chat.SendAdminAlert($"{EntityManager.ToPrettyString(args.User):user} is attempting to put more holograms than allowed in a gameboard.");
+                _chat.SendAdminAlert($"{ToPrettyString(args.User):user} is attempting to put more holograms than allowed in a gameboard.");
                 _popupSystem.PopupEntity(Loc.GetString("tabletop-hologram-limit"), uid, args.User); // Aquila Change
                 return;
 
@@ -179,8 +177,9 @@ namespace Content.Server.Tabletop
 
         private void OnPlayerDetached(EntityUid uid, TabletopGamerComponent component, PlayerDetachedEvent args)
         {
-            if(component.Tabletop.IsValid())
-                CloseSessionFor(args.Player, component.Tabletop);
+            // AttachedEntity has already been cleared when this event is raised.
+            if (component.Tabletop.IsValid())
+                CloseSessionFor(args.Player, component.Tabletop, actor: uid);
         }
 
         private void OnGamerShutdown(EntityUid uid, TabletopGamerComponent component, ref ComponentShutdown args)
@@ -188,8 +187,8 @@ namespace Content.Server.Tabletop
             if (!TryComp(uid, out ActorComponent? actor))
                 return;
 
-            if(component.Tabletop.IsValid())
-                CloseSessionFor(actor.PlayerSession, component.Tabletop);
+            if (component.Tabletop.IsValid())
+                CloseSessionFor(actor.PlayerSession, component.Tabletop, removeGamerComponent: false, actor: uid);
         }
 
         public override void Update(float frameTime)
@@ -211,6 +210,32 @@ namespace Content.Server.Tabletop
                 if (actor.PlayerSession.Status != SessionStatus.InGame || !CanSeeTable(uid, gamer.Tabletop))
                     CloseSessionFor(actor.PlayerSession, gamer.Tabletop);
             }
+        }
+    }
+
+    public sealed class ChessClockSystem : SharedChessClockSystem
+    {
+        public override void Initialize()
+        {
+            base.Initialize();
+            SubscribeLocalEvent<ChessClockComponent, BoundUserInterfaceMessageAttempt>(OnMessageAttempt);
+        }
+
+        private void OnMessageAttempt(Entity<ChessClockComponent> ent, ref BoundUserInterfaceMessageAttempt args)
+        {
+            if (args.UiKey is ChessClockUiKey.Key &&
+                (!TryComp<TabletopGamerComponent>(args.Actor, out var gamer) || gamer.Tabletop != ent.Owner))
+                args.Cancel();
+        }
+
+        public override void Update(float frameTime)
+        {
+            base.Update(frameTime);
+
+            var now = Timing.CurTime;
+            var query = EntityQueryEnumerator<ChessClockComponent>();
+            while (query.MoveNext(out var uid, out var clock))
+                TryExpire((uid, clock), now);
         }
     }
 }

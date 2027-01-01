@@ -12,7 +12,6 @@ using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Map;
@@ -26,6 +25,7 @@ namespace Content.Client.Tabletop
     {
         [Dependency] private readonly IInputManager _inputManager = default!;
         [Dependency] private readonly IUserInterfaceManager _uiManger = default!;
+        [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
         [Dependency] private readonly IPlayerManager _playerManager = default!;
         [Dependency] private readonly IGameTiming _gameTiming = default!;
         [Dependency] private readonly AppearanceSystem _appearance = default!;
@@ -38,8 +38,10 @@ namespace Content.Client.Tabletop
         private float _timePassed; // Time passed since last update sent to the server.
         private EntityUid? _draggedEntity; // Entity being dragged
         private ScalingViewport? _viewport; // Viewport currently being used
-        private BaseWindow? _window; // Current open tabletop window (only allow one at a time)
+        private TabletopWindow? _window; // Current open tabletop window (only allow one at a time)
         private EntityUid? _table; // The table entity of the currently open game session
+        private TabletopPlayEvent? _pendingPlay;
+        private TimeSpan _openDeadline;
 
         public override void Initialize()
         {
@@ -64,6 +66,9 @@ namespace Content.Client.Tabletop
 
         public override void FrameUpdate(float frameTime)
         {
+            if (_pendingPlay is { } pending)
+                TryOpenTabletop(pending);
+
             if (_window == null)
                 return;
 
@@ -77,6 +82,11 @@ namespace Content.Client.Tabletop
                 _window?.Close();
                 return;
             }
+
+            // The camera event and the board's BUI state can arrive in either order.
+            if (_table is { } table && TryComp<ChessClockComponent>(table, out var clock) &&
+                _ui.TryGetOpenUi<ChessClockBoundUserInterface>(table, ChessClockUiKey.Key, out var bui))
+                bui.UpdateClock(_window, clock, _gameTiming.CurTime);
 
             // If no entity is being dragged or no viewport is clicked, return
             if (_draggedEntity == null || _viewport == null) return;
@@ -128,27 +138,39 @@ namespace Content.Client.Tabletop
             // Close the currently opened window, if it exists
             _window?.Close();
 
-            _table = GetEntity(msg.TableUid);
+            // The camera is spawned on another map and may enter PVS after this event.
+            _pendingPlay = msg;
+            _openDeadline = _gameTiming.CurTime + TimeSpan.FromSeconds(5);
+        }
 
-            // Get the camera entity that the server has created for us
-            var camera = GetEntity(msg.CameraUid);
-
-            if (!TryComp<EyeComponent>(camera, out var eyeComponent))
+        private void TryOpenTabletop(TabletopPlayEvent msg)
+        {
+            if (!TryGetEntity(msg.TableUid, out var table)
+                || !TryGetEntity(msg.CameraUid, out var camera)
+                || !TryComp<EyeComponent>(camera, out var eyeComponent))
             {
-                // If there is no eye, print error and do not open any window
-                Log.Error("Camera entity does not have eye component!");
+                if (_gameTiming.CurTime < _openDeadline)
+                    return;
+
+                // Release the server session so a new activation can open the board again.
+                _pendingPlay = null;
+                RaiseNetworkEvent(new TabletopStopPlayingEvent(msg.TableUid));
                 return;
             }
+
+            _pendingPlay = null;
+            _table = table;
 
             // Create a window to contain the viewport
             _window = new TabletopWindow(eyeComponent.Eye, (msg.Size.X, msg.Size.Y))
             {
                 MinWidth = 500,
-                MinHeight = 436,
+                MinHeight = HasComp<ChessClockComponent>(_table) ? 516 : 436,
                 Title = msg.Title
             };
 
             _window.OnClose += OnWindowClose;
+            _window.OpenCentered();
         }
 
         private void OnWindowClose()
@@ -159,6 +181,7 @@ namespace Content.Client.Tabletop
             }
 
             StopDragging();
+            _table = null;
             _window = null;
         }
 
@@ -307,4 +330,6 @@ namespace Content.Client.Tabletop
 
         #endregion
     }
+
+    public sealed class ChessClockSystem : SharedChessClockSystem;
 }
